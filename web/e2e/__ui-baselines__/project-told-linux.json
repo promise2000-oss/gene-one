@@ -1,0 +1,42 @@
+{
+  "dark": {
+    "targets": {
+      "320": [],
+      "390": [],
+      "412": [],
+      "768": [
+        "button \"Agent\"",
+        "button \"Attach files\"",
+        "button \"Chat: When to sow the beans\"",
+        "button \"Model: Auto\"",
+        "div[role=separator] \"Resize detail — arrow keys to resize\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<h#> \"Garden\" clips at #%: #x# in #x#",
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatW\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [],
+      "390": [],
+      "412": [],
+      "768": [
+        "button \"Agent\"",
+        "button \"Attach files\"",
+        "button \"Chat: When to sow the beans\"",
+        "button \"Model: Auto\"",
+        "div[role=separator] \"Resize detail — arrow keys to resize\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<h#> \"Garden\" clips at #%: #x# in #x#",
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatW\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

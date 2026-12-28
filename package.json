@@ -1,0 +1,52 @@
+{
+  "name": "personalclaw",
+  "private": true,
+  "packageManager": "npm@11.19.0",
+  "workspaces": ["web", "desktop", "mobile"],
+  "scripts": {
+    "dev": "npm run dev --workspace=web",
+    "build": "npm run build --workspace=web",
+    "typecheck:web": "npm run typecheck --workspace=web",
+    "test:web": "npm run test --workspace=web",
+    "test:web:quick": "npm run test:quick --workspace=web",
+    "test:web:deep": "npm run test:deep --workspace=web",
+    "audit:consistency": "npm run audit:consistency --workspace=web",
+    "docs:feature-map": "npm run docs:feature-map --workspace=web",
+    "design:detect": "npm run design:detect --workspace=web",
+    "ui:ratchet": "npm run ui:ratchet --workspace=web",
+    "generate:schemes": "npm run generate:schemes --workspace=web",
+    "test:desktop": "npm run test --workspace=desktop",
+    "test:desktop:quick": "npm run test:quick --workspace=desktop",
+    "test:desktop:deep": "npm run test:deep --workspace=desktop",
+    "test:desktop:security": "npm run test:security --workspace=desktop",
+    "test:desktop:built": "npm run test:built --workspace=desktop",
+    "test:mobile": "npm run test --workspace=mobile",
+    "validate:apps": "node scripts/app_ui_validate.mjs",
+    "hooks:install": "sh scripts/install_git_hooks.sh",
+    "postinstall": "sh scripts/install_git_hooks.sh"
+  },
+  "devDependencies": {
+    "impeccable": "4.8.1",
+    "playwright": "^1.64.1"
+  },
+  "overrides": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "dompurify": "3.5.0",
+    "katex": "^0.19.1",
+    "lodash-es": "4.18.1",
+    "minimatch@>=7.0.0 <11.0.1": "^11.0.1",
+    "uuid": "14.0.1",
+    "@capacitor/cli": {
+      "tar": "8.0.2"
+    },
+    "app-builder-lib": {
+      "tar": "8.0.2"
+    },
+    "node-gyp": {
+      "tar": "8.0.2"
+    }
+  }
+}

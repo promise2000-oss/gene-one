@@ -1,0 +1,48 @@
+- navigation:
+  - button "PersonalClaw, Home":
+    - img "PersonalClaw"
+    - text: PersonalClaw
+  - button "Chat"
+  - button "Projects"
+  - button "Library"
+  - group "Chat history":
+    - button "New chat"
+    - button "Open Chat history"
+    - searchbox "Search chats"
+    - 'button "Sort and filter: Recent activity · Active"'
+    - status
+    - text: No chats yet
+  - text: Platform
+  - button "Inbox"
+  - button "Automations"
+  - button "Capabilities"
+  - button "Settings"
+- separator "Resize navigation — arrow keys to resize"
+- main:
+  - button "Collapse sidebar"
+  - button "Open terminal"
+  - button "Notifications"
+  - 'button "Theme: <theme> — switch to <theme>"'
+  - button "Choose a model"
+  - radiogroup "Capabilities":
+    - radio "Agents"
+    - radio "Skills"
+    - radio "Learning"
+    - radio "Tools"
+    - radio "Prompts" [checked]
+    - radio "Store"
+  - heading "Prompts" [level=#]
+  - searchbox "Search prompts"
+  - button "Sorted by name"
+  - radiogroup "Prompts view":
+    - radio "User" [checked]
+    - radio "<theme>"
+    - radio "Bundled"
+    - radio "Snippets"
+  - button "New prompt"
+  - status
+  - heading "No user prompts" [level=#]
+  - paragraph: "User prompts are invoked in chat with filled-in {{variables}}. The prompts PersonalClaw ships for its own work are on the Bundled tab."
+  - button "New prompt"
+- contentinfo "Status":
+  - button "<theme> status — Gateway connected"

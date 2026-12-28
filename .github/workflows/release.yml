@@ -1,0 +1,511 @@
+# Release — triggered by a version tag (v*). Builds the ONE artifact set every install channel
+# projects from (wheel with prebuilt web/dist + multi-arch images + the unsigned Linux desktop
+# AppImage/deb + the unsigned macOS dmgs) through release-artifacts.yml, which also smokes each and
+# writes their digest-bound manifest, and only then publishes: to PyPI via Trusted Publishing (no
+# stored tokens), the images to GHCR from the layouts that were smoked, the GitHub Release, and
+# provenance. Publish jobs sit behind the `release` / `release-client` environments
+# (owner-approved manual gate). Job ids.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  # A dispatch builds the ref it is run on: `artifacts` builds as `$GITHUB_REF_NAME`. On a branch
+  # nothing publishes: the build refuses the branch at its first step, `artifacts` fails, and
+  # every job that publishes waits on it, while the two desktop builds, which need nothing, run. On a tag it is that tag's release, run with the workflow as it is at
+  # the tag. The weekly rehearsal (release-rehearsal.yml) runs all of the build on main instead.
+  workflow_dispatch:
+
+# One release at a time, whatever its tag, and never cancelled (#3911): a second release waits until
+# the first has finished publishing, its approvals included, and a release that is publishing is
+# never stopped. GitHub keeps one waiting run per group: a third would replace the waiting second,
+# never the one running, so release-tag.yml makes no tag while a release.yml run is unfinished.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  # Every uv step uses a uv-managed CPython, never the runner image's own: an installed Python
+  # that is exactly the version asked for wins over a download by default (see breadth.yml's env).
+  UV_PYTHON_PREFERENCE: only-managed
+
+jobs:
+  artifacts:
+    # Every artifact, built and smoked, and their manifest (#3911): the wheel and sdist with the
+    # wheel's SBOM, the gateway image's dashboard, both images for both arches to OCI layouts,
+    # the dmg, the AppImage and the deb. The one copy of the release's build, which the weekly
+    # rehearsal runs too. Every job below waits on all of it, so nothing publishes before every
+    # artifact has passed. Its files are kept 30 days: as long as the `release` approval may wait.
+    uses: ./.github/workflows/release-artifacts.yml
+    permissions:
+      contents: read
+      # Its manifest job reads this run's own job logs: what built each artifact.
+      actions: read
+    with:
+      ref: ${{ github.ref_name }}
+      retention-days: 30
+    # The Android release key's two android-signing secrets, by name and no others, for the one
+    # job that signs (android-apk.yml's `sign`, through release-artifacts.yml). A called workflow
+    # receives only the secrets its caller passes: unpassed, they read as empty and the release
+    # had no APK, with no error. A rail holds every call to that
+    # (tests/rails/test_a_called_workflow_is_passed_every_secret_it_reads_tree.py).
+    # Not `inherit`, which would hand every job of release-artifacts.yml every secret of this one.
+    secrets:
+      ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+
+  pypi:
+    # personalclaw → PyPI via Trusted Publishing. Owner-approved via the `release`
+    # environment gate. No stored token (OIDC).
+    needs: [artifacts]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: release
+    permissions:
+      contents: read  # main's tools/ci, which reads PyPI and the manifest
+      actions: read  # this attempt's jobs and the run's approvals
+      deployments: read  # this job's own deployment: when it waited and was approved
+      id-token: write  # OIDC for Trusted Publishing
+    steps:
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      # Only the two files the compare runs, both standard library alone: the less code sits in a
+      # job holding the OIDC token, the better.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/ci/release_approval.py
+            tools/ci/release_targets.py
+            tools/ci/release_manifest.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-manifest
+          path: ${{ runner.temp }}/manifest
+      # The client package ships from its own source tree/job — keep only the
+      # personalclaw distributions here.
+      - name: Keep only personalclaw distributions
+        run: |
+          find dist -maxdepth 1 -type f ! -name 'personalclaw-*' -delete
+          ls -la dist
+      # After the gate, before anything is read or written (#3911): the owner approved this very
+      # job after this attempt's manifest was written. An approval GitHub carried into a re-run, or
+      # one given before `artifacts` was built again, saw another build, and refuses here.
+      - name: The owner approved this build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 -I tools/ci/release_approval.py --repository "$GITHUB_REPOSITORY"
+          --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --job pypi
+          --environment release --ref "$GITHUB_REF_NAME"
+      # Before anything is uploaded (#3911): what PyPI holds for this version, held against the
+      # approved manifest, read under the digest `artifacts` wrote it with. A file PyPI holds with
+      # another digest fails here, so nothing is uploaded beside it; one it holds identical is
+      # resumed (skip-existing, below); and PyPI unreadable refuses, never reads as empty.
+      - name: What PyPI holds, against the manifest
+        env:
+          DIGEST: ${{ needs.artifacts.outputs.manifest-digest }}
+          MANIFEST: ${{ runner.temp }}/manifest/manifest.json
+          HELD: ${{ runner.temp }}/held.json
+        run: |
+          set -euo pipefail
+          wheel=$(cd dist && ls personalclaw-[0-9]*.whl)
+          version=$(printf '%s' "$wheel" | cut -d- -f2)
+          python3 -I tools/ci/release_targets.py pypi --project personalclaw --version "$version" --out "$HELD"
+          python3 -I tools/ci/release_manifest.py compare --manifest "$MANIFEST" --digest "$DIGEST" \
+            --select 'personalclaw-[0-9]*.whl' --select 'personalclaw-[0-9]*.tar.gz' --published "$HELD"
+      # skip-existing: a re-run of an already-published tag no-ops instead of
+      # failing on PyPI's no-re-upload rule (idempotent releases).
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          skip-existing: true
+
+  pypi-client:
+    # personalclaw-client → PyPI, SEPARATE environment (release-client): PyPI's
+    # pending-publisher tuple (owner, repo, workflow, environment) must be unique
+    # per project, so the two packages use distinct environments (both owner-gated).
+    # It publishes the client `artifacts` built, smoked and recorded in the release manifest
+    # (dist-client), and builds nothing (#3911).
+    #
+    # LOCKSTEP VERSIONING: the client's version always
+    # equals core's — bumped in every release-prep commit whether or not the client
+    # changed (enforced by tests/test_version_consistency.py). skip-existing is
+    # belt-and-suspenders for re-runs of a tag whose client already published:
+    # an already-on-PyPI version no-ops instead of failing the job.
+    needs: [artifacts]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: release-client
+    permissions:
+      contents: read  # main's tools/ci, which reads PyPI and the manifest
+      actions: read  # this attempt's jobs and the run's approvals
+      deployments: read  # this job's own deployment: when it waited and was approved
+      id-token: write
+    steps:
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      # Only the two files the compare runs, as in `pypi`: this job holds the OIDC token too.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/ci/release_approval.py
+            tools/ci/release_targets.py
+            tools/ci/release_manifest.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist-client
+          path: dist-client/
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-manifest
+          path: ${{ runner.temp }}/manifest
+      # After the gate, before anything is read or written (#3911): the owner approved this very
+      # job after this attempt's manifest was written. An approval GitHub carried into a re-run, or
+      # one given before `artifacts` was built again, saw another build, and refuses here.
+      - name: The owner approved this build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 -I tools/ci/release_approval.py --repository "$GITHUB_REPOSITORY"
+          --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --job pypi-client
+          --environment release-client --ref "$GITHUB_REF_NAME"
+      # As `pypi`'s (#3911): what PyPI holds of personalclaw-client at this version, held
+      # against the approved manifest before anything is uploaded.
+      - name: What PyPI holds of the client, against the manifest
+        env:
+          DIGEST: ${{ needs.artifacts.outputs.manifest-digest }}
+          MANIFEST: ${{ runner.temp }}/manifest/manifest.json
+          HELD: ${{ runner.temp }}/held.json
+        run: |
+          set -euo pipefail
+          wheel=$(cd dist-client && ls personalclaw_client-[0-9]*.whl)
+          version=$(printf '%s' "$wheel" | cut -d- -f2)
+          python3 -I tools/ci/release_targets.py pypi --project personalclaw-client --version "$version" --out "$HELD"
+          python3 -I tools/ci/release_manifest.py compare --manifest "$MANIFEST" --digest "$DIGEST" \
+            --select 'personalclaw_client-[0-9]*.whl' --select 'personalclaw_client-[0-9]*.tar.gz' \
+            --published "$HELD"
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist-client/
+          skip-existing: true
+
+  images:
+    # Multi-arch GHCR images (amd64 + arm64), pushed from the OCI layouts `artifacts` built, each
+    # tag with every digest kept: `skopeo copy --all --preserve-digests` fails rather than change
+    # a byte, and each tag must then name the index the manifest records. So what a user pulls is
+    # the image that was smoked, and nothing is built here. `artifacts` runs `gateway-dashboard`
+    # and both arches' smokes first, so NOTHING is pushed until the image built from this commit
+    # is proven to serve a dashboard — `personalclaw-web` included, because
+    # `deploy/compose/compose.yaml` pulls both and half a published pair is worse than none.
+    # Auth = GITHUB_TOKEN (no extra secret). It waits on `pypi`, and so on the owner's approval of
+    # this build: nothing becomes public before it (#3911).
+    needs: [artifacts, pypi]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        name: [gateway, web]
+    steps:
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The image's layout, as it was smoked
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: image-layout-${{ matrix.name }}
+          path: ${{ runner.temp }}/layout
+      - name: The image's index, as the manifest records it
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: image-index-${{ matrix.name }}
+          path: ${{ runner.temp }}/index
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-manifest
+          path: ${{ runner.temp }}/manifest
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # Which tags this release may MOVE is a property of the tag, not a constant.
+      # Stable publishes `:X.Y.Z`, the moving minor `:X.Y` and `:latest`;
+      # a prerelease publishes `:X.Y.Z-rc.N` and ONLY `:beta`. The tag list is
+      # rendered by the same `scripts/release_tags.py` the tag-parse test asserts,
+      # so a `tags:` block can no longer say something the test does not check —
+      # the hardcoded `:latest` that used to sit here moved `latest` onto every
+      # release candidate. `:X.Y` and `:beta` are the tags `self_update.select_image`
+      # resolves for the `stable`/`beta` channels and `docs/guides/containers.md`
+      # documents; before this step nothing created them.
+      - name: Plan this tag's image tags
+        id: imagetags
+        env:
+          IMAGE: ghcr.io/personalclaw/personalclaw-${{ matrix.name }}
+        run: |
+          python3 scripts/release_tags.py --ref "$GITHUB_REF_NAME" --image "$IMAGE"
+          python3 scripts/release_tags.py --ref "$GITHUB_REF_NAME" --image "$IMAGE" \
+            --github-output >> "$GITHUB_OUTPUT"
+      # Before anything is pushed (#3911): the index the registry holds under this release's own
+      # tag, held against the approved manifest. Another index there fails here, the same one is
+      # resumed, and a registry it cannot read refuses. The moving tags (`:X.Y`, `:latest`,
+      # `:beta`) name an earlier release's index by design, so only this release's tag is read.
+      - name: What the registry holds under this release's tag, against the manifest
+        env:
+          IMAGE: ghcr.io/personalclaw/personalclaw-${{ matrix.name }}
+          TAG: ${{ steps.imagetags.outputs.version }}
+          DIGEST: ${{ needs.artifacts.outputs.manifest-digest }}
+          MANIFEST: ${{ runner.temp }}/manifest/manifest.json
+          HELD: ${{ runner.temp }}/held.json
+        run: |
+          set -euo pipefail
+          python3 -I tools/ci/release_targets.py image --image "$IMAGE" --tag "$TAG" --out "$HELD"
+          python3 -I tools/ci/release_manifest.py compare --manifest "$MANIFEST" --digest "$DIGEST" \
+            --select "$IMAGE" --published "$HELD"
+      - name: Push the layout, every digest kept
+        env:
+          LAYOUT: ${{ runner.temp }}/layout/personalclaw-${{ matrix.name }}.oci.tar
+          INDEX: ${{ runner.temp }}/index/personalclaw-${{ matrix.name }}.index.json
+          TAGS: ${{ steps.imagetags.outputs.image_tags }}
+        run: |
+          set -euo pipefail
+          skopeo --version
+          # The index's own digest: the one the manifest records, and each tag must name.
+          want="sha256:$(sha256sum "$INDEX" | cut -d' ' -f1)"
+          while IFS= read -r ref; do
+            [ -n "$ref" ] || continue
+            skopeo copy --all --preserve-digests "oci-archive:$LAYOUT" "docker://$ref"
+            # Read back through the retry (tools/ci/pull_retry.sh): its standard output is the
+            # manifest as the registry holds it, untouched.
+            got="sha256:$(sh tools/ci/pull_retry.sh skopeo inspect --raw "docker://$ref" | sha256sum | cut -d' ' -f1)"
+            if [ "$got" != "$want" ]; then
+              echo "::error::$ref names $got, not the index that was smoked and recorded, $want"
+              exit 1
+            fi
+            echo "$ref: $got"
+          done <<< "$TAGS"
+
+  notes:
+    # GitHub Release with notes drawn from CHANGELOG.md for this version. It waits on
+    # `artifacts`, so the AppImage, the deb and the dmg attach here and a broken desktop
+    # build blocks the release (the images-smoke precedent).
+    needs: [artifacts, pypi, images]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      # The wheel's SBOM, which `build` keeps out of `dist/` so it never reaches PyPI.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: wheel-sbom
+          path: wheel-sbom/
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: image-sbom-*
+          path: image-sboms/
+          merge-multiple: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          # Pattern, not a literal name: `desktop-linux` AND each `desktop-mac-<arch>` land here so
+          # the `gh release create ... desktop-dist/*` glob below attaches every desktop
+          # installer. Mirrors the image-sbom step above. A literal name silently cut the
+          # release without the dmg when desktop-mac was added.
+          pattern: desktop-*
+          path: desktop-dist/
+          merge-multiple: true
+      # The signed Android APK, its checksum and its SBOM, when the release key signed one.
+      - if: needs.artifacts.outputs.android-apk == 'signed'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: android-apk
+          path: android-dist/
+      # This version's CHANGELOG section, resolved by `build` (compared as a version).
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-notes
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-manifest
+          path: ${{ runner.temp }}/manifest
+      # Before anything is written (#3911): the assets the tag's Release already holds, held
+      # against the approved manifest. An asset there with another digest, or one the manifest does
+      # not name, fails here; the ones it holds identical are resumed, and only what it lacks is
+      # uploaded below. A Release it cannot read refuses, never reads as none.
+      - name: What the Release holds, against the manifest
+        id: held
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DIGEST: ${{ needs.artifacts.outputs.manifest-digest }}
+          MANIFEST: ${{ runner.temp }}/manifest/manifest.json
+          HELD: ${{ runner.temp }}/held.json
+        run: |
+          set -euo pipefail
+          python3 -I tools/ci/release_targets.py github-release --repository "$GITHUB_REPOSITORY" \
+            --tag "$GITHUB_REF_NAME" --out "$HELD"
+          # The Release's own assets: core's wheel and sdist, the desktop installers, the Android
+          # APK and its checksum, and the SBOMs, by name. The manifest holds more than the Release attaches (the client, which
+          # goes to PyPI alone), so it is never `*`.
+          python3 -I tools/ci/release_manifest.py compare --manifest "$MANIFEST" --digest "$DIGEST" \
+            --select 'personalclaw-[0-9]*.whl' --select 'personalclaw-[0-9]*.tar.gz' \
+            --select 'PersonalClaw-*' --select 'personalclaw-desktop_*' --select '*.spdx.json' \
+            --published "$HELD"
+          if [ "$(cat "$HELD")" = "{}" ]; then echo "release=none" >> "$GITHUB_OUTPUT"; else echo "release=held" >> "$GITHUB_OUTPUT"; fi
+      - name: Create GitHub Release
+        if: steps.held.outputs.release == 'none'
+        # The stability flags come from `scripts/release_tags.py` via the build job,
+        # not from a shell suffix test. The expression that used to sit here
+        # — `[ "$REF" != "${REF%rc*}" ] && echo --prerelease` — only ever recognized
+        # `rc`, so `v0.3.0-beta.2` was published as a full, non-prerelease Release and
+        # `stable`'s `select_target` then offered it to every user as an upgrade.
+        # A stable tag now claims `--latest` explicitly; a prerelease gets
+        # `--prerelease` and never `--latest`.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_RELEASE_FLAGS: ${{ needs.artifacts.outputs.gh_release_flags }}
+        run: |
+          # Unquoted on purpose: GH_RELEASE_FLAGS is a closed set of whole flags
+          # (`--latest` | `--prerelease`) from the parser above and MUST word-split.
+          # The APK's folder is there only when the release key signed one.
+          android=()
+          if [ -d android-dist ]; then android=(android-dist/*); fi
+          # shellcheck disable=SC2086
+          gh release create "$GITHUB_REF_NAME" dist/* wheel-sbom/* image-sboms/* desktop-dist/* "${android[@]}" \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file release-notes.md \
+            $GH_RELEASE_FLAGS
+      # A Release a run before this one started: only the assets it lacks are uploaded, by name,
+      # never one it holds (`--clobber` is never given), so nothing published is replaced.
+      - name: Upload what the Release lacks
+        if: steps.held.outputs.release == 'held'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CREATE: ${{ steps.held.outputs.create }}
+        run: |
+          set -euo pipefail
+          files=()
+          for name in $(python3 -I -c 'import json, sys; print(" ".join(json.loads(sys.argv[1])))' "$CREATE"); do
+            held_here=""
+            for path in dist/"$name" wheel-sbom/"$name" image-sboms/"$name" desktop-dist/"$name" android-dist/"$name"; do
+              if [ -f "$path" ]; then files+=("$path"); held_here=1; fi
+            done
+            if [ -z "$held_here" ]; then echo "::error::the manifest names $name, and this job downloaded no file of that name"; exit 1; fi
+          done
+          if [ "${#files[@]}" -eq 0 ]; then echo "the Release holds every asset already"; exit 0; fi
+          gh release upload "$GITHUB_REF_NAME" "${files[@]}"
+
+  website-follow:
+    # A published core release is an OBLIGATION on personalclaw.dev: the website
+    # publishes a released version, so its pins and its own version must follow
+    # this tag. Nudge that repo's release-follow workflow so the obligation is
+    # raised immediately instead of waiting for its daily schedule.
+    #
+    # Best-effort by design (`continue-on-error`): the website is a separate repo
+    # with its own enforcement (a strict parity job on every PR/push plus the daily
+    # watchdog), so a missing token or a dispatch hiccup must never fail or hold up
+    # a core release. Requires a PAT with `actions: write` on personalclaw.dev in
+    # the `WEBSITE_DISPATCH_TOKEN` secret of the `website-follow` environment;
+    # without it this logs and moves on.
+    #
+    # An ENVIRONMENT secret, not a repository one. A repository secret reaches every
+    # workflow a branch of this repository runs, a pull request's included; an
+    # environment's reaches only a job that names the environment and passes its
+    # deployment rule. The maintainer creates `website-follow` with a rule that admits
+    # `v*` tags only, so the token is readable by a tag's release run and nothing else.
+    needs: [notes]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: website-follow
+    continue-on-error: true
+    steps:
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      - name: Ask personalclaw.dev to re-check release parity
+        env:
+          GH_TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "No WEBSITE_DISPATCH_TOKEN configured — skipping the website nudge."
+            echo "personalclaw.dev still catches this via its daily release-follow watchdog."
+            exit 0
+          fi
+          gh workflow run release-follow.yml --repo PersonalClaw/personalclaw.dev \
+            || echo "Dispatch failed; the website's daily watchdog will still catch it."
+
+  attest:
+    # Build-provenance attestations on the wheel and the sdist (zero key management — GitHub
+    # OIDC). It needs `artifacts`, whose `dist` it attests, and `pypi`: an attestation is public,
+    # so it waits on the owner's approval of this build like everything that publishes (#3911),
+    # and it attests the wheel PyPI was handed. It used to need `notes` as well, so when v0.2.0's
+    # desktop-linux failed and `notes` was skipped, this was skipped with it, and the wheel PyPI
+    # had already published got no build provenance on GitHub: it does not wait on `notes`.
+    needs: [artifacts, pypi]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+      attestations: write
+      contents: read
+    steps:
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: "dist/*"
+
+  attest-apk:
+    # Build provenance on the signed Android APK, when the release key signed one
+    # (android-apk.yml). It waits on the owner's approval of this build (`pypi`), as `attest`
+    # does, since an attestation is public (#3911), and on nothing else.
+    needs: [artifacts, pypi]
+    if: needs.artifacts.outputs.android-apk == 'signed'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+      attestations: write
+      contents: read
+    steps:
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: android-apk
+          path: android-dist/
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: "android-dist/PersonalClaw-*.apk"

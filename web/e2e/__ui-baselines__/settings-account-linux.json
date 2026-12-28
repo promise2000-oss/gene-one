@@ -1,0 +1,110 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"Run setup\"",
+        "button \"Save sign-in\"",
+        "button \"Save: Assistant name\"",
+        "button \"Save: Username\"",
+        "button \"Save: Your name\"",
+        "input",
+        "input \"Confirm password\"",
+        "input \"New password\"",
+        "input \"Sign-in username\""
+      ],
+      "390": [
+        "button \"Run setup\"",
+        "button \"Save sign-in\"",
+        "button \"Save: Assistant name\"",
+        "button \"Save: Username\"",
+        "button \"Save: Your name\"",
+        "input",
+        "input \"Confirm password\"",
+        "input \"New password\"",
+        "input \"Sign-in username\""
+      ],
+      "412": [
+        "button \"Run setup\"",
+        "button \"Save sign-in\"",
+        "button \"Save: Assistant name\"",
+        "button \"Save: Username\"",
+        "button \"Save: Your name\"",
+        "input",
+        "input \"Confirm password\"",
+        "input \"New password\"",
+        "input \"Sign-in username\""
+      ],
+      "768": [
+        "button \"Run setup\"",
+        "button \"Save sign-in\"",
+        "button \"Save: Assistant name\"",
+        "button \"Save: Username\"",
+        "button \"Save: Your name\"",
+        "button \"Settings\"",
+        "input",
+        "input \"Confirm password\"",
+        "input \"New password\"",
+        "input \"Sign-in username\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"Run setup\"",
+        "button \"Save sign-in\"",
+        "button \"Save: Assistant name\"",
+        "button \"Save: Username\"",
+        "button \"Save: Your name\"",
+        "input",
+        "input \"Confirm password\"",
+        "input \"New password\"",
+        "input \"Sign-in username\""
+      ],
+      "390": [
+        "button \"Run setup\"",
+        "button \"Save sign-in\"",
+        "button \"Save: Assistant name\"",
+        "button \"Save: Username\"",
+        "button \"Save: Your name\"",
+        "input",
+        "input \"Confirm password\"",
+        "input \"New password\"",
+        "input \"Sign-in username\""
+      ],
+      "412": [
+        "button \"Run setup\"",
+        "button \"Save sign-in\"",
+        "button \"Save: Assistant name\"",
+        "button \"Save: Username\"",
+        "button \"Save: Your name\"",
+        "input",
+        "input \"Confirm password\"",
+        "input \"New password\"",
+        "input \"Sign-in username\""
+      ],
+      "768": [
+        "button \"Run setup\"",
+        "button \"Save sign-in\"",
+        "button \"Save: Assistant name\"",
+        "button \"Save: Username\"",
+        "button \"Save: Your name\"",
+        "button \"Settings\"",
+        "input",
+        "input \"Confirm password\"",
+        "input \"New password\"",
+        "input \"Sign-in username\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

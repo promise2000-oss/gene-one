@@ -1,0 +1,62 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"Add a price\"",
+        "button[role=radio] \"# days\"",
+        "button[role=radio] \"Today\""
+      ],
+      "390": [
+        "button \"Add a price\"",
+        "button[role=radio] \"# days\"",
+        "button[role=radio] \"Today\""
+      ],
+      "412": [
+        "button \"Add a price\"",
+        "button[role=radio] \"# days\"",
+        "button[role=radio] \"Today\""
+      ],
+      "768": [
+        "button \"Add a price\"",
+        "button \"Settings\"",
+        "button[role=radio] \"# days\"",
+        "button[role=radio] \"Today\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"Add a price\"",
+        "button[role=radio] \"# days\"",
+        "button[role=radio] \"Today\""
+      ],
+      "390": [
+        "button \"Add a price\"",
+        "button[role=radio] \"# days\"",
+        "button[role=radio] \"Today\""
+      ],
+      "412": [
+        "button \"Add a price\"",
+        "button[role=radio] \"# days\"",
+        "button[role=radio] \"Today\""
+      ],
+      "768": [
+        "button \"Add a price\"",
+        "button \"Settings\"",
+        "button[role=radio] \"# days\"",
+        "button[role=radio] \"Today\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

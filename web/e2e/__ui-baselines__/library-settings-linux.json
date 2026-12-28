@@ -1,0 +1,32 @@
+{
+  "dark": {
+    "targets": {
+      "320": [],
+      "390": [],
+      "412": [],
+      "768": []
+    },
+    "known": {
+      "200% text zoom": [
+        "<button> \"Keep it on\" clips at #%: #x# in #x#",
+        "<div> \"MorePower user viewAddPower user viewAdd\" clips at #%: #x# in #x#",
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [],
+      "390": [],
+      "412": [],
+      "768": []
+    },
+    "known": {
+      "200% text zoom": [
+        "<button> \"Keep it on\" clips at #%: #x# in #x#",
+        "<div> \"MorePower user viewAddPower user viewAdd\" clips at #%: #x# in #x#",
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

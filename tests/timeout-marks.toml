@@ -1,0 +1,995 @@
+# Every per-test timeout under tests/, with the cap it sets and why the test needs it.
+#
+# The suite's default cap is `--timeout` in pyproject.toml's addopts. A test that needs another
+# one carries `pytest.mark.timeout(N)`, and that mark is listed here by its site: the file and the
+# scope it sits in (see tests/timeout_marks.py). The CI contract row
+# `every-timeout-mark-is-listed-with-its-reason` fails on a mark this list lacks, an entry whose
+# mark is gone, a cap that differs, and an entry with no reason. Adding an entry is the reviewed
+# act; a mark that is deleted takes its entry with it. Main's CI contract over a head runs with
+# main's entries for the files it lays over the head, and the head's for the rest
+# (tools/ci/contract.py's overlaid_marks).
+
+[[mark]]
+site = "tests/rails/test_a_nested_pytest_keeps_a_basetemp_of_its_own_tree.py::test_every_nested_pytest_starts_through_the_helper"
+cap = 60
+reason = "a census of every test module for a pytest it starts; 26 s on CI at worst (breadth's rails-macos leg, 2026-10-31)"
+
+[[mark]]
+site = "tests/rails/test_keychain_namespace_census.py::test_every_keychain_call_names_the_homes_own_namespace"
+cap = 60
+reason = "a census of the package for every keychain call; 26 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_keychain_namespace_census.py::test_the_census_reads_the_real_keychain_calls"
+cap = 40
+reason = "a census of the package for every keychain call, built once for the module by whichever of its tests runs first (_census); 20 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_bundled_model_gate.py::test_the_drive_completes_a_first_turn_on_the_signed_off_weight"
+cap = 840
+reason = "a cold cache's first fetch of the signed-off weight (600 s), the drive (180 s) and a minute to check the copy"
+
+[[mark]]
+site = "tests/test_bundled_model_gate.py::test_the_drive_writes_no_credential_and_no_provider_row"
+cap = 840
+reason = "a cold cache's first fetch of the signed-off weight (600 s), the drive (180 s) and a minute to check the copy"
+
+[[mark]]
+site = "tests/test_child_output_reaches_the_log_masked.py::test_every_log_sink_the_tree_makes_masks_what_it_writes"
+cap = 150
+reason = "a census of every log sink the package makes, each driven; 72 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_container_runtime_census.py::test_the_census_sees_the_modules_that_drive_a_runtime"
+cap = 150
+reason = "a census of every test module for a container runtime it drives; 74 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_dev_tools_act_only_on_a_named_scratch_home.py::test_seed_tasks_seeds_the_named_scratch_home"
+cap = 50
+reason = "the dev tool run as a program against a real gateway on a scratch home; 21 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/documents/test_document_parser_limits.py::TestBlockCap.test_the_issue_repro_is_bounded_at_the_real_cap"
+cap = 50
+reason = "walks the shipped 20,000-block cap itself, which is the point of the test; 21 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_inert_surface_baseline_tree.py::test_every_inert_surface_is_listed_with_its_reason"
+cap = 100
+reason = "the inert-surface census, built once a worker by whichever of its tests runs first (_inventory), from the suite's shared trees, which are parsed outside the test's time: every export of the package read against every signature; 21.3 s alone locally at load average 40, where main's took 32 s, which CI ran in 62 s (rails leg 2, run 44459096797)"
+
+[[mark]]
+site = "tests/rails/test_inert_surface_baseline_tree.py::test_a_planted_surface_fails_by_name_and_a_wired_one_by_its_line"
+cap = 100
+reason = "the inert-surface census, built once a worker by whichever of its tests runs first (_inventory), from the suite's shared trees, which are parsed outside the test's time; 21.0 s alone locally at load average 40, where main's took 32 s, which CI ran in 62 s (rails leg 2, run 44459096797)"
+
+[[mark]]
+site = "tests/rails/test_inert_surface_baseline_tree.py::test_the_real_config_reader_census_fires_and_clears_an_accessor"
+cap = 100
+reason = "the inert-surface census, built once a worker by whichever of its tests runs first (_inventory), from the suite's shared trees, which are parsed outside the test's time; 19.5 s alone locally at load average 40, where main's took 32 s, which CI ran in 62 s (rails leg 2, run 44459096797)"
+
+[[mark]]
+site = "tests/rails/test_inert_surface_baseline_tree.py::test_the_lineage_false_red_is_gone_and_its_iteration_site_is_seen"
+cap = 100
+reason = "the inert-surface census, built once a worker by whichever of its tests runs first (_inventory), from the suite's shared trees, which are parsed outside the test's time, and a sweep of the same trees for the lineage's iteration sites; 26.1 s alone locally at load average 40, where main's took 32 s, which CI ran in 62 s (rails leg 2, run 44459096797)"
+
+[[mark]]
+site = "tests/rails/test_inert_surface_baseline_tree.py::test_the_enum_census_still_finds_a_nontrivial_population"
+cap = 100
+reason = "the inert-surface census, built once a worker by whichever of its tests runs first (_inventory), from the suite's shared trees, which are parsed outside the test's time, and an enum sweep of the same trees; 22.9 s alone locally at load average 40, where main's took 32 s, which CI ran in 62 s (rails leg 2, run 44459096797)"
+
+[[mark]]
+site = "tests/rails/test_provider_instance_secrets_tree.py::test_every_config_bearing_surface_also_preserves_secrets_if_it_writes"
+cap = 50
+reason = "a census of the package for every config-bearing surface; 23 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::ROW_TIMEOUTS[every rail lives in tests/rails]"
+cap = 190
+reason = "the rails census over the tree: every test module parsed and walked; 94 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::READ_THROUGH_TIMEOUTS[every catalogue command is the workflow's]"
+cap = 240
+reason = "the row's 74 planted controls read twice, its legs written out and through run-job (#5600); the row alone is 58 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::READ_THROUGH_TIMEOUTS[no suite step keeps pytest's temporary folders under the runner's home]"
+cap = 60
+reason = "the row's planted controls read twice, its legs written out and through run-job (#5600): twice the suite's 30 s default"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::READ_THROUGH_TIMEOUTS[breadth-each-suite-leg-is-held-to-its-own-planned-ids]"
+cap = 60
+reason = "the row's planted controls read twice, its legs written out and through run-job (#5600): twice the suite's 30 s default"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::READ_THROUGH_TIMEOUTS[every suite shard runs its share of its run's one plan]"
+cap = 60
+reason = "the row's planted controls read twice, its legs written out and through run-job (#5600): twice the suite's 30 s default"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::READ_THROUGH_TIMEOUTS[every pytest step that runs the suite sets its worker count]"
+cap = 60
+reason = "the row's planted controls read twice, its legs written out and through run-job (#5600): twice the suite's 30 s default"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::READ_THROUGH_TIMEOUTS[no-macos-14-and-no-coverage-on-a-push]"
+cap = 60
+reason = "the row's planted controls read twice, its legs written out and through run-job (#5600): twice the suite's 30 s default"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::READ_THROUGH_TIMEOUTS[nothing-throws-an-exit-status-away-unseen]"
+cap = 80
+reason = "the row's planted controls read twice, its legs written out and through run-job (#5600): twice its own 40 s cap"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::READ_THROUGH_TIMEOUTS[each-whole-tree-check-runs-in-every-tier-that-needs-it-as-a-step-that-fails-its-job]"
+cap = 140
+reason = "the row's planted controls read twice, its legs written out and through run-job (#5600): twice its own 70 s cap"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::READ_THROUGH_TIMEOUTS[breadth-collection-parses-loads-the-guard-over-the-whole-suite]"
+cap = 60
+reason = "the row's planted controls read twice, its legs written out and through run-job (#5600): twice the suite's 30 s default"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::READ_THROUGH_TIMEOUTS[breadth-freshness-reads-its-own-ref]"
+cap = 60
+reason = "the row's planted controls read twice, its legs written out and through run-job (#5600): twice the suite's 30 s default"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::READ_THROUGH_TIMEOUTS[breadth-non-reusable-legs-match-the-jobs]"
+cap = 60
+reason = "the row's planted controls read twice, its legs written out and through run-job (#5600): twice the suite's 30 s default"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::READ_THROUGH_TIMEOUTS[no workflow command passes --no-cov]"
+cap = 60
+reason = "the row's planted controls read twice, its legs written out and through run-job (#5600): twice the suite's 30 s default"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::ROW_TIMEOUTS[every catalogue command is the workflow's]"
+cap = 120
+reason = "74 planted controls, each the catalogue and both workflows read and matched token for token; 58 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::ROW_TIMEOUTS[every workflow that runs on pull_request is cancelled when the pull request closes]"
+cap = 80
+reason = "18 planted controls, each every workflow's groups evaluated against event contexts; 37 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::ROW_TIMEOUTS[every-timeout-mark-is-listed-with-its-reason]"
+cap = 80
+reason = "the walk of every module under tests/ for its marks, and 17 planted controls; 36 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::ROW_TIMEOUTS[no-workflow-job-outside-the-catalogue-runs-a-test]"
+cap = 90
+reason = "47 planted controls, each every workflow's jobs read against the catalogue; 41 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::ROW_TIMEOUTS[every fail-closed test module carries the security marker]"
+cap = 70
+reason = "the security census over every test module, and 9 planted controls; 30 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::ROW_TIMEOUTS[each-whole-tree-check-runs-in-every-tier-that-needs-it-as-a-step-that-fails-its-job]"
+cap = 70
+reason = "27 planted controls, each the catalogue's tiers read for every whole-tree check; 34 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::ROW_TIMEOUTS[no test takes an unlisted fixed wait of half a second or more]"
+cap = 60
+reason = "the fixed-wait census over every test module, and 5 planted controls; 27 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::ROW_TIMEOUTS[no test walks a source root itself]"
+cap = 50
+reason = "the private-walk census over every test module, and 12 planted controls; 24 s on CI (main x3, S27, breadth; 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::ROW_TIMEOUTS[no workflow that runs candidate code posts the merge-verdict check]"
+cap = 60
+reason = "29 planted controls, each every workflow read for what posts the verdict; 27 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::ROW_TIMEOUTS[every concurrency group a candidate joins keys on its pull request or its head]"
+cap = 50
+reason = "35 planted controls, each every workflow's concurrency groups read; 24 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_contract.py::ROW_TIMEOUTS[nothing-throws-an-exit-status-away-unseen]"
+cap = 40
+reason = "the masking census over every workflow and script, and 11 planted controls; 18 s on CI (main x3, S27, breadth; 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_supply_chain_contract.py::ROW_TIMEOUTS[run-install]"
+cap = 90
+reason = "101 planted controls, each the row's own supply-chain rules over the tree's files; 121 s on CI before #5362 ran only the row's rules, then 11.6 s on this machine with a scaffold copy for each control, 3.4 s planting each in one scaffold (load 14) and 21 s beside its siblings at -n 2 at load 45 (2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_supply_chain_contract.py::ROW_TIMEOUTS[run-install-scripts]"
+cap = 40
+reason = "57 planted controls, each the row's own supply-chain rules over the tree's files; 68 s on CI before #5362 ran only the row's rules, then 5.4 s on this machine with a scaffold copy for each control, 1.8 s planting each in one scaffold (load 14) and 12 s beside its siblings at -n 2 at load 45 (2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_agent_safety_rules_census_tree.py::test_every_site_that_names_its_agent_hands_it_its_own_instructions"
+cap = 50
+reason = "a census of the package for every site that builds an agent; 22 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_archive_writer_census.py::test_no_archive_is_written_around_the_private_writer"
+cap = 40
+reason = "a census of the package for every archive and export write; 16 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_browser_gate_stays_out_of_pytest_tree.py::TestNoPytestModuleShellsTheBrowserGate.test_no_collected_module_launches_the_browser"
+cap = 40
+reason = "a census of every test module for a browser launch; 18 s on CI at worst (breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_by_name_load_census_tree.py::test_every_package_module_a_site_loads_is_carried"
+cap = 40
+reason = "a census of the package for every module loaded by name; 19 s on CI at worst (breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_capabilities_tree.py::test_the_prefilter_and_a_full_parse_find_the_same_probes"
+cap = 70
+reason = "a full parse of the tree, held against the prefilter it proves; 35 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_python_suite_inputs_tree.py::test_the_census_is_not_vacuous"
+cap = 40
+reason = "a census of every path the suite's modules read; 17 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_each_tree_check_runs_in_one_place.py::test_no_suite_module_starts_reading_docs"
+cap = 70
+reason = "a census of every suite module for a whole-tree check or a docs read; 31 s on CI at worst (breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_each_tree_check_runs_in_one_place.py::test_no_whole_tree_check_gains_a_copy_in_the_suite"
+cap = 80
+reason = "a census of every suite module for a whole-tree check or a docs read; 37 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_event_loop_whole_file_census.py::test_nothing_new_on_the_event_loop_copies_moves_or_hashes_a_whole_file"
+cap = 50
+reason = "a census of the package for whole-file work on the event loop; 24 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_http_error_codes_append_only_tree.py::test_a_planted_dynamic_code_site_fails_by_name_and_a_fixed_one_by_its_line"
+cap = 50
+reason = "a census of the package's error-code sites, then a planted and a fixed one; 22 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_native_capability_contract_tree.py::test_bundle_owned_capability_has_no_core_implementation"
+cap = 50
+reason = "a census of the package for each bundle-owned capability; 21 s on CI at worst (breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_resilience_degraded_lint_tree.py::test_every_one_shot_call_site_is_mapped"
+cap = 40
+reason = "a census of the package for every one-shot call site; 18 s on CI at worst (breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_stored_upload_scan_census.py::test_every_route_that_reads_an_uploaded_body_is_named"
+cap = 40
+reason = "a census of the routes for every one that reads an uploaded body; 16 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_structural_baseline_tree.py::test_committed_baseline_is_not_stale_on_the_shrink_side"
+cap = 70
+reason = "each structural ratchet's baseline rendered fresh from the tree; 34 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_wire_error_envelope_census.py::test_a_planted_unclassifiable_payload_fails_by_name_and_a_fixed_one_by_its_line"
+cap = 60
+reason = "the error-envelope census over every route, then a planted and a fixed payload; 26 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_a_child_a_test_starts_imports_the_tree_under_test.py::test_a_run_with_another_personalclaw_on_its_path_still_hands_its_children_this_tree"
+cap = 50
+reason = "a child pytest run with another personalclaw on its path, as the gateway-address proof runs one (23 s on CI at worst, breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_a_headless_gateway_serves_its_channels.py::test_a_headless_gateway_answers_its_channel_through_the_door"
+cap = 50
+reason = "a real gateway started in a child process and driven over its channel; 24 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_a_headless_gateway_serves_its_channels.py::test_a_headless_gateway_serves_no_dashboard_page_and_answers_its_clients"
+cap = 40
+reason = "a real gateway started in a child process and driven over its channel; 17 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_a_headless_gateway_serves_its_channels.py::test_the_full_gateway_answers_the_same_channel_and_serves_the_dashboard"
+cap = 50
+reason = "a real gateway started in a child process and driven over its channel; 24 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_a_test_never_inherits_a_running_gateways_address.py::test_a_run_started_from_a_gateways_shell_does_not_inherit_its_address"
+cap = 50
+reason = "a child pytest run from a gateway's shell; 23 s on CI at worst (breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_a_text_that_cannot_be_masked_is_withheld.py::test_no_masker_in_the_tree_falls_back_to_the_text_it_could_not_mask"
+cap = 90
+reason = "a census of the package for every masker and its fallback; 41 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_a_workflow_step_works_in_its_own_runs_folder.py::test_an_in_place_run_admits_only_its_own_projects_tree"
+cap = 40
+reason = "real workflow runs, each step spawned in its runs folder; 16 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_active_home_is_the_only_home.py::test_no_module_but_the_loader_resolves_the_home"
+cap = 50
+reason = "a census of the package for every place that resolves the home; 22 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_active_home_is_the_only_home.py::test_the_scan_sees_the_resolvers_own_rule"
+cap = 50
+reason = "a census of the package for every place that resolves the home; 22 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_agent_reference.py::test_checked_in_reference_matches_a_fresh_render"
+cap = 40
+reason = "renders the offline reference: the route census over the whole package, parsed once since #5359 (7.8 s to 3.0 s locally); 35 s on CI before it (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_agent_reference.py::test_reference_examples_carry_no_invented_params"
+cap = 40
+reason = "renders the offline reference: the route census over the whole package, parsed once since #5359 (7.8 s to 3.0 s locally); 33 s on CI before it (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_agent_reference.py::test_reference_has_the_four_expected_files"
+cap = 40
+reason = "renders the offline reference: the route census over the whole package, parsed once since #5359 (7.8 s to 3.0 s locally); 35 s on CI before it (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_agent_reference.py::test_tools_reference_lists_every_provider"
+cap = 40
+reason = "renders the offline reference: the route census over the whole package, parsed once since #5359 (7.8 s to 3.0 s locally); 34 s on CI before it (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_app_api_permission_scope.py::test_no_registered_route_under_an_owner_only_root_is_app_reachable"
+cap = 40
+reason = "the route census over the whole package, parsed once since #5359 (7.8 s to 3.0 s locally); 33 s on CI before it (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_app_api_permission_scope.py::test_no_registry_root_is_a_fiction"
+cap = 40
+reason = "the route census over the whole package, parsed once since #5359 (7.8 s to 3.0 s locally); 32 s on CI before it (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_app_api_permission_scope.py::test_what_a_person_typed_into_a_widget_is_the_owners_alone"
+cap = 40
+reason = "the route census over the whole package, as the two tests above read it: whichever of the three runs first builds it"
+
+[[mark]]
+site = "tests/test_app_owned_skills.py::test_a_kept_note_one_test_leaves_unsaid_is_not_the_next_tests_to_say"
+cap = 50
+reason = "a child pytest that runs two of this file's tests in the order breadth's random-order leg ran them (4.6 s locally under coverage); the like child pytest of tests/test_a_child_a_test_starts_imports_the_tree_under_test.py took 23 s on CI at worst"
+
+[[mark]]
+site = "tests/test_baseline_denylist_integrity.py::TestSharedSource.test_no_module_keeps_a_second_in_code_copy_of_the_baseline"
+cap = 50
+reason = "a census of the package for a second copy of the baseline denylist; 20 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_baseline_denylist_integrity.py::TestStrictlyAdditiveUserConfig.test_the_effective_set_is_a_superset_of_the_baseline_for_any_user_config"
+cap = 60
+reason = "the effective denylist built once for each baseline entry given as a user's config; 28 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_browse_cdp_live.py::test_a_denied_cross_site_frame_is_blanked_and_the_page_keeps_working"
+cap = 130
+reason = "a real Chromium through every frame case, each with a fixed 2-3 s settle; 60 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_by_name_load_census.py::TestTheBundleNamesOnlyWhatExists.test_every_name_is_a_module_of_the_package"
+cap = 40
+reason = "a census of the package's by-name loads against the desktop bundle; 15 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_by_name_load_census.py::TestTheNativeAppsReachTheBundle.test_every_factory_is_carried_or_ships_as_package_data"
+cap = 40
+reason = "a census of the package's by-name loads against the desktop bundle; 15 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_ci_report.py::test_what_each_added_run_costs_the_reader_falls_off_and_90_days_stay_under_512_mb"
+cap = 170
+reason = "the report read over 90 days of generated history, measured run by run; 82 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_container_runtime_census.py::test_no_test_drives_a_container_runtime_without_asking_the_opt_in"
+cap = 180
+reason = "a census of every test module for a container runtime it drives; 86 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_context.py::TestMemoryScopedByCwdProperty.test_memory_scoped_by_cwd_in_build_session_context"
+cap = 40
+reason = "a hypothesis property: a session context built for each generated working directory; 15 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_dependency_bounds.py::test_the_locked_pyav_decodes_audio_through_faster_whisper"
+cap = 40
+reason = "the locked PyAV decoding real audio through faster-whisper; 17 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/documents/test_document_parser_limits.py::TestKnownCleanCorpus.test_an_ordinary_large_spreadsheet_is_not_refused"
+cap = 40
+reason = "the parsers over the issue's real-size documents at the real caps; 16 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_every_database_in_a_backup_is_one_consistent_file.py::test_a_declared_store_held_open_is_in_the_snapshot_whole"
+cap = 40
+reason = "a real snapshot of a home whose stores are held open; 18 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_harness_validate.py::test_the_web_profile_passes_on_an_uncommitted_tree"
+cap = 60
+reason = "the web profile's three run-job processes over a planted checkout, with a stub npm, npx and node; 3.4 to 9.1 s alone on a Mac at loads 36 to 49, and past 30 s once inside a loaded local set (loads 30 to 50, the disk busy, 2026-11-12)"
+
+[[mark]]
+site = "tests/test_import_scan_answers_before_reading_a_long_history.py::test_a_history_imports_as_a_job_within_a_generous_ceiling"
+cap = 50
+reason = "a long generated history scanned and imported for real; 20 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_import_scan_answers_before_reading_a_long_history.py::test_a_looked_then_read_listing_is_the_listing_a_full_read_makes"
+cap = 50
+reason = "a long generated history scanned and imported for real; 20 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_import_scan_answers_before_reading_a_long_history.py::test_a_scan_holds_no_conversation_and_the_reading_pass_one_at_a_time"
+cap = 40
+reason = "a long generated history scanned and imported for real; 18 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_import_scan_answers_before_reading_a_long_history.py::test_the_first_answer_does_not_grow_with_how_much_history_there_is"
+cap = 60
+reason = "a hang guard sized to the row's work: six first answers over two 1,500-file histories; its time rail is the in-run ratio, and its line count is asserted; 10.2 s on CI at worst over today's macOS shards, and past 30 s on one loaded shard (2026-11-30)"
+
+[[mark]]
+site = "tests/test_importing_personalclaw_touches_no_home.py::test_the_offline_reference_renders_without_touching_a_home"
+cap = 40
+reason = "renders the offline reference in a child process, parsed once since #5359 (7.8 s to 3.0 s locally); 32 s on CI before it (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_knowledge_longrun_validation.py::test_health_over_a_hundred_item_store"
+cap = 50
+reason = "a hundred-item knowledge store built and checked for real; 21 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_library_counts_are_true.py::test_the_total_and_every_count_are_true_over_5000_things"
+cap = 60
+reason = "a home of 5,000 things read twice whole, its 200 artifacts seeded as the provider's records (no longer 200 creates, which were most of the 7.5 s alone of 2026-11-11 and past 90 s on a loaded CI leg); 2.1 s alone on battery (2026-11-28)"
+
+[[mark]]
+site = "tests/test_mcp_import_from_claude_code_keeps_the_server.py::test_an_imported_server_is_kept_and_still_runs_after_a_restart"
+cap = 50
+reason = "a real MCP server imported, then started again after a restart; 21 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_mcp_import_list_shows_no_secret_and_reads_claude_config_dir.py::test_claude_code_is_read_and_written_where_claude_config_dir_puts_it"
+cap = 40
+reason = "the agent CLI's config read and written in a child process; 17 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_one_gateway_per_home.py::test_the_claim_ends_with_its_process"
+cap = 60
+reason = "real gateway processes claiming one home, one killed; 29 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_optimize_harness_runs_to_its_proposal.py::test_a_search_within_its_budget_whose_candidates_improve_files_its_winner"
+cap = 60
+reason = "the optimize harness running real workflow searches to a proposal; 25 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_outside_text_doors_census.py::test_a_door_that_stops_going_through_the_one_function_fails_the_census"
+cap = 50
+reason = "the outside-text census over the package, run again for each planted door; 24 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_outside_text_doors_census.py::test_a_new_door_that_fences_without_the_screen_fails_the_census"
+cap = 40
+reason = "the outside-text census over the package, run again for each planted door; 17 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_outside_text_doors_census.py::test_a_new_screen_beside_the_door_fails_the_census"
+cap = 50
+reason = "the outside-text census over the package, run again for each planted door; 25 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_outside_text_doors_census.py::test_every_place_core_fences_or_screens_text_for_a_model_is_listed"
+cap = 50
+reason = "the outside-text census over the package, run again for each planted door; 24 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_outside_text_doors_census.py::test_the_census_reads_the_whole_tree"
+cap = 50
+reason = "the outside-text census over the package, run again for each planted door; 23 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_outside_text_doors_census.py::test_the_one_function_both_screens_and_fences_and_nothing_else_does_both"
+cap = 50
+reason = "the outside-text census over the package, run again for each planted door; 24 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_outside_text_doors_census.py::test_the_owner_s_instruction_reaches_an_event_only_from_her_settings"
+cap = 40
+reason = "the outside-text census over the package, run again for each planted door; 16 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_provider_availability_never_blocks.py::test_a_hook_that_never_returns_is_unknown_at_the_deadline_and_its_child_is_killed"
+cap = 40
+reason = "a hook that never returns, held to its real deadline and its child killed; 15 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_python_children_in_the_desktop_app.py::test_the_bundle_carries_every_declared_module"
+cap = 40
+reason = "every child interpreter the package starts, found and checked against the bundle; 17 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_quarantine.py::test_a_test_marked_security_at_collection_is_never_quarantined"
+cap = 60
+reason = "a child pytest over a planted suite, on two xdist workers; 27 s on CI at worst (breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_raw_durable_write_reds_the_gate.py::test_a_delegating_wrapper_does_not_red_this_gate"
+cap = 70
+reason = "the durable-write gate run over the whole tree, clean and with a plant; 34 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_raw_durable_write_reds_the_gate.py::test_a_raw_durable_write_reds_this_gate"
+cap = 110
+reason = "the durable-write gate run over the whole tree, clean and with a plant; 53 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_raw_durable_write_reds_the_gate.py::test_the_clean_tree_passes_this_gate"
+cap = 110
+reason = "the durable-write gate run over the whole tree, clean and with a plant; 51 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_route_census.py::test_the_census_is_read_once_for_the_process"
+cap = 40
+reason = "the route census over the whole package, read twice, parsed once since #5359 (7.8 s to 3.0 s locally); 29 s on CI before it (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_run_facts.py::test_each_process_records_its_platform_and_worker_count_once"
+cap = 50
+reason = "a child pytest on xdist workers, its junit read back; 21 s on CI at worst (breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_schedule_history.py::test_no_job_exceeds_its_SHARE_after_a_trim"
+cap = 40
+reason = "the schedule history appended, rotated and trimmed at its real sizes; 16 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_schedule_history.py::test_the_index_stays_NEWEST_FIRST"
+cap = 50
+reason = "the schedule history appended, rotated and trimmed at its real sizes; 24 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_shell_syntax_splits_a_line_as_bash_does.py::test_a_generated_line_is_read_as_bash_runs_it"
+cap = 100
+reason = "400 hypothesis-generated lines, each read by the shell reader and by a real bash, all under this one mark; 24 s on CI at worst (breadth's night, 2026-10-24), a 13.2 s call alone on a Mac at load 40, and past its 50 s cap inside a loaded local set at load 38 to 46 (2026-11-12)"
+
+[[mark]]
+site = "tests/test_test_values_have_no_real_token_format.py::test_a_provider_key_prefix_appears_only_where_the_shape_is_tested"
+cap = 60
+reason = "a census of every test module's string values against the published token formats; 25 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_test_values_have_no_real_token_format.py::test_no_test_value_has_a_published_token_format"
+cap = 50
+reason = "a census of every test module's string values against the published token formats; 24 s on CI at worst (breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_the_credential_screen_checks_a_long_command_in_bounded_time.py::test_the_regex_gives_the_old_verdict_on_every_line"
+cap = 80
+reason = "the credential screen and the old regex over the long-command corpora (256 KB lines); security-marked; 36 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_the_credential_screen_checks_a_long_command_in_bounded_time.py::test_the_screen_gives_the_old_answer_on_the_screens_real_inputs"
+cap = 60
+reason = "the credential screen and the old regex over the long-command corpora (256 KB lines); security-marked; 26 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_the_credential_screen_checks_a_repeated_read_command_in_bounded_time.py::test_the_screen_gives_the_old_answer_refusal_string_and_all"
+cap = 50
+reason = "the credential screen and a copy of the old loop over the repeated-read corpora; security-marked; 22 s on CI at worst (breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_the_credential_screen_checks_a_repeated_read_command_in_bounded_time.py::test_the_two_steps_answer_as_the_regex_on_the_screens_inputs"
+cap = 90
+reason = "the credential screen and a copy of the old loop over the repeated-read corpora; security-marked; 40 s on CI at worst (breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_the_credential_screen_reads_each_distinct_part_of_a_long_command_once.py::test_every_screen_gives_the_same_answer"
+cap = 120
+reason = "the four screens and a copy of the old loop over the long-command corpora, each line repeated; security-marked; 56 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_the_credential_screen_reads_each_distinct_part_of_a_long_command_once.py::test_the_reading_names_the_same_paths_in_the_same_order"
+cap = 50
+reason = "the four screens and a copy of the old loop over the long-command corpora, each line repeated; security-marked; 21 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_the_credential_screen_reads_each_distinct_part_of_a_long_command_once.py::test_with_the_real_budget_every_screen_gives_the_answer_it_gave"
+cap = 110
+reason = "the four screens and a copy of the old loop over the long-command corpora, each line repeated; security-marked; 52 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_the_overlay_store_follows_the_skills_folder_it_is_asked_about.py::test_a_test_that_moved_the_skills_folder_leaves_the_next_ones_overlays_alone"
+cap = 60
+reason = "a child pytest over a planted suite, in its real order; 25 s on CI at worst (breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_the_scanner_reads_install_instructions_as_code.py::test_a_skill_file_as_large_as_the_scanner_reads_scans_in_time_linear_in_its_size"
+cap = 180
+reason = "whole-app scans of a skill file as large as the scanner reads (16 MB) and, twice, of a quarter of it; the cap is twice the slowest run that passes on a linear scan (60 s for the whole and about 15 s for each quarter). 19.7 s on CI (a Linux merge leg, 2026-12-05), 19.0 s of it CPU across the three scans it compares"
+
+[[mark]]
+site = "tests/test_transcript_never_drops_user_content.py::test_a_long_answer_keeps_its_prompt_and_survives_a_restart"
+cap = 40
+reason = "a long answer's transcript written, then opened from disk and restored as a boot restores it; 18 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_trigger_budget_gate.py::test_a_24H_STORM_drops_NOTHING"
+cap = 50
+reason = "a 24-hour trigger storm run through the budget gate; 24 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_by_name_load_census_tree.py::test_the_census_is_not_vacuous"
+cap = 40
+reason = "a census of the package for every module loaded by name, built once for the module by whichever of its tests runs first (census); 19 s on CI at worst (breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_by_name_load_census_tree.py::test_the_census_finds_what_the_desktop_app_lost"
+cap = 40
+reason = "a census of the package for every module loaded by name, built once for the module by whichever of its tests runs first (census); 19 s on CI at worst (breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_by_name_load_census_tree.py::test_every_load_site_is_followed_or_classified"
+cap = 40
+reason = "a census of the package for every module loaded by name, built once for the module by whichever of its tests runs first (census); 19 s on CI at worst (breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_by_name_load_census_tree.py::test_every_other_module_a_site_loads_is_carried_or_left_out_on_purpose"
+cap = 40
+reason = "a census of the package for every module loaded by name, built once for the module by whichever of its tests runs first (census); 19 s on CI at worst (breadth's night, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_python_suite_inputs_tree.py::test_a_tracked_top_level_entry_the_list_does_not_name_fails"
+cap = 40
+reason = "a census of every path the suite's modules read, built once for the module by whichever of its tests runs first (swept); 17 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_ci_python_suite_inputs_tree.py::test_the_flake_is_left_out_on_purpose_and_plans_the_whole_tier"
+cap = 40
+reason = "a census of every path the suite's modules read, built once for the module by whichever of its tests runs first (swept); 17 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_event_loop_whole_file_census.py::test_the_census_sees_the_large_file_paths_hand_their_work_off"
+cap = 50
+reason = "a census of the package for whole-file work on the event loop, built once for the module by whichever of its tests runs first (_package_census); 24 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_stored_upload_scan_census.py::test_every_route_that_stores_an_upload_hands_it_to_the_scan"
+cap = 40
+reason = "a census of the routes for every one that reads an uploaded body, built once for the module by whichever of its tests runs first (_package_census); 16 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_stored_upload_scan_census.py::test_the_census_sees_the_upload_routes"
+cap = 40
+reason = "a census of the routes for every one that reads an uploaded body, built once for the module by whichever of its tests runs first (_package_census); 16 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_browse_cdp_live.py::test_a_denied_same_site_frame_is_blanked_as_it_starts_or_when_it_commits"
+cap = 130
+reason = "a real Chromium through every frame case, each with a fixed 2-3 s settle, built once for the module by whichever of its tests runs first (frames); 60 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_browse_cdp_live.py::test_a_denied_frame_nested_in_an_allowed_frame_is_blanked"
+cap = 130
+reason = "a real Chromium through every frame case, each with a fixed 2-3 s settle, built once for the module by whichever of its tests runs first (frames); 60 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_browse_cdp_live.py::test_an_allowed_frame_nested_in_an_allowed_frame_runs"
+cap = 130
+reason = "a real Chromium through every frame case, each with a fixed 2-3 s settle, built once for the module by whichever of its tests runs first (frames); 60 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_browse_cdp_live.py::test_a_frame_that_moves_itself_to_a_denied_host_is_blanked"
+cap = 130
+reason = "a real Chromium through every frame case, each with a fixed 2-3 s settle, built once for the module by whichever of its tests runs first (frames); 60 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_browse_cdp_live.py::test_a_dedicated_worker_runs_exactly_where_the_page_guard_does_not_reach"
+cap = 130
+reason = "a real Chromium through every frame case, each with a fixed 2-3 s settle, built once for the module by whichever of its tests runs first (frames); 60 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_browse_cdp_live.py::test_a_denied_frame_in_an_allowed_frames_process_is_blanked"
+cap = 130
+reason = "a real Chromium through every frame case, each with a fixed 2-3 s settle, built once for the module by whichever of its tests runs first (frames); 60 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_browse_cdp_live.py::test_an_allowed_frame_inside_a_sandboxed_frame_runs"
+cap = 130
+reason = "a real Chromium through every frame case, each with a fixed 2-3 s settle, built once for the module by whichever of its tests runs first (frames); 60 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_browse_cdp_live.py::test_a_denied_frame_removed_or_re_pointed_never_costs_the_page"
+cap = 130
+reason = "a real Chromium through every frame case, each with a fixed 2-3 s settle, built once for the module by whichever of its tests runs first (frames); 60 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_browse_cdp_live.py::test_going_back_after_a_frame_was_blanked_leaves_the_page"
+cap = 130
+reason = "a real Chromium through every frame case, each with a fixed 2-3 s settle, built once for the module by whichever of its tests runs first (frames); 60 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_browse_cdp_live.py::test_going_back_after_a_cross_site_frame_was_blanked_leaves_the_page"
+cap = 130
+reason = "a real Chromium through every frame case, each with a fixed 2-3 s settle, built once for the module by whichever of its tests runs first (frames); 60 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_browse_cdp_live.py::test_a_page_back_from_the_cache_with_a_denied_frame_live_has_it_blanked"
+cap = 130
+reason = "a real Chromium through every frame case, each with a fixed 2-3 s settle, built once for the module by whichever of its tests runs first (frames); 60 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_browse_cdp_live.py::test_going_back_past_the_page_a_teardown_left_never_asks_its_host_again"
+cap = 130
+reason = "a real Chromium through every frame case, each with a fixed 2-3 s settle, built once for the module by whichever of its tests runs first (frames); 60 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_browse_cdp_live.py::test_a_busy_frame_holds_neither_a_new_frame_nor_a_read"
+cap = 130
+reason = "a real Chromium through every frame case, each with a fixed 2-3 s settle, built once for the module by whichever of its tests runs first (frames); 60 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_browse_cdp_live.py::test_the_run_tab_never_holds_a_service_worker_and_lets_worklets_run"
+cap = 130
+reason = "a real Chromium through every frame case, each with a fixed 2-3 s settle, built once for the module by whichever of its tests runs first (frames); 60 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_browse_cdp_live.py::test_a_pdf_and_an_embedded_pdf_are_shown"
+cap = 130
+reason = "a real Chromium through every frame case, each with a fixed 2-3 s settle, built once for the module by whichever of its tests runs first (frames); 60 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_dev_tools_act_only_on_a_named_scratch_home.py::test_a_validator_is_clean_on_the_named_scratch_home"
+cap = 50
+reason = "the dev tool run as a program against a real gateway on a scratch home, built once for the module by whichever of its tests runs first (scratch_gateway); 21 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_dev_tools_act_only_on_a_named_scratch_home.py::test_the_tool_universe_validator_runs_its_checks_on_the_named_scratch_home"
+cap = 50
+reason = "the dev tool run as a program against a real gateway on a scratch home, built once for the module by whichever of its tests runs first (scratch_gateway); 21 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_dev_tools_act_only_on_a_named_scratch_home.py::test_the_classify_smoke_reads_the_named_scratch_homes_models"
+cap = 50
+reason = "the dev tool run as a program against a real gateway on a scratch home, built once for the module by whichever of its tests runs first (scratch_gateway); 21 s on CI at worst (breadth's coverage leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_a_stop_never_waits_forever_on_a_cancelled_task_tree.py::test_no_stop_waits_without_a_bound_on_a_task_it_cancelled"
+cap = 40
+reason = "a census of the package for every stop that cancels a task tree; 18 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_provider_instance_secrets_tree.py::test_no_config_carrying_wire_shape_escapes_the_census"
+cap = 40
+reason = "a census of the package for every config-bearing surface; 18 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_provider_instance_secrets_tree.py::test_no_route_hands_a_provider_config_to_the_wire_unmasked"
+cap = 40
+reason = "a census of the package for every config-bearing surface; 19 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_provider_instance_secrets_tree.py::test_the_scan_is_not_vacuous"
+cap = 40
+reason = "a census of the package for every config-bearing surface; 19 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_provider_instance_secrets_tree.py::test_values_the_census_cannot_classify_do_not_grow"
+cap = 40
+reason = "a census of the package for every config-bearing surface; 19 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_spawn_env_audit_tree.py::test_the_census_is_the_ceiling_audits"
+cap = 40
+reason = "a census of the package for every child it spawns and the environment it hands it; 16 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_the_suite_never_reaches_the_machines_keychain_tree.py::test_no_test_switches_the_keychain_but_through_the_stub"
+cap = 40
+reason = "a census of every test module for a switch of the keychain; 16 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_workflow_definition_writer_census_tree.py::test_the_census_reads_every_kind_of_door"
+cap = 40
+reason = "a census of the package for every workflow-definition writer; 19 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_config_loader.py::TestConfigLoaderProperties.test_load_to_dict_round_trip"
+cap = 40
+reason = "a hypothesis property: each generated config written and loaded back; 18 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_a_stage_gate_judges_what_the_stage_did.py::test_the_gateway_answers_while_a_drained_stages_gate_reads_what_it_changed"
+cap = 60
+reason = "a code loop driven for real to the poll that reaps its two task workers, merges their worktrees and judges the stage, with one git step held off the event loop until the test lets it go; 5.9 to 7.8 s alone on a Mac at a 1-minute load near 30 (2026-11-13), the shape of its file's other driven tests, which reach 30 s under load"
+
+[[mark]]
+site = "tests/test_a_stage_gate_judges_what_the_stage_did.py::test_a_stage_that_changed_two_files_passes_on_what_its_gate_observed"
+cap = 50
+reason = "a code loop driven to its stage gate for real: a worktree per task, the merge, and each check the supervisor runs as a child process; 20 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_a_stage_gate_judges_what_the_stage_did.py::test_a_criterion_held_from_outside_the_stage_asks_its_owner_at_once"
+cap = 60
+reason = "a code loop's stage gate driven for real, whose git subprocess calls (loop/worktree.py's _git, from commits_not_by and the merge's sparse_scope) take most of it: 15 to 30 s at a 1-minute load of 41 to 59 on main and on a branch alike, and past 30 s once on each (2026-11-11)"
+
+[[mark]]
+site = "tests/test_a_stage_gate_says_which_criterion_failed_and_reads_the_task_outputs.py::test_a_stage_is_judged_when_its_last_task_worker_is_done_and_the_loop_ends"
+cap = 60
+reason = "a code loop's stage gate driven for real, attended and not, whose git subprocess calls (loop/worktree.py's _git, from commits_not_by) take most of it: 9 to 20 s at a 1-minute load of 41 to 59 on main and on a branch alike, and past 30 s once in a full local run at a load near 29 (2026-11-11)"
+
+[[mark]]
+site = "tests/test_schedule_history.py::test_a_NOISY_job_does_not_evict_every_OTHER_automation"
+cap = 40
+reason = "the schedule history appended, rotated and trimmed at its real sizes; 15 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_rails_select_names_the_rails_a_change_reads_tree.py::test_each_break_selects_the_rail_it_broke_and_an_unread_path_neither"
+cap = 100
+reason = "a child pytest of two rails with every read it makes recorded on the real tree, built by this test as its module fixture; 50 s on CI at worst (rails (1), 2026-10-24), and the child is held to 90 s"
+
+[[mark]]
+site = "tests/rails/test_every_security_closure_is_complete_tree.py::_GRAPH_CAP"
+cap = 120
+reason = "the select import graph over the whole tree, parsed once for the module (the graph fixture) and walked for every security-marked deep module's closure; 28.5 s here with a cold graph, 14.9 s of it the graph build (12-03), past 30 s on a cold CI leg (rails 3, run 47204155632)"
+
+[[mark]]
+site = "tests/rails/test_select_tree.py::_GRAPH_CAP"
+cap = 120
+reason = "the select import graph over the whole tree (about 4,700 modules), parsed once for the module by whichever of its tests runs first (_graph); another worker waits on its cache's lock; 13-15 s here, past 30 s on a loaded CI leg (rails 2, run 40142504131)"
+
+[[mark]]
+site = "tests/rails/test_main_contract_over_a_head_tree.py::_TREE"
+cap = 300
+reason = "each plant lays out the committed tree as a worktree (9,239 files) and runs one test of one of main's contract rails over it, before and after its edit; 5.5 s at a load of 9, and at a load of 22 the checkout alone took 28.7 s, 3.4 s of it CPU and the rest waiting on the disk, of a plant's ~36 s; a plant past 60 s timed out on a Mac at a load of about 25 (2026-10-27); alone on a Mac at loads 29 to 46 the slowest plant took 75 s and the dropped-job plant 37 to 73 s, and that plant went past 150 s once inside a loaded local set (2026-11-12)"
+
+[[mark]]
+site = "tests/test_a_test_left_failing_by_another_is_traced_to_it.py::test_a_planted_polluter_is_found_in_at_most_12_pytest_runs"
+cap = 120
+reason = "11 pytest runs over a planted tree of 256 tests, each a fresh interpreter; 17 s here at a load of 38 (2026-10-26)"
+
+[[mark]]
+site = "tests/rails/test_e2e_gateway_home_is_the_runs_tree.py::test_a_failed_runs_kept_gateway_log_holds_no_credential_and_no_token"
+cap = 90
+reason = "boots a real gateway as the harness does, signs in, stops it and runs the harness's own clean-up in node: 22 s measured (2026-10-28), so about 4x that; its own waits (READY 45 s, stop 15 s, node 20 s) end within it"
+
+[[mark]]
+site = "tests/rails/test_no_route_the_shell_polls_opens_a_database_on_the_event_loop.py::test_no_route_the_shell_polls_opens_a_database_on_the_event_loop"
+cap = 50
+reason = "the whole-file census's walk of the package, following databases opened, built once for the module by whichever of its tests runs first (_package_opens); 7 s here, and the census's own walk 24 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_no_route_the_shell_polls_opens_a_database_on_the_event_loop.py::test_the_walk_sees_the_running_list_hand_its_stores_off"
+cap = 50
+reason = "the whole-file census's walk of the package, following databases opened, built once for the module by whichever of its tests runs first (_package_opens); 7 s here, and the census's own walk 24 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/rails/test_no_route_the_shell_polls_opens_a_database_on_the_event_loop.py::test_the_shells_pollers_are_followed_to_their_handlers"
+cap = 50
+reason = "follows each poller to its handler through the whole-file census's walk of the package, built once for the module by whichever of its tests runs first (_package_opens); 7 s here, and the census's own walk 24 s on CI at worst (a merge leg, 2026-10-24)"
+
+[[mark]]
+site = "tests/test_destructive_toggle_guard.py::test_no_boolean_toggle_irreversibly_deletes_state"
+cap = 60
+reason = "every boolean toggle in the editable config, each off and on again by two awaited PATCH round trips; 27.8 s on CI at worst when it passed, and 30.04 s past the 30 s cap (breadth's coverage leg, 2026-11-10)"
+
+[[mark]]
+site = "tests/rails/test_the_candidate_workflows_are_named_in_one_place_tree.py::test_no_reader_names_the_deleted_workflow"
+cap = 60
+reason = "a census of every tracked file under tools/, scripts/, src/ and .github/ that parses each Python one; over 30 s on CI at worst (breadth's rails-macos leg, 2026-11-11), 8 s on a merge leg"
+
+[[mark]]
+site = "tests/test_website_installer.py::TestTruncatedDownloadFailsClosed.test_every_truncation_prefix_installs_nothing"
+cap = 60
+reason = "the installer fed to /bin/sh once for each line-prefix, about 224 shells; 0.2 s on CI (static, on Linux's dash), but on a Mac, where /bin/sh is bash, 6.7 and 12.6 s inside a loaded local set (loads 37 to 46) and past 30 s once (loads 27 to 34, 2026-11-12)"
+
+[[mark]]
+site = "tests/test_a_stage_gate_judges_what_the_stage_did.py::test_the_owners_word_reaches_the_gate_and_the_loop_finishes"
+cap = 60
+reason = "a loop run whose stage gate waits for the owner's word and then finishes; 16 to 20 s alone on a Mac (six runs, 2026-11-12), and past 30 s once alone and inside a loaded local set at load 38 to 46"
+
+[[mark]]
+site = "tests/test_a_loop_that_ends_keeps_the_work_nobody_merged.py::test_a_merge_that_conflicts_is_undone_and_keeps_the_work"
+cap = 60
+reason = "a loop's end over a real git repository whose merge conflicts and is undone; 8.5 to 20 s alone on a Mac (six runs, 2026-11-12), and past 30 s inside a loaded local set at load 38 to 46"
+
+[[mark]]
+site = "tests/test_an_attended_loop_merges_only_what_its_owner_approves.py::test_resume_after_setting_an_identity_does_not_stop_on_the_settled_question"
+cap = 60
+reason = "an attended loop resumed after a commit identity is set, over a real git repository; 8.9 to 19.5 s alone on a Mac (six runs, 2026-11-12), and past 30 s inside a loaded local set at load 38 to 46"
+
+[[mark]]
+site = "tests/test_a_task_whose_work_conflicts_keeps_it_and_asks.py::_GIT_LOOP_CAP"
+cap = 60
+reason = "11 tests that each drive a loop over real git repositories, its merges and their conflicts; 10.6 to 20.7 s alone on a Mac at worst over three runs at loads 26 to 48 (2026-11-12), and the conflict page's past 30 s in a loaded set at load 30 to 41"
+
+[[mark]]
+site = "tests/test_a_loop_that_ends_keeps_the_work_nobody_merged.py::_GIT_LOOP_CAP"
+cap = 60
+reason = "6 tests that each drive a loop's end over real git repositories; at worst over three runs alone on a Mac, 13.5 to 15.8 s for three of them at loads 34 to 44 (2026-11-12) and 2.6 to 8.7 s for all six at loads 16 to 28 (2026-11-13), the file's slowest after the conflicting merge's own 60 s"
+
+[[mark]]
+site = "tests/rails/test_every_scanner_pattern_reads_in_linear_time.py::PLANT_TIMEOUTS[nested-runs]"
+cap = 60
+reason = "a planted pattern that backtracks, read until the check reports it: the check itself bounds the case, 14 reads at each length, about 15 s where the longer read lands just under SLOW's second and 21 s of wall time at most on the slower CI runner class; 60 s is about twice that bound with room for the 1.33 between runner classes (60 / 2 / 1.33 = 22.5 s); 14.0 s on CI at worst (a merge run's rails leg 3, 2026-12-06)"
+
+[[mark]]
+site = "tests/rails/test_every_scanner_pattern_reads_in_linear_time.py::PLANT_TIMEOUTS[the-quarantine-rule-unbounded]"
+cap = 60
+reason = "a planted pattern that backtracks, read until the check reports it: the check itself bounds the case, 14 reads at each length, about 15 s where the longer read lands just under SLOW's second and 21 s of wall time at most on the slower CI runner class; 60 s is about twice that bound with room for the 1.33 between runner classes (60 / 2 / 1.33 = 22.5 s); 9.1 s on CI at worst (a merge run's rails leg 3, 2026-12-06)"
+
+[[mark]]
+site = "tests/rails/test_every_scanner_pattern_reads_in_linear_time.py::PLANT_TIMEOUTS[the-archive-password-rule-unbounded]"
+cap = 60
+reason = "a planted pattern that backtracks, read until the check reports it: the check itself bounds the case, 14 reads at each length, about 15 s where the longer read lands just under SLOW's second and 21 s of wall time at most on the slower CI runner class; 60 s is about twice that bound with room for the 1.33 between runner classes (60 / 2 / 1.33 = 22.5 s); 10.8 s on CI at worst (a merge run's rails leg 3, 2026-12-06)"
+
+[[mark]]
+site = "tests/test_the_home_fence_holds_its_names.py::test_a_sandboxed_child_reads_none_of_the_security_logs_files"
+cap = 130
+reason = "dozens of sandboxed commands one after another for each level, one for each way to read each file of the security log in each home; 13 to 26 s on a Mac at load 20, and past 30 s once (2026-12-22)"
+
+[[mark]]
+site = "tests/test_the_home_fence_holds_its_names.py::test_a_sandboxed_child_reads_no_copy_a_home_holds"
+cap = 130
+reason = "about a hundred sandboxed commands one after another for each level, one for each way to read each copy in each home; over 30 s on a loaded Mac (2026-12-22)"
+
+[[mark]]
+site = "tests/test_a_sandboxed_tool_server_reaches_its_restarted_gateway_or_says_why.py::test_a_gateway_that_came_back_on_another_port_is_not_called"
+cap = 130
+reason = "a real gateway started twice and a real tool server in the sandbox, whose own waits are 60 s each"
+
+[[mark]]
+site = "tests/rails/test_ci_plan_tree.py::test_no_plan_leaves_out_the_rails_or_a_security_or_live_job"
+cap = 90
+reason = "57 plans, one for each row of the file's tables; 22.9 s at worst on CI (2026-12-22), near the 30 s default"
+
+[[mark]]
+site = "tests/rails/test_ci_plan_tree.py::test_the_entry_tier_never_lets_go_of_the_rails_their_check_or_the_corpus"
+cap = 90
+reason = "57 plans for the entry tier, one for each row of the file's tables; 21.9 s at worst on CI (2026-12-22), near the 30 s default"
+
+[[mark]]
+site = "tests/rails/test_ci_plan_tree.py::test_every_tracked_path_the_classifier_ran_apps_contract_on_plans_it"
+cap = 60
+reason = "one plan for each tracked path the classifier named, 52 of them; 19.6 s at worst on CI (2026-12-22), near the 30 s default"
+
+[[mark]]
+site = "tests/rails/test_ci_plan_tree.py::test_editing_an_e2e_spec_always_runs_e2e"
+cap = 90
+reason = "one plan for each browser spec, 50 of them; 24.1 s at worst on CI (2026-12-22), near the 30 s default"
+
+[[mark]]
+site = "tests/test_a_sandboxed_tool_server_reaches_its_restarted_gateway_or_says_why.py::test_a_gateway_that_came_back_on_its_port_is_reached_again"
+cap = 130
+reason = "a real gateway started twice and a real tool server in the sandbox, whose own waits are 60 s each"
+
+[[mark]]
+site = "tests/rails/test_ci_plan_tree.py::test_every_tracked_file_under_a_whole_tier_folder_plans_the_whole_tier"
+cap = 120
+reason = "one plan for each tracked file of the folder, 79 of them under tools/ci; over the 30 s default on CI at worst (a pull request's rails leg, 2026-12-22)"

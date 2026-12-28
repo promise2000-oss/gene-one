@@ -1,0 +1,52 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"Actions for E#E UI fixture\"",
+        "button \"Open\""
+      ],
+      "390": [
+        "button \"Actions for E#E UI fixture\"",
+        "button \"Open\""
+      ],
+      "412": [
+        "button \"Actions for E#E UI fixture\"",
+        "button \"Open\""
+      ],
+      "768": [
+        "button \"Actions for E#E UI fixture\"",
+        "button \"Open\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"Actions for E#E UI fixture\"",
+        "button \"Open\""
+      ],
+      "390": [
+        "button \"Actions for E#E UI fixture\"",
+        "button \"Open\""
+      ],
+      "412": [
+        "button \"Actions for E#E UI fixture\"",
+        "button \"Open\""
+      ],
+      "768": [
+        "button \"Actions for E#E UI fixture\"",
+        "button \"Open\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

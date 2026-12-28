@@ -1,0 +1,174 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "a \"Manage personalclaw-core\"",
+        "a \"Open Launch plan in the Library\"",
+        "button \"Add to message\"",
+        "button \"Agent\"",
+        "button \"Ask side\"",
+        "button \"Branch from here\"",
+        "button \"Change in the composer\"",
+        "button \"Copy\"",
+        "button \"Model: Auto\"",
+        "button \"Open Launch plan beside the conversation\"",
+        "button \"Regenerate\"",
+        "button \"Rename chat\"",
+        "button \"Speak\"",
+        "button \"Stop Nightly digest\"",
+        "div[role=separator] \"Resize panel — arrow keys to resize\"",
+        "textarea"
+      ],
+      "390": [
+        "a \"Manage personalclaw-core\"",
+        "a \"Open Launch plan in the Library\"",
+        "button \"Add to message\"",
+        "button \"Agent\"",
+        "button \"Ask side\"",
+        "button \"Branch from here\"",
+        "button \"Change in the composer\"",
+        "button \"Copy\"",
+        "button \"Model: Auto\"",
+        "button \"Open Launch plan beside the conversation\"",
+        "button \"Regenerate\"",
+        "button \"Rename chat\"",
+        "button \"Speak\"",
+        "button \"Stop Nightly digest\"",
+        "div[role=separator] \"Resize panel — arrow keys to resize\"",
+        "textarea"
+      ],
+      "412": [
+        "a \"Manage personalclaw-core\"",
+        "a \"Open Launch plan in the Library\"",
+        "button \"Add to message\"",
+        "button \"Agent\"",
+        "button \"Ask side\"",
+        "button \"Branch from here\"",
+        "button \"Change in the composer\"",
+        "button \"Copy\"",
+        "button \"Model: Auto\"",
+        "button \"Open Launch plan beside the conversation\"",
+        "button \"Regenerate\"",
+        "button \"Rename chat\"",
+        "button \"Speak\"",
+        "button \"Stop Nightly digest\"",
+        "div[role=separator] \"Resize panel — arrow keys to resize\"",
+        "textarea"
+      ],
+      "768": [
+        "a \"Manage personalclaw-core\"",
+        "a \"Open Launch plan in the Library\"",
+        "button \"Add to message\"",
+        "button \"Agent\"",
+        "button \"Ask side\"",
+        "button \"Branch from here\"",
+        "button \"Change in the composer\"",
+        "button \"Copy\"",
+        "button \"Edit & resend\"",
+        "button \"Model: Auto\"",
+        "button \"Open Launch plan beside the conversation\"",
+        "button \"Regenerate\"",
+        "button \"Rename chat\"",
+        "button \"Rewind to here\"",
+        "button \"Speak\"",
+        "button \"Stop Nightly digest\"",
+        "button \"Worked for #s · # steps\"",
+        "div[role=separator] \"Resize panel — arrow keys to resize\"",
+        "textarea"
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<h##<react id>> \"Activity\" clips at #%: #x# in #x#",
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#",
+        "<span> \"The launch plan\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "a \"Manage personalclaw-core\"",
+        "a \"Open Launch plan in the Library\"",
+        "button \"Add to message\"",
+        "button \"Agent\"",
+        "button \"Ask side\"",
+        "button \"Branch from here\"",
+        "button \"Change in the composer\"",
+        "button \"Copy\"",
+        "button \"Model: Auto\"",
+        "button \"Open Launch plan beside the conversation\"",
+        "button \"Regenerate\"",
+        "button \"Rename chat\"",
+        "button \"Speak\"",
+        "button \"Stop Nightly digest\"",
+        "div[role=separator] \"Resize panel — arrow keys to resize\"",
+        "textarea"
+      ],
+      "390": [
+        "a \"Manage personalclaw-core\"",
+        "a \"Open Launch plan in the Library\"",
+        "button \"Add to message\"",
+        "button \"Agent\"",
+        "button \"Ask side\"",
+        "button \"Branch from here\"",
+        "button \"Change in the composer\"",
+        "button \"Copy\"",
+        "button \"Model: Auto\"",
+        "button \"Open Launch plan beside the conversation\"",
+        "button \"Regenerate\"",
+        "button \"Rename chat\"",
+        "button \"Speak\"",
+        "button \"Stop Nightly digest\"",
+        "div[role=separator] \"Resize panel — arrow keys to resize\"",
+        "textarea"
+      ],
+      "412": [
+        "a \"Manage personalclaw-core\"",
+        "a \"Open Launch plan in the Library\"",
+        "button \"Add to message\"",
+        "button \"Agent\"",
+        "button \"Ask side\"",
+        "button \"Branch from here\"",
+        "button \"Change in the composer\"",
+        "button \"Copy\"",
+        "button \"Model: Auto\"",
+        "button \"Open Launch plan beside the conversation\"",
+        "button \"Regenerate\"",
+        "button \"Rename chat\"",
+        "button \"Speak\"",
+        "button \"Stop Nightly digest\"",
+        "div[role=separator] \"Resize panel — arrow keys to resize\"",
+        "textarea"
+      ],
+      "768": [
+        "a \"Manage personalclaw-core\"",
+        "a \"Open Launch plan in the Library\"",
+        "button \"Add to message\"",
+        "button \"Agent\"",
+        "button \"Ask side\"",
+        "button \"Branch from here\"",
+        "button \"Change in the composer\"",
+        "button \"Copy\"",
+        "button \"Edit & resend\"",
+        "button \"Model: Auto\"",
+        "button \"Open Launch plan beside the conversation\"",
+        "button \"Regenerate\"",
+        "button \"Rename chat\"",
+        "button \"Rewind to here\"",
+        "button \"Speak\"",
+        "button \"Stop Nightly digest\"",
+        "button \"Worked for #s · # steps\"",
+        "div[role=separator] \"Resize panel — arrow keys to resize\"",
+        "textarea"
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<h##<react id>> \"Activity\" clips at #%: #x# in #x#",
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#",
+        "<span> \"The launch plan\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

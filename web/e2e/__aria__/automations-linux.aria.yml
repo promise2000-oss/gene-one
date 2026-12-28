@@ -1,0 +1,53 @@
+- navigation:
+  - button "PersonalClaw, Home":
+    - img "PersonalClaw"
+    - text: PersonalClaw
+  - button "Chat"
+  - button "Projects"
+  - button "Library"
+  - group "Chat history":
+    - button "New chat"
+    - button "Open Chat history"
+    - searchbox "Search chats"
+    - 'button "Sort and filter: Recent activity · Active"'
+    - status
+    - text: No chats yet
+  - text: Platform
+  - button "Inbox"
+  - button "Automations"
+  - button "Capabilities"
+  - button "Settings"
+- separator "Resize navigation — arrow keys to resize"
+- main:
+  - button "Collapse sidebar"
+  - button "Open terminal"
+  - button "Notifications"
+  - 'button "Theme: <theme> — switch to <theme>"'
+  - button "Choose a model"
+  - radiogroup "Automations":
+    - radio "Triggers" [checked]
+    - radio "Workflows"
+  - heading "Triggers" [level=#]
+  - searchbox "Search triggers"
+  - 'button "Show: All triggers"'
+  - radiogroup "Triggers view":
+    - radio "List" [checked]
+    - radio "Week"
+  - button "New trigger"
+  - status
+  - region "Not on a clock":
+    - heading "Not on a clock" [level=#]
+    - button "Heartbeat tasks"
+    - text: Heartbeat tasks · disabled every #s Heartbeat tasks Silent runs on its own <last run>
+    - button "Identity report"
+    - text: Identity report · disabled At #:# <am/pm> UTC, on day # of the month Identity report Silent runs on its own <last run>
+    - button "Monthly usage recap"
+    - text: Monthly usage recap · disabled At #:# <am/pm> UTC, on day # of the month Usage recap Silent runs on its own <last run>
+    - button "Morning source digest"
+    - text: Morning source digest · disabled At #:# <am/pm> UTC Source digest Silent runs on its own <last run>
+    - button "Notification digest"
+    - text: Notification digest · disabled At #:# <am/pm> UTC Notification digest Silent runs on its own <last run>
+    - button "Self-remediation"
+    - text: "Self-remediation · disabled adaptive — every #m with nothing to repair, #m while repairing (now: every #m) Self-Remediation Reports to the Inbox runs on its own never"
+- contentinfo "Status":
+  - button "<theme> status — Gateway connected"

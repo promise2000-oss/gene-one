@@ -1,0 +1,44 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"New chat\""
+      ],
+      "390": [
+        "button \"New chat\""
+      ],
+      "412": [
+        "button \"New chat\""
+      ],
+      "768": [
+        "button \"New chat\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"New chat\""
+      ],
+      "390": [
+        "button \"New chat\""
+      ],
+      "412": [
+        "button \"New chat\""
+      ],
+      "768": [
+        "button \"New chat\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

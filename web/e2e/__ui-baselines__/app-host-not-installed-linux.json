@@ -1,0 +1,44 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"Open the Store\""
+      ],
+      "390": [
+        "button \"Open the Store\""
+      ],
+      "412": [
+        "button \"Open the Store\""
+      ],
+      "768": [
+        "button \"Open the Store\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"Open the Store\""
+      ],
+      "390": [
+        "button \"Open the Store\""
+      ],
+      "412": [
+        "button \"Open the Store\""
+      ],
+      "768": [
+        "button \"Open the Store\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

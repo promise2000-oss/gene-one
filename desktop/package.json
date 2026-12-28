@@ -1,0 +1,118 @@
+{
+  "name": "personalclaw-desktop",
+  "version": "0.4.7",
+  "description": "PersonalClaw \u2014 AI agent desktop app",
+  "homepage": "https://personalclaw.dev",
+  "license": "MIT",
+  "desktopName": "personalclaw-desktop",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "test:quick": "node test/tierRun.js quick",
+    "test:deep": "node test/tierRun.js deep",
+    "test:security": "PCLAW_REQUIRE_ELECTRON=1 node test/tierRun.js security",
+    "test:built": "node --test test/built/*.test.js",
+    "dist": "electron-builder --mac --publish never --config.electronVersion=$(node -p \"require('electron/package.json').version\")",
+    "dist:linux": "electron-builder --linux --publish never --config.electronVersion=$(node -p \"require('electron/package.json').version\")",
+    "dist:linux-dir": "electron-builder --linux dir --publish never --config.electronVersion=$(node -p \"require('electron/package.json').version\")"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.1"
+  },
+  "build": {
+    "appId": "io.personalclaw.app",
+    "productName": "PersonalClaw",
+    "afterPack": "./afterPack.js",
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "icon.png",
+      "identity": null,
+      "target": [
+        "dmg"
+      ]
+    },
+    "dmg": {
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "writeUpdateInfo": false
+    },
+    "protocols": [
+      {
+        "name": "PersonalClaw",
+        "schemes": [
+          "personalclaw"
+        ]
+      }
+    ],
+    "linux": {
+      "category": "Development",
+      "icon": "icon.png",
+      "maintainer": "PersonalClaw contributors <noreply@personalclaw.dev>",
+      "synopsis": "PersonalClaw — AI agent desktop app",
+      "syncDesktopName": true,
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    },
+    "files": [
+      "main.js",
+      "context-menu.js",
+      "find-bin.js",
+      "capabilities.js",
+      "pushToTalk.js",
+      "trayPresence.js",
+      "deepLinks.js",
+      "goMenu.js",
+      "windowChrome.js",
+      "windowAppearance.js",
+      "loginItem.js",
+      "nativeNotifications.js",
+      "systemBrowser.js",
+      "gatewayShutdown.js",
+      "quitSequence.js",
+      "gatewayEnv.js",
+      "gatewayFirst.js",
+      "gatewayLost.js",
+      "localSignIn.js",
+      "homeGateway.js",
+      "gatewayWatch.js",
+      "windowTraffic.js",
+      "shellRefusal.js",
+      "gatewayUrl.js",
+      "endpointRegistry.js",
+      "shellStore.js",
+      "connectMode.js",
+      "connectDialog.js",
+      "connectPreload.js",
+      "buddyPlacement.js",
+      "buddyAway.js",
+      "buddyWindow.js",
+      "doorbell.js",
+      "buddyPreload.js",
+      "buddy",
+      "windowPushes.js",
+      "buddyPolicy.js",
+      "appUpdate.js",
+      "connectDialog.html",
+      "gatewayChooser.html",
+      "preload.js",
+      "loading.html",
+      "icon.png",
+      "tray.png",
+      "tray@2x.png",
+      "trayTemplate.png",
+      "trayTemplate@2x.png"
+    ],
+    "extraResources": [
+      {
+        "from": "backend-dist/personalclaw-backend",
+        "to": "backend-dist/personalclaw-backend",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ]
+  }
+}

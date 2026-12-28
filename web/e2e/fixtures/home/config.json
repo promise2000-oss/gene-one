@@ -1,0 +1,16 @@
+{
+  "dashboard": {
+    "user_name": "Alex"
+  },
+  "learning": {
+    "identity_report_cadence": "off"
+  },
+  "resilience": {
+    "remediation": {
+      "enabled": false
+    }
+  },
+  "updates": {
+    "check_enabled": false
+  }
+}

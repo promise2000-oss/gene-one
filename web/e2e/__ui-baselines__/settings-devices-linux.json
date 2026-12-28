@@ -1,0 +1,174 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "a \"Companion apps\"",
+        "a \"Devices\"",
+        "a \"External access\"",
+        "a \"Sender trust\"",
+        "button \"Open Apps\"",
+        "button \"Pair a device\"",
+        "button \"Push backend: Off\"",
+        "button \"Push backend: Web push\"",
+        "button \"Push backend: ntfy\"",
+        "button \"Save\"",
+        "input",
+        "input \"Add to capture upstream allow-list\"",
+        "input \"Burst\"",
+        "input \"Concurrent requests\"",
+        "input \"Keep captured sessions for (days)\"",
+        "input \"Requests per second\"",
+        "input \"Switch a client off after\""
+      ],
+      "390": [
+        "a \"Companion apps\"",
+        "a \"Devices\"",
+        "a \"External access\"",
+        "a \"Sender trust\"",
+        "button \"Open Apps\"",
+        "button \"Pair a device\"",
+        "button \"Push backend: Off\"",
+        "button \"Push backend: Web push\"",
+        "button \"Push backend: ntfy\"",
+        "button \"Save\"",
+        "input",
+        "input \"Add to capture upstream allow-list\"",
+        "input \"Burst\"",
+        "input \"Concurrent requests\"",
+        "input \"Keep captured sessions for (days)\"",
+        "input \"Requests per second\"",
+        "input \"Switch a client off after\""
+      ],
+      "412": [
+        "a \"Companion apps\"",
+        "a \"Devices\"",
+        "a \"External access\"",
+        "a \"Sender trust\"",
+        "button \"Open Apps\"",
+        "button \"Pair a device\"",
+        "button \"Push backend: Off\"",
+        "button \"Push backend: Web push\"",
+        "button \"Push backend: ntfy\"",
+        "button \"Save\"",
+        "input",
+        "input \"Add to capture upstream allow-list\"",
+        "input \"Burst\"",
+        "input \"Concurrent requests\"",
+        "input \"Keep captured sessions for (days)\"",
+        "input \"Requests per second\"",
+        "input \"Switch a client off after\""
+      ],
+      "768": [
+        "a \"Companion apps\"",
+        "a \"Devices\"",
+        "a \"External access\"",
+        "a \"Sender trust\"",
+        "button \"Open Apps\"",
+        "button \"Pair a device\"",
+        "button \"Push backend: Off\"",
+        "button \"Push backend: Web push\"",
+        "button \"Push backend: ntfy\"",
+        "button \"Save\"",
+        "button \"Settings\"",
+        "input",
+        "input \"Add to capture upstream allow-list\"",
+        "input \"Burst\"",
+        "input \"Concurrent requests\"",
+        "input \"Keep captured sessions for (days)\"",
+        "input \"Requests per second\"",
+        "input \"Switch a client off after\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "a \"Companion apps\"",
+        "a \"Devices\"",
+        "a \"External access\"",
+        "a \"Sender trust\"",
+        "button \"Open Apps\"",
+        "button \"Pair a device\"",
+        "button \"Push backend: Off\"",
+        "button \"Push backend: Web push\"",
+        "button \"Push backend: ntfy\"",
+        "button \"Save\"",
+        "input",
+        "input \"Add to capture upstream allow-list\"",
+        "input \"Burst\"",
+        "input \"Concurrent requests\"",
+        "input \"Keep captured sessions for (days)\"",
+        "input \"Requests per second\"",
+        "input \"Switch a client off after\""
+      ],
+      "390": [
+        "a \"Companion apps\"",
+        "a \"Devices\"",
+        "a \"External access\"",
+        "a \"Sender trust\"",
+        "button \"Open Apps\"",
+        "button \"Pair a device\"",
+        "button \"Push backend: Off\"",
+        "button \"Push backend: Web push\"",
+        "button \"Push backend: ntfy\"",
+        "button \"Save\"",
+        "input",
+        "input \"Add to capture upstream allow-list\"",
+        "input \"Burst\"",
+        "input \"Concurrent requests\"",
+        "input \"Keep captured sessions for (days)\"",
+        "input \"Requests per second\"",
+        "input \"Switch a client off after\""
+      ],
+      "412": [
+        "a \"Companion apps\"",
+        "a \"Devices\"",
+        "a \"External access\"",
+        "a \"Sender trust\"",
+        "button \"Open Apps\"",
+        "button \"Pair a device\"",
+        "button \"Push backend: Off\"",
+        "button \"Push backend: Web push\"",
+        "button \"Push backend: ntfy\"",
+        "button \"Save\"",
+        "input",
+        "input \"Add to capture upstream allow-list\"",
+        "input \"Burst\"",
+        "input \"Concurrent requests\"",
+        "input \"Keep captured sessions for (days)\"",
+        "input \"Requests per second\"",
+        "input \"Switch a client off after\""
+      ],
+      "768": [
+        "a \"Companion apps\"",
+        "a \"Devices\"",
+        "a \"External access\"",
+        "a \"Sender trust\"",
+        "button \"Open Apps\"",
+        "button \"Pair a device\"",
+        "button \"Push backend: Off\"",
+        "button \"Push backend: Web push\"",
+        "button \"Push backend: ntfy\"",
+        "button \"Save\"",
+        "button \"Settings\"",
+        "input",
+        "input \"Add to capture upstream allow-list\"",
+        "input \"Burst\"",
+        "input \"Concurrent requests\"",
+        "input \"Keep captured sessions for (days)\"",
+        "input \"Requests per second\"",
+        "input \"Switch a client off after\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

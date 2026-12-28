@@ -1,0 +1,65 @@
+- navigation:
+  - button "PersonalClaw, Home":
+    - img "PersonalClaw"
+    - text: PersonalClaw
+  - button "Chat"
+  - button "Projects"
+  - button "Library"
+  - group "Chat history":
+    - button "New chat"
+    - button "Open Chat history"
+    - searchbox "Search chats"
+    - 'button "Sort and filter: Recent activity · Active"'
+    - status
+    - text: No chats yet
+  - text: Platform
+  - button "Inbox"
+  - button "Automations"
+  - button "Capabilities"
+  - button "Settings"
+- separator "Resize navigation — arrow keys to resize"
+- main:
+  - button "Collapse sidebar"
+  - button "Open terminal"
+  - button "Notifications"
+  - 'button "Theme: <theme> — switch to <theme>"'
+  - button "Choose a model"
+  - radiogroup "Library":
+    - radio "Artifacts"
+    - radio "Memory" [checked]
+    - radio "Files"
+    - radio "Apps"
+    - radio "More"
+  - heading "Memory" [level=#]
+  - searchbox "Search memories"
+  - button "Filter"
+  - radiogroup "Memory view":
+    - radio "Studio" [checked]
+    - radio "Health"
+    - radio "Recall"
+    - radio "Inspect"
+    - radio "Audit"
+    - radio "Settings"
+  - paragraph: Explore and manage what the <theme> remembers — a studio over semantic facts, episodes, lessons, and documents, plus health, recall, and the audit trail.
+  - text: # Semantic # Episodic # Events # Embedded · no model bound
+  - status
+  - button "Preferences Editable markdown memory"
+  - button "Projects Editable markdown memory"
+  - button "History One editable file per day"
+  - button "Persona empty register"
+  - button "Preferences empty register"
+  - button "Self model empty register"
+  - button "Glossary empty register"
+  - button "Pending items empty register"
+  - button "Self notes empty register"
+  - button "Fact"
+  - button "Lesson"
+  - button "Entity"
+  - text: No memory graph yet — facts and their links appear here as memory grows.
+  - radiogroup "Which graph to draw":
+    - radio "Records" [checked]
+    - radio "Entities"
+  - paragraph: Select a memory to inspect it.
+  - paragraph: Facts & lessons <theme> up their neighbourhood in the graph.
+- contentinfo "Status":
+  - button "<theme> status — Gateway connected"

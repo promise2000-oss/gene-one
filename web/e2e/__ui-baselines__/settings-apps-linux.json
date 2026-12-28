@@ -1,0 +1,94 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "a \"Apps\"",
+        "a \"Packs\"",
+        "button \"Install Health OS\"",
+        "button \"Install Infra Ops\"",
+        "button \"Install Personal CFO\"",
+        "button \"Store\"",
+        "button \"Suggest packs\""
+      ],
+      "390": [
+        "a \"Apps\"",
+        "a \"Packs\"",
+        "button \"Install Health OS\"",
+        "button \"Install Infra Ops\"",
+        "button \"Install Personal CFO\"",
+        "button \"Store\"",
+        "button \"Suggest packs\""
+      ],
+      "412": [
+        "a \"Apps\"",
+        "a \"Packs\"",
+        "button \"Install Health OS\"",
+        "button \"Install Infra Ops\"",
+        "button \"Install Personal CFO\"",
+        "button \"Store\"",
+        "button \"Suggest packs\""
+      ],
+      "768": [
+        "a \"Apps\"",
+        "a \"Packs\"",
+        "button \"Install Health OS\"",
+        "button \"Install Infra Ops\"",
+        "button \"Install Personal CFO\"",
+        "button \"Settings\"",
+        "button \"Store\"",
+        "button \"Suggest packs\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "a \"Apps\"",
+        "a \"Packs\"",
+        "button \"Install Health OS\"",
+        "button \"Install Infra Ops\"",
+        "button \"Install Personal CFO\"",
+        "button \"Store\"",
+        "button \"Suggest packs\""
+      ],
+      "390": [
+        "a \"Apps\"",
+        "a \"Packs\"",
+        "button \"Install Health OS\"",
+        "button \"Install Infra Ops\"",
+        "button \"Install Personal CFO\"",
+        "button \"Store\"",
+        "button \"Suggest packs\""
+      ],
+      "412": [
+        "a \"Apps\"",
+        "a \"Packs\"",
+        "button \"Install Health OS\"",
+        "button \"Install Infra Ops\"",
+        "button \"Install Personal CFO\"",
+        "button \"Store\"",
+        "button \"Suggest packs\""
+      ],
+      "768": [
+        "a \"Apps\"",
+        "a \"Packs\"",
+        "button \"Install Health OS\"",
+        "button \"Install Infra Ops\"",
+        "button \"Install Personal CFO\"",
+        "button \"Settings\"",
+        "button \"Store\"",
+        "button \"Suggest packs\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"Dream now\"",
+        "button \"Export as HTML\"",
+        "button \"Re-scan\"",
+        "button \"Rebuild links\"",
+        "summary \"Memory store + faiss consistencymemory.db healthy\""
+      ],
+      "390": [
+        "button \"Dream now\"",
+        "button \"Export as HTML\"",
+        "button \"Re-scan\"",
+        "button \"Rebuild links\"",
+        "summary \"Memory keyword searchKeyword search over memory is working.\"",
+        "summary \"Memory store + faiss consistencymemory.db healthy\""
+      ],
+      "412": [
+        "button \"Dream now\"",
+        "button \"Export as HTML\"",
+        "button \"Re-scan\"",
+        "button \"Rebuild links\"",
+        "summary \"Memory keyword searchKeyword search over memory is working.\"",
+        "summary \"Memory store + faiss consistencymemory.db healthy\""
+      ],
+      "768": [
+        "button \"Dream now\"",
+        "button \"Export as HTML\"",
+        "button \"Re-scan\"",
+        "button \"Rebuild links\"",
+        "summary \"Memory keyword searchKeyword search over memory is working.\"",
+        "summary \"Memory store + faiss consistencymemory.db healthy\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"Dream now\"",
+        "button \"Export as HTML\"",
+        "button \"Re-scan\"",
+        "button \"Rebuild links\"",
+        "summary \"Memory store + faiss consistencymemory.db healthy\""
+      ],
+      "390": [
+        "button \"Dream now\"",
+        "button \"Export as HTML\"",
+        "button \"Re-scan\"",
+        "button \"Rebuild links\"",
+        "summary \"Memory keyword searchKeyword search over memory is working.\"",
+        "summary \"Memory store + faiss consistencymemory.db healthy\""
+      ],
+      "412": [
+        "button \"Dream now\"",
+        "button \"Export as HTML\"",
+        "button \"Re-scan\"",
+        "button \"Rebuild links\"",
+        "summary \"Memory keyword searchKeyword search over memory is working.\"",
+        "summary \"Memory store + faiss consistencymemory.db healthy\""
+      ],
+      "768": [
+        "button \"Dream now\"",
+        "button \"Export as HTML\"",
+        "button \"Re-scan\"",
+        "button \"Rebuild links\"",
+        "summary \"Memory keyword searchKeyword search over memory is working.\"",
+        "summary \"Memory store + faiss consistencymemory.db healthy\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"Entity\"",
+        "button \"Fact\"",
+        "button \"Lesson\""
+      ],
+      "390": [
+        "button \"Entity\"",
+        "button \"Fact\"",
+        "button \"Lesson\"",
+        "button[role=radio] \"Records\""
+      ],
+      "412": [
+        "button \"Entity\"",
+        "button \"Fact\"",
+        "button \"Lesson\"",
+        "button[role=radio] \"Records\""
+      ],
+      "768": [
+        "button \"Entity\"",
+        "button \"Fact\"",
+        "button \"Lesson\"",
+        "button[role=radio] \"Entities\"",
+        "button[role=radio] \"Records\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"Entity\"",
+        "button \"Fact\"",
+        "button \"Lesson\""
+      ],
+      "390": [
+        "button \"Entity\"",
+        "button \"Fact\"",
+        "button \"Lesson\"",
+        "button[role=radio] \"Records\""
+      ],
+      "412": [
+        "button \"Entity\"",
+        "button \"Fact\"",
+        "button \"Lesson\"",
+        "button[role=radio] \"Records\""
+      ],
+      "768": [
+        "button \"Entity\"",
+        "button \"Fact\"",
+        "button \"Lesson\"",
+        "button[role=radio] \"Entities\"",
+        "button[role=radio] \"Records\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

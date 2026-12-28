@@ -1,0 +1,68 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"Write it up\"",
+        "button[role=radio] \"Monthly\"",
+        "button[role=radio] \"Off\"",
+        "button[role=radio] \"Weekly\""
+      ],
+      "390": [
+        "button \"Write it up\"",
+        "button[role=radio] \"Monthly\"",
+        "button[role=radio] \"Off\"",
+        "button[role=radio] \"Weekly\""
+      ],
+      "412": [
+        "button \"Write it up\"",
+        "button[role=radio] \"Monthly\"",
+        "button[role=radio] \"Off\"",
+        "button[role=radio] \"Weekly\""
+      ],
+      "768": [
+        "button \"Write it up\"",
+        "button[role=radio] \"Monthly\"",
+        "button[role=radio] \"Off\"",
+        "button[role=radio] \"Weekly\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"Write it up\"",
+        "button[role=radio] \"Monthly\"",
+        "button[role=radio] \"Off\"",
+        "button[role=radio] \"Weekly\""
+      ],
+      "390": [
+        "button \"Write it up\"",
+        "button[role=radio] \"Monthly\"",
+        "button[role=radio] \"Off\"",
+        "button[role=radio] \"Weekly\""
+      ],
+      "412": [
+        "button \"Write it up\"",
+        "button[role=radio] \"Monthly\"",
+        "button[role=radio] \"Off\"",
+        "button[role=radio] \"Weekly\""
+      ],
+      "768": [
+        "button \"Write it up\"",
+        "button[role=radio] \"Monthly\"",
+        "button[role=radio] \"Off\"",
+        "button[role=radio] \"Weekly\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

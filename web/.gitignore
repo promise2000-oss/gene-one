@@ -1,0 +1,41 @@
+# impeccable-live-ignore-start
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
+.impeccable/config.local.json
+.impeccable/live/server.json
+.impeccable/live/sessions/
+.impeccable/live/previews/
+.impeccable/live/annotations/
+.impeccable/live/cache/
+.impeccable/live/manual-edit-apply-transaction.json
+.impeccable/live/manual-edit-events.jsonl
+.impeccable/live/manual-edit-evidence/
+.impeccable/live/pending-manual-edits.json
+.impeccable/live/deferred-svelte-component-accepts.json
+.impeccable-live.json
+.impeccable-live/
+node_modules/.impeccable-live/
+src/lib/impeccable/ImpeccableLiveRoot.svelte
+src/lib/impeccable/__runtime.js
+src/lib/impeccable/[0-9a-f]*/
+# impeccable-live-ignore-end
+
+# Playwright visual/a11y harness — commit baselines (e2e/__screenshots__), ignore run artifacts
+/test-results/
+/playwright-report/
+# What the e2e legs' Playwright runs write under CI: each run's JSON report
+# (PLAYWRIGHT_JSON_OUTPUT_NAME: `e2e-report.json`, and the stateful leg's `e2e-report-matrix.json`
+# and `e2e-report-idle.json`) and the blob reports `merge-reports` reads. run-job records a job
+# only on a checkout as clean after it as before: tests/test_ci_entry_outputs_are_ignored.py.
+/e2e-report*.json
+/blob-report/
+/playwright/.cache/
+/e2e/.auth/
+# The baselines are the pinned image's alone, `-linux` (#3943: e2e/run-pinned.mjs, made by the Refresh
+# visual baselines workflow). A run anywhere else writes its own set beside them, never committed.
+/e2e/__screenshots__/**/*.png
+!/e2e/__screenshots__/**/*-linux.png
+/e2e/__aria__/*.aria.yml
+!/e2e/__aria__/*-linux.aria.yml
+/e2e/__ui-baselines__/*.json
+!/e2e/__ui-baselines__/*-linux.json

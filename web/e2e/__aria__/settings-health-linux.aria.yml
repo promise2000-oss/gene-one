@@ -1,0 +1,268 @@
+- navigation:
+  - button "PersonalClaw, Home":
+    - img "PersonalClaw"
+    - text: PersonalClaw
+  - button "Chat"
+  - button "Projects"
+  - button "Library"
+  - group "Chat history":
+    - button "New chat"
+    - button "Open Chat history"
+    - searchbox "Search chats"
+    - 'button "Sort and filter: Recent activity · Active"'
+    - status
+    - text: No chats yet
+  - text: Platform
+  - button "Inbox"
+  - button "Automations"
+  - button "Capabilities"
+  - button "Settings"
+- separator "Resize navigation — arrow keys to resize"
+- main:
+  - button "Collapse sidebar"
+  - button "Open terminal"
+  - button "Notifications"
+  - 'button "Theme: <theme> — switch to <theme>"'
+  - button "Choose a model"
+  - button "Back to Settings"
+  - button "Settings"
+  - text: Health
+  - heading "Health" [level=#]
+  - navigation "On this page":
+    - list:
+      - listitem:
+        - link "<theme>":
+          - /url: "#/settings/health?section=<theme>"
+      - listitem:
+        - link "Doctor":
+          - /url: "#/settings/health?section=doctor"
+      - listitem:
+        - link "Diagnostics":
+          - /url: "#/settings/health?section=diagnostics"
+  - region "<theme>":
+    - heading "<theme>" [level=#]
+    - paragraph: "This machine, read live: health, versions, and what the agent is running."
+    - heading "Health" [level=#]
+    - text: <uptime> uptime v#.#.# <platform> <cpu> cpu #.#/#.#GB mem ↓#.#MB/s ↑#KB/s net #/#GB disk #.# load · #cpu # triggers # subagents
+    - button "Details →"
+    - paragraph:
+      - text: Which local models are holding memory, with Unload and the memory meter, is in
+      - button "Settings › Models & Providers › Models"
+      - text: .
+  - region "Doctor":
+    - heading "Doctor" [level=#]
+    - paragraph: Health probes across every subsystem — memory, channels, local models, app backends, the SPA symlink, and model-provider breakers. A degraded capability never means the gateway is down; only a core failure does. Probing changes nothing on your machine; the two controls that do are a failed probe's Fix, which confirms first and is written to the security audit, and Maintenance → Run now, which also confirms and lists its exact plan above the button.
+    - text: All systems healthy · checked <when>
+    - button "Re-run"
+    - heading "Subsystem probes" [level=#]
+    - region "Core":
+      - heading "Core" [level=#]
+      - button "Investigate Core in chat"
+      - list:
+        - listitem: Gateway process alive gateway process alive
+        - listitem:
+          - group: Gateway port listening port # listening
+        - listitem:
+          - group: Status snapshot readable status snapshot ok
+    - region "Durability":
+      - heading "Durability" [level=#]
+      - button "Investigate Durability in chat"
+      - list:
+        - listitem:
+          - group: Every state path is claimed by the manifest all # state paths claimed
+        - listitem:
+          - group: Sync is sending and receiving sync is off
+        - listitem:
+          - group: Scheduled snapshots and exports are working last snapshot <when>
+        - listitem: Store files that could not be read Every store file this gateway read could be read.
+        - listitem: Each chat's record beside its transcript Every chat's record is beside its transcript.
+    - region "Memory":
+      - heading "Memory" [level=#]
+      - button "Investigate Memory in chat"
+      - list:
+        - listitem:
+          - group: Memory store + faiss consistency memory.db healthy
+        - listitem:
+          - group: Memory keyword search Keyword search over memory is working.
+    - region "Channels":
+      - heading "Channels" [level=#]
+      - button "Investigate Channels in chat"
+      - list:
+        - listitem:
+          - group: Channel transports reachable # transport ok
+    - region "Local models":
+      - heading "Local models" [level=#]
+      - button "Investigate Local models in chat"
+      - list:
+        - listitem:
+          - group: Local model providers + bindings # local provider ok
+    - region "Apps":
+      - heading "Apps" [level=#]
+      - button "Investigate Apps in chat"
+      - list:
+        - listitem:
+          - group: App backends + interrupted updates # app backends ok
+        - listitem:
+          - group: Each app's capabilities # apps running the capabilities switched on
+    - region "Speech":
+      - heading "Speech" [level=#]
+      - button "Investigate Speech in chat"
+      - list:
+        - listitem: Speech model No speech model is chosen.
+    - region "Serving fs":
+      - heading "Serving fs" [level=#]
+      - button "Investigate Serving fs in chat"
+      - list:
+        - listitem:
+          - group: SPA symlink + lock/PID leftovers serving/fs healthy
+    - region "Model providers":
+      - heading "Model providers" [level=#]
+      - button "Investigate Model providers in chat"
+      - list:
+        - listitem:
+          - group: Model provider health (breakers/latency) # providers, none failing
+    - region "Memory pipeline":
+      - heading "Memory pipeline" [level=#]
+      - button "Investigate Memory pipeline in chat"
+      - list:
+        - listitem:
+          - group: Memory extraction pipeline no staging log yet (nothing captured on this home)
+    - region "Crashes":
+      - heading "Crashes" [level=#]
+      - button "Investigate Crashes in chat"
+      - list:
+        - listitem:
+          - group: Recent crash artifacts no crash artifacts
+    - region "Remote":
+      - heading "Remote" [level=#]
+      - button "Investigate Remote in chat"
+      - list:
+        - listitem:
+          - group: Remote reachability (tailnet / exposure) local-only; see docs/guides/remote-access.md to reach it from a phone
+    - region "Knowledge":
+      - heading "Knowledge" [level=#]
+      - button "Investigate Knowledge in chat"
+      - list:
+        - listitem:
+          - group: Knowledge chunk ANN index (sqlite-vec) chunk ANN index active (# chunk vectors indexed)
+        - listitem:
+          - group: Items search cannot fully reach every ingested item is fully reachable by search
+        - listitem:
+          - group: "Markdown projection: pages waiting on you no markdown projection on disk"
+    - region "Security":
+      - heading "Security" [level=#]
+      - button "Investigate Security in chat"
+      - list:
+        - listitem:
+          - group: Baseline command denylist integrity baseline v# verified — # patterns enforced
+        - listitem:
+          - group: Active credential backend (keychain / .env #) no credentials stored yet — there is no .env file; the dotenv backend creates it at mode # on the first write
+        - listitem: credentials.json moved into the credential store no credential is waiting in credentials.json to be moved
+        - listitem: Each security-log file has one name on disk each security-log file has one name on disk
+        - listitem:
+          - group: Sign-ins last no longer than the #-day limit a sign-in lasts # days, within the #-day limit
+        - listitem:
+          - group: "Agents no chat started ask before they act Approval mode is Ask each time: an agent no chat started (a trigger's Invoke Agent agent, a subagent started outside a chat) asks you in your Inbox before each call that needs approval, unless its automation or loop was allowed to run on its own."
+        - listitem: Every incident is kept in its history Every incident so far is in its history.
+    - region "Sandbox":
+      - heading "Sandbox" [level=#]
+      - button "Investigate Sandbox in chat"
+      - list:
+        - listitem:
+          - group: Sandbox pids/RSS enforcement pids and RSS ceilings are NOT enforced on this host — no live systemd user bus (DBUS_SESSION_BUS_ADDRESS unset and $XDG_RUNTIME_DIR/bus absent) — 'systemd-run --user' cannot connect. The NOFILE limit still applies to every spawn. No pids or RSS ceiling is configured, so nothing is being silently dropped.
+        - listitem:
+          - group: POSIX resource-limits (rlimit) availability POSIX resource limits (rlimit) available — the gateway raises its own NOFILE ceiling at boot and the sandbox shim can apply rlimit ceilings.
+        - listitem: A child that ran out of open files No child ran out of open files in the last day.
+    - region "Scheduling":
+      - heading "Scheduling" [level=#]
+      - button "Investigate Scheduling in chat"
+      - list:
+        - listitem:
+          - group: Wall-clock timezone for timed triggers timed triggers resolve to Etc/UTC (from machine, UTC+#)
+    - region "Automations":
+      - heading "Automations" [level=#]
+      - button "Investigate Automations in chat"
+      - list:
+        - listitem:
+          - group: The automations file The automations file can be read.
+        - listitem:
+          - group: Fires parked for the next tick Every fire parked for the next tick could be read.
+        - listitem: A legacy automation file back after its import no legacy automation file is waiting to be read
+    - region "Tools":
+      - heading "Tools" [level=#]
+      - button "Investigate Tools in chat"
+      - list:
+        - listitem: MCP servers left in the legacy settings/mcp.json no MCP server is left in the legacy settings/mcp.json
+        - listitem:
+          - group: PersonalClaw's server in the agent config PersonalClaw's server in agents/personalclaw.json starts <repo>/.venv/bin/personalclaw mcp-core
+    - heading "Simulators" [level=#]
+    - paragraph: Ask the <theme> what it WOULD do, before it does it. Nothing here runs an action, spends a token, or changes any state.
+    - text: Skill surfacing Which skills a message would surface, and — for the ones it wouldn't — why not.
+    - textbox "A message to simulate skill surfacing for":
+      - /placeholder: e.g. deploy the gateway
+    - button "Simulate" [disabled]
+    - text: Automation would-execute What one automation would do on its next fire — the resolved schedule, the rendered action, the session it targets, what it is allowed to do, and its observe-mode dry fire.
+    - combobox "An automation to describe":
+      - option "Pick an automation…" [selected]
+      - option "Heartbeat tasks · schedule"
+      - option "Identity report · schedule"
+      - option "Monthly usage recap · schedule"
+      - option "Morning source digest · schedule"
+      - option "Notification digest · schedule"
+      - option "Self-remediation · schedule"
+    - button "Describe" [disabled]
+    - heading "Maintenance" [level=#]
+    - paragraph: A health-scored engine keeps the stores tidy (embedding re-index, orphan prune, skill aging) on an adaptive schedule. Run it on demand here.
+    - text: Health score # / target #
+    - button "Run now"
+    - text: Nothing to do — no deficits measured.
+  - region "Diagnostics":
+    - heading "Diagnostics" [level=#]
+    - paragraph: How long the gateway keeps work waiting, its tool server connections, a live tail of its own log, and the backend log level. Nothing here changes your data — the level is the only setting it writes, and it persists across restarts.
+    - heading "How long the gateway keeps work waiting" [level=#]
+    - paragraph: "When pages are slow to fill, this says why: work holding the gateway's loop, or work waiting for one of its worker threads. The last minute and the last ten."
+    - group "The gateway’s loop":
+      - paragraph: The gateway’s loop
+      - paragraph: How late it ran what it was asked to.
+      - term: Now
+      - definition: # ms
+      - term: Usually (#%)
+      - definition: # ms
+      - term: Worst, last minute
+      - definition: # ms
+      - term: Worst, last # minutes
+      - definition: # ms
+    - group "Waiting for a worker":
+      - paragraph: Waiting for a worker
+      - paragraph: # worker threads; # waiting now, # at most in the last minute.
+      - term: Now
+      - definition: # ms
+      - term: Usually (#%)
+      - definition: # ms
+      - term: Worst, last minute
+      - definition: # ms
+      - term: Worst, last # minutes
+      - definition: # ms
+    - heading "Backend log level" [level=#]
+    - paragraph: Change how verbose the gateway logs are, live. Persists across restarts.
+    - 'button "Backend log level: DEBUG"': DEBUG
+    - 'button "Backend log level: INFO"': INFO
+    - 'button "Backend log level: WARNING" [pressed]': WARNING
+    - 'button "Backend log level: ERROR"': ERROR
+    - text: "Current:"
+    - strong: WARNING
+    - heading "Live logs" [level=#]
+    - paragraph: Streaming · # shown
+    - text: Show
+    - button "Show DEBUG and above" [pressed]: DEBUG
+    - button "Show INFO and above": INFO
+    - button "Show WARNING and above": WARNING
+    - button "Show ERROR and above": ERROR
+    - button "Autoscroll on" [pressed]
+    - button "Pause"
+    - button "Clear"
+    - searchbox "Filter log lines"
+    - status
+    - group "Log output": Waiting for log entries…
+- contentinfo "Status":
+  - button "<theme> status — Gateway connected"

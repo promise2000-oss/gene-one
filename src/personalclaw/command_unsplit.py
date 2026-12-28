@@ -1,0 +1,129 @@
+"""Where a shell line the reader cannot split reaches, and what it writes (#5727, #5730).
+
+:func:`~personalclaw.shell_syntax.lex` declines a line with a subshell, a group, a substitution or
+a background ``&``, so :mod:`personalclaw.command_effects` cannot split it into commands. What it
+does is read here, in its parts, and the line holds what each of them does. That module reads each
+part and passes its reader in, with what its effects are made of, so this one imports nothing from
+it.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import replace
+from typing import TYPE_CHECKING
+
+from personalclaw.command_shell import (
+    _MOVES,
+    _changes_environment,
+    _lead,
+    _program_of,
+    _runs_code,
+)
+from personalclaw.shell_syntax import lex, parts, simple_commands
+
+if TYPE_CHECKING:
+    from personalclaw.command_effects import CommandEffects
+
+
+def unsplit_effects(
+    command: str,
+    depth: int,
+    *,
+    read: Callable[[str, int], CommandEffects],
+    under: Callable[..., CommandEffects],
+    relayed: Callable[[CommandEffects], CommandEffects],
+    nothing: CommandEffects,
+    held: CommandEffects,
+    writes: CommandEffects,
+    max_depth: int,
+) -> CommandEffects:
+    """What a line this reader cannot split does, as each of its parts does it: where it reaches
+    the network, what it writes and removes, and the commit identity it gives git. Each of its
+    parts (:func:`~personalclaw.shell_syntax.parts`: the line with its subshells, groups and
+    substitutions taken out, and each of those) read as a command of its own. A part that still
+    cannot be read, or one that runs a program it cannot name (``$(which curl) …``), reaches a host
+    and writes a path it does not name, and so does a line that cannot be cut into parts: what is
+    not read is held, never let through.
+
+    Each part places the paths it writes by its own reading. A part that moves the shell or runs
+    code in it (``cd``, ``eval``) may have moved the others, which ``parts`` does not place (a
+    group's ``cd`` moves the line after it), so a relative path in the others names no place; and
+    one that changes the shell's environment may send what the others write elsewhere
+    (:func:`_changes_shell`).
+
+    *read* reads a part at a depth, and *under* and *relayed* are what that reading makes of a
+    part's effects once the folder it runs in, or where its programs reach, is not known. *nothing*
+    is the effects of a command that does nothing, *held* those of one that reaches a host it does
+    not name, *writes* those of one that writes a path it does not name, and a line is cut only
+    above *max_depth*."""
+    pieces = parts(command) if depth < max_depth else None
+    if not pieces or pieces == [command]:
+        return held | writes
+    shell = [_changes_shell(piece, depth, max_depth=max_depth) for piece in pieces]
+    found = nothing
+    for k, piece in enumerate(pieces):
+        if not piece.strip():
+            continue
+        effects = read(piece, depth + 1)
+        if _runs_unnamed_program(piece):
+            effects = effects | held | writes
+        others = shell[:k] + shell[k + 1 :]
+        written = under(effects, "", lost=True) if any(moved for moved, _ in others) else effects
+        if any(relays for _, relays in others):
+            written = relayed(written)
+        found = found | replace(
+            nothing,
+            network=effects.network,
+            hosts=effects.hosts,
+            host_unread=effects.host_unread,
+            # A line it cannot split may hand what one part fetches to another: every part that
+            # reaches the network sends.
+            sends=effects.network,
+            writes=written.writes,
+            targets=written.targets,
+            target_unread=written.target_unread,
+            into=written.into,
+            # Every other claim a part's reading makes holds of the line too.
+            deletes=written.deletes,
+            removes=written.removes,
+            removes_unread=written.removes_unread,
+            identity=effects.identity,
+            unread=effects.unread,
+        )
+    return found
+
+
+def _changes_shell(command: str, depth: int, *, max_depth: int) -> tuple[bool, bool]:
+    """Whether *command*, anywhere in it, moves the shell or runs code in it, and whether it changes
+    the shell's environment or runs code: what a part of a line may do to the line's other parts.
+    One this reading cannot read does both."""
+    tokens = lex(command)
+    commands = simple_commands(tokens) if tokens is not None else None
+    if tokens is not None and commands is None:
+        return True, True  # an incomplete command
+    if commands is None:
+        pieces = parts(command) if depth < max_depth else None
+        if not pieces or pieces == [command]:
+            return True, True
+        found = [_changes_shell(piece, depth + 1, max_depth=max_depth) for piece in pieces]
+        return any(moved for moved, _ in found), any(relays for _, relays in found)
+    moved = relays = False
+    for one in commands:
+        name, _args = _program_of(one)
+        runs = _runs_code(one)
+        moved = moved or name in _MOVES or runs
+        relays = relays or runs or _changes_environment(one)
+    return moved, relays
+
+
+def _runs_unnamed_program(command: str) -> bool:
+    """Whether a command in *command* runs a program whose name its text does not say: one named
+    by an expansion, or by what a substitution prints."""
+    tokens = lex(command)
+    commands = simple_commands(tokens) if tokens is not None else None
+    for one in commands or ():
+        k, _relays = _lead(one.words)
+        if k < len(one.words) and one.words[k].opaque:
+            return True
+    return False

@@ -1,0 +1,53 @@
+- navigation:
+  - button "PersonalClaw, Home":
+    - img "PersonalClaw"
+    - text: PersonalClaw
+  - button "Chat"
+  - button "Projects"
+  - button "Library"
+  - group "Chat history":
+    - button "New chat"
+    - button "Open Chat history"
+    - searchbox "Search chats"
+    - 'button "Sort and filter: Recent activity · Active"'
+    - status
+    - text: No chats yet
+  - text: Platform
+  - button "Inbox"
+  - button "Automations"
+  - button "Capabilities"
+  - button "Settings"
+- separator "Resize navigation — arrow keys to resize"
+- main:
+  - button "Collapse sidebar"
+  - button "Open terminal"
+  - button "Notifications"
+  - 'button "Theme: <theme> — switch to <theme>"'
+  - button "Choose a model"
+  - heading "Inbox # unread · # notifications" [level=#]
+  - 'button "Show: Notifications"'
+  - button "Clear all"
+  - button "Mark all read"
+  - status
+  - text: Today
+  - button "Weekly backup finished"
+  - text: Weekly backup finished <when>
+  - paragraph: Weekly backup finished.
+  - 'button "Investigate in chat: Weekly backup finished"'
+  - 'button "Mark read: Weekly backup finished"'
+  - 'button "Delete: Weekly backup finished"'
+  - button "Morning briefing is ready"
+  - text: Morning briefing is ready <when>
+  - paragraph: Morning briefing is ready.
+  - 'button "Investigate in chat: Morning briefing is ready"'
+  - 'button "Mark unread: Morning briefing is ready"'
+  - 'button "Delete: Morning briefing is ready"'
+  - text: Yesterday
+  - button "Inbox digest sent"
+  - text: Inbox digest sent <when>
+  - paragraph: Inbox digest sent.
+  - 'button "Investigate in chat: Inbox digest sent"'
+  - 'button "Mark unread: Inbox digest sent"'
+  - 'button "Delete: Inbox digest sent"'
+- contentinfo "Status":
+  - button "<theme> status — Gateway connected"

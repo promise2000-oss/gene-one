@@ -1,0 +1,85 @@
+# DCO: sign-off and commit provenance on every commit in a PR, as fast feedback.
+#
+# The rules live in scripts/check_commit_provenance.py, which a push to main also runs
+# (provenance.yml). Here it runs in `pr` mode: rule 1 (a Signed-off-by matching the author),
+# rule 3 (no co-author or tool marks on a maintainer's commit) and rule 5 (no marker, in a
+# commit message or the title, that would start no run). Rule 2, the committer list, applies on
+# main only: on a pull request a contributor commits their own work.
+#
+# It gates nothing. It runs on `pull_request`, so it is the head's own copy, with a read-only
+# token and no secret. The merge verdict runs main's copy of the same check itself, over the same
+# commits API, and that is the gate (tools/ci/merge_controller.py, the sign-off rule). This run
+# only reports sooner, and its log names each commit and rule. The verdict's summary names the fix.
+
+name: DCO
+
+on:
+  pull_request:
+    # `edited`: rule 5 reads the title, so a title edited after the last push is checked again,
+    # and removing a marker from it clears the red without a new push.
+    types: [opened, edited, synchronize, reopened]
+
+# One in-flight run per PR — a new push supersedes the previous check. The group is `dco-pr-`,
+# not the `dco-` main's pull_request_target copy ran in: on the pull request that moved it, both
+# copies ran, and in one group each cancelled the other.
+concurrency:
+  group: dco-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  dco:
+    # Every commit in a PR, and its title, against rules 1, 3 and 5 of
+    # scripts/check_commit_provenance.py. The commits come from the commits API, which returns
+    # at most 250 and then stops paginating without an error, so the check is handed the pull
+    # request's own count and refuses a list that falls short of it.
+    # Dependabot is exempt from the sign-off rule, per COMMIT by its author address, not by the
+    # run's triggering actor: it still holds after a maintainer pushes a fix onto a dependabot
+    # branch, which changes github.actor to a human.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      # The check and MAINTAINERS, and nothing else: the pull request's own copy, as any job of a
+      # pull_request run checks out. The check reads only the JSON below, never a git object.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            scripts/check_commit_provenance.py
+            MAINTAINERS
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      # The job token, which can only read, reaches one step: this one, which runs nothing but
+      # `gh api`. The check that parses what the pull request supplied runs with no token at all.
+      - name: Fetch the pull request's commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$REPO/pulls/$PR/commits" > "$RUNNER_TEMP/commits.json"
+      - name: Verify DCO sign-off on every commit
+        id: verify
+        env:
+          COMMITS: ${{ github.event.pull_request.commits }}
+          # The head this event is about. The commits API answers for the pull request as it is
+          # when asked, so a push after the event would hand this run the next head's commits;
+          # the check refuses a list that does not end here.
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        # The runner image's own python3, isolated: the check is standard-library Python, and
+        # nothing is installed. Exit 1 is a violation, exit 2 is a check that could not run;
+        # both fail. The title is read from the event file, never pasted into this script.
+        run: |
+          set -euo pipefail
+          python3 -I scripts/check_commit_provenance.py --mode pr \
+            --maintainers MAINTAINERS \
+            --commits-json "$RUNNER_TEMP/commits.json" \
+            --expected-count "$COMMITS" \
+            --expected-head "$HEAD_SHA" \
+            --event "$GITHUB_EVENT_PATH" \
+            --report "$RUNNER_TEMP/provenance.txt"

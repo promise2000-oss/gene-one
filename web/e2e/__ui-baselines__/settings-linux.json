@@ -1,0 +1,140 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"Archive\"",
+        "button \"Documents\"",
+        "button \"Import / Export\"",
+        "button \"Legibility\"",
+        "button \"Minimum severity: All\"",
+        "button \"Minimum severity: Errors only\"",
+        "button \"Minimum severity: Warnings and up\"",
+        "button \"Mode: Auto\"",
+        "button \"Mode: Dark\"",
+        "button \"Mode: Light\"",
+        "button \"Prompts\"",
+        "button \"Tool output\"",
+        "select \"Approval mode\""
+      ],
+      "390": [
+        "button \"Archive\"",
+        "button \"Documents\"",
+        "button \"Import / Export\"",
+        "button \"Legibility\"",
+        "button \"Minimum severity: All\"",
+        "button \"Minimum severity: Errors only\"",
+        "button \"Minimum severity: Warnings and up\"",
+        "button \"Mode: Auto\"",
+        "button \"Mode: Dark\"",
+        "button \"Mode: Light\"",
+        "button \"Prompts\"",
+        "button \"Tool output\"",
+        "select \"Approval mode\""
+      ],
+      "412": [
+        "button \"Archive\"",
+        "button \"Documents\"",
+        "button \"Import / Export\"",
+        "button \"Legibility\"",
+        "button \"Minimum severity: All\"",
+        "button \"Minimum severity: Errors only\"",
+        "button \"Minimum severity: Warnings and up\"",
+        "button \"Mode: Auto\"",
+        "button \"Mode: Dark\"",
+        "button \"Mode: Light\"",
+        "button \"Prompts\"",
+        "button \"Tool output\"",
+        "select \"Approval mode\""
+      ],
+      "768": [
+        "button \"Archive\"",
+        "button \"Documents\"",
+        "button \"Import / Export\"",
+        "button \"Legibility\"",
+        "button \"Minimum severity: All\"",
+        "button \"Minimum severity: Errors only\"",
+        "button \"Minimum severity: Warnings and up\"",
+        "button \"Mode: Auto\"",
+        "button \"Mode: Dark\"",
+        "button \"Mode: Light\"",
+        "button \"Prompts\"",
+        "button \"Tool output\"",
+        "select \"Approval mode\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"Archive\"",
+        "button \"Documents\"",
+        "button \"Import / Export\"",
+        "button \"Legibility\"",
+        "button \"Minimum severity: All\"",
+        "button \"Minimum severity: Errors only\"",
+        "button \"Minimum severity: Warnings and up\"",
+        "button \"Mode: Auto\"",
+        "button \"Mode: Dark\"",
+        "button \"Mode: Light\"",
+        "button \"Prompts\"",
+        "button \"Tool output\"",
+        "select \"Approval mode\""
+      ],
+      "390": [
+        "button \"Archive\"",
+        "button \"Documents\"",
+        "button \"Import / Export\"",
+        "button \"Legibility\"",
+        "button \"Minimum severity: All\"",
+        "button \"Minimum severity: Errors only\"",
+        "button \"Minimum severity: Warnings and up\"",
+        "button \"Mode: Auto\"",
+        "button \"Mode: Dark\"",
+        "button \"Mode: Light\"",
+        "button \"Prompts\"",
+        "button \"Tool output\"",
+        "select \"Approval mode\""
+      ],
+      "412": [
+        "button \"Archive\"",
+        "button \"Documents\"",
+        "button \"Import / Export\"",
+        "button \"Legibility\"",
+        "button \"Minimum severity: All\"",
+        "button \"Minimum severity: Errors only\"",
+        "button \"Minimum severity: Warnings and up\"",
+        "button \"Mode: Auto\"",
+        "button \"Mode: Dark\"",
+        "button \"Mode: Light\"",
+        "button \"Prompts\"",
+        "button \"Tool output\"",
+        "select \"Approval mode\""
+      ],
+      "768": [
+        "button \"Archive\"",
+        "button \"Documents\"",
+        "button \"Import / Export\"",
+        "button \"Legibility\"",
+        "button \"Minimum severity: All\"",
+        "button \"Minimum severity: Errors only\"",
+        "button \"Minimum severity: Warnings and up\"",
+        "button \"Mode: Auto\"",
+        "button \"Mode: Dark\"",
+        "button \"Mode: Light\"",
+        "button \"Prompts\"",
+        "button \"Tool output\"",
+        "select \"Approval mode\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"Add to message\"",
+        "button \"Agent\"",
+        "button \"Branch from here\"",
+        "button \"Copy\"",
+        "button \"Edit & resend\"",
+        "button \"Model: Auto\"",
+        "button \"Regenerate\"",
+        "button \"Rename chat\"",
+        "button \"Rewind to here\"",
+        "button \"Speak\"",
+        "button \"Worked for #s · # steps\""
+      ],
+      "390": [
+        "button \"Add to message\"",
+        "button \"Agent\"",
+        "button \"Branch from here\"",
+        "button \"Copy\"",
+        "button \"Edit & resend\"",
+        "button \"Model: Auto\"",
+        "button \"Regenerate\"",
+        "button \"Rename chat\"",
+        "button \"Rewind to here\"",
+        "button \"Speak\"",
+        "button \"Worked for #s · # steps\""
+      ],
+      "412": [
+        "button \"Add to message\"",
+        "button \"Agent\"",
+        "button \"Branch from here\"",
+        "button \"Copy\"",
+        "button \"Edit & resend\"",
+        "button \"Model: Auto\"",
+        "button \"Regenerate\"",
+        "button \"Rename chat\"",
+        "button \"Rewind to here\"",
+        "button \"Speak\"",
+        "button \"Worked for #s · # steps\""
+      ],
+      "768": [
+        "button \"Add to message\"",
+        "button \"Agent\"",
+        "button \"Branch from here\"",
+        "button \"Copy\"",
+        "button \"Edit & resend\"",
+        "button \"Model: Auto\"",
+        "button \"Regenerate\"",
+        "button \"Rename chat\"",
+        "button \"Rewind to here\"",
+        "button \"Speak\"",
+        "button \"Worked for #s · # steps\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#",
+        "<span> \"The release checklist\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"Add to message\"",
+        "button \"Agent\"",
+        "button \"Branch from here\"",
+        "button \"Copy\"",
+        "button \"Edit & resend\"",
+        "button \"Model: Auto\"",
+        "button \"Regenerate\"",
+        "button \"Rename chat\"",
+        "button \"Rewind to here\"",
+        "button \"Speak\"",
+        "button \"Worked for #s · # steps\""
+      ],
+      "390": [
+        "button \"Add to message\"",
+        "button \"Agent\"",
+        "button \"Branch from here\"",
+        "button \"Copy\"",
+        "button \"Edit & resend\"",
+        "button \"Model: Auto\"",
+        "button \"Regenerate\"",
+        "button \"Rename chat\"",
+        "button \"Rewind to here\"",
+        "button \"Speak\"",
+        "button \"Worked for #s · # steps\""
+      ],
+      "412": [
+        "button \"Add to message\"",
+        "button \"Agent\"",
+        "button \"Branch from here\"",
+        "button \"Copy\"",
+        "button \"Edit & resend\"",
+        "button \"Model: Auto\"",
+        "button \"Regenerate\"",
+        "button \"Rename chat\"",
+        "button \"Rewind to here\"",
+        "button \"Speak\"",
+        "button \"Worked for #s · # steps\""
+      ],
+      "768": [
+        "button \"Add to message\"",
+        "button \"Agent\"",
+        "button \"Branch from here\"",
+        "button \"Copy\"",
+        "button \"Edit & resend\"",
+        "button \"Model: Auto\"",
+        "button \"Regenerate\"",
+        "button \"Rename chat\"",
+        "button \"Rewind to here\"",
+        "button \"Speak\"",
+        "button \"Worked for #s · # steps\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#",
+        "<span> \"The release checklist\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"Build / refresh\"",
+        "button \"Consolidate now\"",
+        "button \"Import from JSON\"",
+        "button \"Save\"",
+        "button \"Sync now\"",
+        "input \"Idle before history rollup (hours)\"",
+        "input \"Learned-fact confidence\"",
+        "input \"Max history age (days)\"",
+        "input \"Slots budget (characters)\"",
+        "input \"Vault folder\"",
+        "select \"Off — no vaultMirror — write memory out, read-onlyTwo-way — \""
+      ],
+      "390": [
+        "button \"Build / refresh\"",
+        "button \"Consolidate now\"",
+        "button \"Import from JSON\"",
+        "button \"Save\"",
+        "button \"Sync now\"",
+        "input \"Idle before history rollup (hours)\"",
+        "input \"Learned-fact confidence\"",
+        "input \"Max history age (days)\"",
+        "input \"Slots budget (characters)\"",
+        "input \"Vault folder\"",
+        "select \"Off — no vaultMirror — write memory out, read-onlyTwo-way — \""
+      ],
+      "412": [
+        "button \"Build / refresh\"",
+        "button \"Consolidate now\"",
+        "button \"Import from JSON\"",
+        "button \"Save\"",
+        "button \"Sync now\"",
+        "input \"Idle before history rollup (hours)\"",
+        "input \"Learned-fact confidence\"",
+        "input \"Max history age (days)\"",
+        "input \"Slots budget (characters)\"",
+        "input \"Vault folder\"",
+        "select \"Off — no vaultMirror — write memory out, read-onlyTwo-way — \""
+      ],
+      "768": [
+        "button \"Build / refresh\"",
+        "button \"Consolidate now\"",
+        "button \"Import from JSON\"",
+        "button \"Save\"",
+        "button \"Sync now\"",
+        "input \"Idle before history rollup (hours)\"",
+        "input \"Learned-fact confidence\"",
+        "input \"Max history age (days)\"",
+        "input \"Slots budget (characters)\"",
+        "input \"Vault folder\"",
+        "select \"Off — no vaultMirror — write memory out, read-onlyTwo-way — \""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"Build / refresh\"",
+        "button \"Consolidate now\"",
+        "button \"Import from JSON\"",
+        "button \"Save\"",
+        "button \"Sync now\"",
+        "input \"Idle before history rollup (hours)\"",
+        "input \"Learned-fact confidence\"",
+        "input \"Max history age (days)\"",
+        "input \"Slots budget (characters)\"",
+        "input \"Vault folder\"",
+        "select \"Off — no vaultMirror — write memory out, read-onlyTwo-way — \""
+      ],
+      "390": [
+        "button \"Build / refresh\"",
+        "button \"Consolidate now\"",
+        "button \"Import from JSON\"",
+        "button \"Save\"",
+        "button \"Sync now\"",
+        "input \"Idle before history rollup (hours)\"",
+        "input \"Learned-fact confidence\"",
+        "input \"Max history age (days)\"",
+        "input \"Slots budget (characters)\"",
+        "input \"Vault folder\"",
+        "select \"Off — no vaultMirror — write memory out, read-onlyTwo-way — \""
+      ],
+      "412": [
+        "button \"Build / refresh\"",
+        "button \"Consolidate now\"",
+        "button \"Import from JSON\"",
+        "button \"Save\"",
+        "button \"Sync now\"",
+        "input \"Idle before history rollup (hours)\"",
+        "input \"Learned-fact confidence\"",
+        "input \"Max history age (days)\"",
+        "input \"Slots budget (characters)\"",
+        "input \"Vault folder\"",
+        "select \"Off — no vaultMirror — write memory out, read-onlyTwo-way — \""
+      ],
+      "768": [
+        "button \"Build / refresh\"",
+        "button \"Consolidate now\"",
+        "button \"Import from JSON\"",
+        "button \"Save\"",
+        "button \"Sync now\"",
+        "input \"Idle before history rollup (hours)\"",
+        "input \"Learned-fact confidence\"",
+        "input \"Max history age (days)\"",
+        "input \"Slots budget (characters)\"",
+        "input \"Vault folder\"",
+        "select \"Off — no vaultMirror — write memory out, read-onlyTwo-way — \""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

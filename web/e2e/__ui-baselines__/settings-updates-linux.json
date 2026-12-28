@@ -1,0 +1,134 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "a \"Open the fonts' licence notices\"",
+        "a \"Open the open-source packages' licence notices\"",
+        "a \"Open the upgrade notes: what an update asks of you\"",
+        "button \"Apply updates: Off\"",
+        "button \"Apply updates: Staged\"",
+        "button \"Check now: ask GitHub once, now, whether a newer release exi\"",
+        "button \"Save pin\"",
+        "button \"Update channel: Beta\"",
+        "button \"Update channel: Developer\"",
+        "button \"Update channel: Stable\"",
+        "input \"Check every\"",
+        "input \"Version pin\""
+      ],
+      "390": [
+        "a \"Open the fonts' licence notices\"",
+        "a \"Open the open-source packages' licence notices\"",
+        "a \"Open the upgrade notes: what an update asks of you\"",
+        "button \"Apply updates: Off\"",
+        "button \"Apply updates: Staged\"",
+        "button \"Check now: ask GitHub once, now, whether a newer release exi\"",
+        "button \"Save pin\"",
+        "button \"Update channel: Beta\"",
+        "button \"Update channel: Developer\"",
+        "button \"Update channel: Stable\"",
+        "input \"Check every\"",
+        "input \"Version pin\""
+      ],
+      "412": [
+        "a \"Open the fonts' licence notices\"",
+        "a \"Open the open-source packages' licence notices\"",
+        "a \"Open the upgrade notes: what an update asks of you\"",
+        "button \"Apply updates: Off\"",
+        "button \"Apply updates: Staged\"",
+        "button \"Check now: ask GitHub once, now, whether a newer release exi\"",
+        "button \"Save pin\"",
+        "button \"Update channel: Beta\"",
+        "button \"Update channel: Developer\"",
+        "button \"Update channel: Stable\"",
+        "input \"Check every\"",
+        "input \"Version pin\""
+      ],
+      "768": [
+        "a \"Open the fonts' licence notices\"",
+        "a \"Open the open-source packages' licence notices\"",
+        "a \"Open the upgrade notes: what an update asks of you\"",
+        "button \"Apply updates: Off\"",
+        "button \"Apply updates: Staged\"",
+        "button \"Check now: ask GitHub once, now, whether a newer release exi\"",
+        "button \"Save pin\"",
+        "button \"Settings\"",
+        "button \"Update channel: Beta\"",
+        "button \"Update channel: Developer\"",
+        "button \"Update channel: Stable\"",
+        "input \"Check every\"",
+        "input \"Version pin\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "a \"Open the fonts' licence notices\"",
+        "a \"Open the open-source packages' licence notices\"",
+        "a \"Open the upgrade notes: what an update asks of you\"",
+        "button \"Apply updates: Off\"",
+        "button \"Apply updates: Staged\"",
+        "button \"Check now: ask GitHub once, now, whether a newer release exi\"",
+        "button \"Save pin\"",
+        "button \"Update channel: Beta\"",
+        "button \"Update channel: Developer\"",
+        "button \"Update channel: Stable\"",
+        "input \"Check every\"",
+        "input \"Version pin\""
+      ],
+      "390": [
+        "a \"Open the fonts' licence notices\"",
+        "a \"Open the open-source packages' licence notices\"",
+        "a \"Open the upgrade notes: what an update asks of you\"",
+        "button \"Apply updates: Off\"",
+        "button \"Apply updates: Staged\"",
+        "button \"Check now: ask GitHub once, now, whether a newer release exi\"",
+        "button \"Save pin\"",
+        "button \"Update channel: Beta\"",
+        "button \"Update channel: Developer\"",
+        "button \"Update channel: Stable\"",
+        "input \"Check every\"",
+        "input \"Version pin\""
+      ],
+      "412": [
+        "a \"Open the fonts' licence notices\"",
+        "a \"Open the open-source packages' licence notices\"",
+        "a \"Open the upgrade notes: what an update asks of you\"",
+        "button \"Apply updates: Off\"",
+        "button \"Apply updates: Staged\"",
+        "button \"Check now: ask GitHub once, now, whether a newer release exi\"",
+        "button \"Save pin\"",
+        "button \"Update channel: Beta\"",
+        "button \"Update channel: Developer\"",
+        "button \"Update channel: Stable\"",
+        "input \"Check every\"",
+        "input \"Version pin\""
+      ],
+      "768": [
+        "a \"Open the fonts' licence notices\"",
+        "a \"Open the open-source packages' licence notices\"",
+        "a \"Open the upgrade notes: what an update asks of you\"",
+        "button \"Apply updates: Off\"",
+        "button \"Apply updates: Staged\"",
+        "button \"Check now: ask GitHub once, now, whether a newer release exi\"",
+        "button \"Save pin\"",
+        "button \"Settings\"",
+        "button \"Update channel: Beta\"",
+        "button \"Update channel: Developer\"",
+        "button \"Update channel: Stable\"",
+        "input \"Check every\"",
+        "input \"Version pin\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

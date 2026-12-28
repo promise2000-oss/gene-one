@@ -1,0 +1,52 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"New session\"",
+        "select \"Sandbox for new terminal sessions\""
+      ],
+      "390": [
+        "button \"New session\"",
+        "select \"Sandbox for new terminal sessions\""
+      ],
+      "412": [
+        "button \"New session\"",
+        "select \"Sandbox for new terminal sessions\""
+      ],
+      "768": [
+        "button \"New session\"",
+        "select \"Sandbox for new terminal sessions\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"New session\"",
+        "select \"Sandbox for new terminal sessions\""
+      ],
+      "390": [
+        "button \"New session\"",
+        "select \"Sandbox for new terminal sessions\""
+      ],
+      "412": [
+        "button \"New session\"",
+        "select \"Sandbox for new terminal sessions\""
+      ],
+      "768": [
+        "button \"New session\"",
+        "select \"Sandbox for new terminal sessions\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

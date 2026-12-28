@@ -1,0 +1,1097 @@
+# Release artifacts — every artifact a release builds and smokes, with none published (#3942).
+#
+# The build half of the release as a reusable workflow:
+#   · the wheel and sdist, with the wheel's SBOM and its contract;
+#   · the gateway image's dashboard smoke;
+#   · both images for both arches, with their attestations, each arch smoked from its layout;
+#   · the macOS dmgs, one for Apple silicon and one for Intel, and the Linux AppImage and deb;
+# each smoked as the release smokes it. Then one digest-bound manifest of them all
+# (tools/ci/release_manifest.py), with what built each as it ran (tools/ci/build_identity.py),
+# written and verified, with a planted mismatch that must fail.
+#
+# It publishes nothing: no environment, no registry login, no push, no token beyond reading the
+# tree and, in the manifest job, this run's own job logs and, with GET calls alone, the APK a
+# release published. The images build to an OCI layout on the runner, and every file goes up only
+# as a workflow artifact, kept the days the caller names, never to a registry or a release
+# (tests/rails/test_release_rehearsal_tree.py holds all of it).
+#
+# Two callers, so there is one copy of every build: release.yml, on a release tag, which then
+# publishes these files and pushes these layouts with every digest kept (#3911); and the weekly
+# rehearsal (release-rehearsal.yml), which publishes nothing.
+name: Release artifacts
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: "The release tag to build as (vX.Y.Z): every job reads its version from it"
+        type: string
+        required: true
+      retention-days:
+        description: "The days every artifact is kept: as long as the caller may still publish it"
+        type: number
+        required: true
+    secrets:
+      # The release key, an android-signing environment secret: passed by name, since a called
+      # workflow receives only the secrets its caller passes, and one it is not passed reads as an
+      # empty string, with no error. A job that names android-signing resolves them; every other
+      # job here holds no value for them. A rehearsal passes none: it signs only with a throwaway
+      # key of its own.
+      ANDROID_KEYSTORE_B64:
+        description: "The release keystore, base64 (android-signing)"
+        required: false
+      ANDROID_KEYSTORE_PASSWORD:
+        description: "The release keystore's password (android-signing)"
+        required: false
+    outputs:
+      version:
+        description: "The release's version, as the tag names it"
+        value: ${{ jobs.build.outputs.version }}
+      gh_release_flags:
+        description: "The GitHub Release's stability flags for the tag"
+        value: ${{ jobs.build.outputs.gh_release_flags }}
+      manifest-digest:
+        description: "The digest of the release manifest of every artifact"
+        value: ${{ jobs.manifest.outputs.digest }}
+      android-apk:
+        description: "`signed` when the release key signed an Android APK (android-apk.yml)"
+        value: ${{ jobs.android.outputs.apk }}
+
+permissions:
+  contents: read
+
+env:
+  # As release.yml's: every uv step uses a uv-managed CPython, never the runner image's own.
+  UV_PYTHON_PREFERENCE: only-managed
+  # The tag the jobs build as, where release.yml reads its own ($GITHUB_REF_NAME).
+  RELEASE_REF: ${{ inputs.ref }}
+
+jobs:
+  build:
+    # The wheel MUST carry web/dist: run the web build FIRST, then `uv build`
+    # (setup.py's BuildWithWeb copies web/dist into the package). `make build` is the same
+    # build plus the proof that the sdist rebuilds a byte-identical wheel.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      gh_release_flags: ${{ steps.ver.outputs.gh_release_flags }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # FIRST, before anything expensive: classify the tag. `scripts/release_tags.py`
+      # is the single parser every job downstream reads — the version, the
+      # stable/prerelease split, and the image tags all come from it, so the three
+      # shell dialects that used to each answer this differently cannot drift apart
+      # again. It REFUSES a ref it cannot classify (no `v`, not X.Y.Z, or build
+      # metadata), which is why it runs before the 10-minute build rather than after:
+      # a mistyped tag fails here instead of part-publishing.
+      - name: Classify the release tag (one parser)
+        id: ver
+        run: python3 scripts/release_tags.py --ref "$RELEASE_REF" --github-output >> "$GITHUB_OUTPUT"
+      # After the classifier, which stays the first step that does anything (a refused ref
+      # fails before any other step runs).
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      # Nothing ships without a licence record: every tracked font, image and binary here,
+      # then every font and binary the SPA build emits (ASSET_LICENSES.json). Stdlib only.
+      - name: Verify bundled asset licences
+        run: python3 scripts/check_asset_licenses.py
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # `npm run build` is `vite build` alone, so a release typechecks the web itself: this job
+      # is the only check every release artifact is built behind.
+      - name: Build the SPA (npm from repo root)
+        run: |
+          npm ci
+          npm run typecheck:web
+          npm run build
+      - name: Verify the built SPA's asset licences
+        run: python3 scripts/check_asset_licenses.py --built-web
+      - name: Install uv + build backend
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.1"
+          python-version: "3.12.15"
+          # A release restores nothing another run left in the cache, main's pruned wheels
+          # included (tests/rails/test_ci_uv_cache_is_pruned.py).
+          enable-cache: false
+      - name: Build sdist + wheel (with web/dist)
+        # `uv build` (not `uv pip install --system build` + `python -m build`): the
+        # runner's /usr python is PEP-668 externally managed, so --system errors.
+        # uv build runs the same sdist-first-then-wheel-from-sdist flow in its own
+        # isolated env — same fix as the ci.yml client job (PR #16).
+        run: |
+          uv build --out-dir dist
+      - name: Verify the wheel contract (SPA packaged + Node-free serve)
+        run: |
+          # Full wheel contract (scripts/verify_wheel.py): inspects the wheel's contents and
+          # metadata against this checkout (every declared package, dashboard and
+          # bundled-app file, nothing else, a true RECORD), asserts the SPA is in the
+          # wheel, installs it into a scratch venv from the wheel alone (this runner
+          # has Node for the SPA build, but the verify venv installs only the wheel),
+          # boots `personalclaw gateway --test-mode`, and probes / (200 HTML) +
+          # /api/healthz (200). Replaces the old shallow namelist check. It also reads
+          # the bundled-model sign-off record out of the INSTALLED package and requires
+          # /api/onboarding to offer the default model's download. `--release-version`
+          # requires the wheel to BE the tagged release, compared as a version: a tag cut
+          # before the bump would otherwise publish the previous version's wheel, and push
+          # its images, as this release.
+          python scripts/verify_wheel.py --wheel "dist/*.whl" \
+            --release-version "${{ steps.ver.outputs.version }}"
+      - name: Build the client's sdist + wheel
+        # personalclaw-client is built here with core (#3911), so the release publishes the client
+        # this run built, smoked and recorded in its manifest, never one `pypi-client` builds at
+        # publish time. Into dist-client/, apart from dist/: PyPI's core job is handed dist/ alone.
+        run: |
+          uv build packages/personalclaw-client-py --out-dir dist-client
+      - name: Smoke the client from its wheel alone (release-blocking)
+        # The wheel, installed into a scratch venv with its own dependency, imports and is the
+        # release's version: lockstep, its version is core's wheel's, which verify_wheel.py above
+        # holds to the tag (tests/test_version_consistency.py keeps the sources in step).
+        run: |
+          set -euo pipefail
+          core=$(cd dist && ls personalclaw-[0-9]*.whl)
+          uv venv .venv-client-smoke
+          uv pip install --python .venv-client-smoke dist-client/personalclaw_client-*.whl
+          .venv-client-smoke/bin/python - "$(printf '%s' "$core" | cut -d- -f2)" <<'PY'
+          import sys
+          from importlib.metadata import version
+
+          from personalclaw_client import PersonalClawClient
+
+          release, got = sys.argv[1], version("personalclaw-client")
+          if got != release:
+              sys.exit(f"the client's wheel is {got}, not the release's {release}")
+          print(f"personalclaw-client {got} imports ({PersonalClawClient.__name__}) and is the release's")
+          PY
+      - name: Resolve this release's CHANGELOG section
+        # Found by VERSION, not by spelling (`scripts/release_version.py`, the updater's
+        # parse), so a heading the cut spelled `0.3.0-rc.1` or `0.3.0rc1` is this tag's
+        # either way. Resolved here, where uv is, and handed to `notes` as a file, so the
+        # job whose token can create the release fetches nothing. GitHub refuses a release
+        # body over 125,000 characters, and `notes` runs after PyPI and the images have
+        # published, so a longer section is cut on an entry boundary here, before anything
+        # ships, and ends with a link to the whole section in the CHANGELOG at this tag.
+        # The link names the tag, not its id: an annotated tag's object id is not its commit.
+        # `packaging` is named at the version uv.lock holds, and
+        # tests/test_release_pipeline_compares_versions.py holds the two equal: a uv.lock
+        # refresh that moves packaging (a Dependabot python-deps PR) moves this line with it.
+        env:
+          RELEASE_VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          uv run --no-project --with packaging==26.2 python scripts/release_version.py notes \
+            --version "$RELEASE_VERSION" \
+            --changelog-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$RELEASE_REF/CHANGELOG.md" \
+            > release-notes.md
+      # The wheel's SBOM is a scan of the wheel INSTALLED. syft catalogs installed packages, and
+      # v0.2.0's step scanned `dist/`, where the wheel and the sdist are two files: it recorded
+      # one package, the directory itself, and the release had no SBOM for the wheel. So the
+      # wheel goes into a scratch venv over the locked versions of its dependencies, installed
+      # the way the gateway image installs them (`uv export --locked`, hash-checked, no
+      # resolver), and that venv is what syft reads. The step fails unless the SBOM lists the
+      # wheel and every package installed with it. It is written outside `dist/`: the `pypi`
+      # job uploads every `personalclaw-*` file there to PyPI.
+      - name: Install syft
+        id: syft
+        uses: anchore/sbom-action/download-syft@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+      - name: SBOM of the wheel as installed (syft SPDX-JSON)
+        env:
+          SYFT: ${{ steps.syft.outputs.cmd }}
+          RELEASE_VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          set -euo pipefail
+          venv="$RUNNER_TEMP/wheel-sbom-venv"
+          uv venv "$venv"
+          uv export --locked --no-emit-project --output-file "$RUNNER_TEMP/wheel-requirements.txt"
+          uv pip install --python "$venv/bin/python" --require-hashes --no-deps \
+            -r "$RUNNER_TEMP/wheel-requirements.txt"
+          uv pip install --python "$venv/bin/python" --no-deps dist/*.whl
+          mkdir -p wheel-sbom
+          "$SYFT" scan "dir:$venv" --source-name personalclaw --source-version "$RELEASE_VERSION" \
+            -o spdx-json=wheel-sbom/personalclaw-wheel.spdx.json
+          "$venv/bin/python" -I - wheel-sbom/personalclaw-wheel.spdx.json <<'PY'
+          import importlib.metadata
+          import json
+          import re
+          import sys
+          from urllib.parse import unquote
+
+
+          def key(name):
+              return re.sub(r"[-_.]+", "-", name).lower()
+
+
+          path = sys.argv[1]
+          with open(path, encoding="utf-8") as fh:
+              packages = json.load(fh).get("packages") or []
+          listed = set()
+          for package in packages:
+              for ref in package.get("externalRefs") or []:
+                  locator = ref.get("referenceLocator", "")
+                  if ref.get("referenceType") == "purl" and locator.startswith("pkg:pypi/"):
+                      coordinates = re.split(r"[?#]", locator.removeprefix("pkg:pypi/"))[0]
+                      name, _, version = coordinates.partition("@")
+                      listed.add((key(unquote(name)), unquote(version)))
+          installed = {(key(d.metadata["Name"]), d.version) for d in importlib.metadata.distributions()}
+          wheel = (key("personalclaw"), importlib.metadata.version("personalclaw"))
+          if len(packages) <= 1:
+              raise SystemExit(f"{path}: {len(packages)} package(s), so syft cataloged nothing")
+          if wheel not in listed:
+              raise SystemExit(f"{path}: does not list the wheel, pkg:pypi/{wheel[0]}@{wheel[1]}")
+          missing = sorted(f"{name}@{version}" for name, version in installed - listed)
+          if missing:
+              raise SystemExit(f"{path}: does not list what the wheel installs: {', '.join(missing)}")
+          print(f"{path}: the wheel and the {len(installed) - 1} packages installed with it")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheel-sbom
+          path: wheel-sbom/personalclaw-wheel.spdx.json
+          if-no-files-found: error
+          retention-days: ${{ inputs.retention-days }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          retention-days: ${{ inputs.retention-days }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist-client
+          path: dist-client/
+          if-no-files-found: error
+          retention-days: ${{ inputs.retention-days }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-notes
+          path: release-notes.md
+          if-no-files-found: error
+          retention-days: ${{ inputs.retention-days }}
+      - name: Record what built it
+        # The runner, the toolchain and what this job built, for the release manifest, which adds
+        # the actions this job's own set-up log shows (tools/ci/build_identity.py).
+        run: >-
+          python3 -I tools/ci/build_identity.py record --out build-record --name build
+          --artifact 'dist/*' --artifact 'dist-client/*' --artifact wheel-sbom/personalclaw-wheel.spdx.json
+          --tool "python=$(uv run --no-project python -c 'import platform; print(platform.python_version())')"
+          --tool "uv=$(uv --version)" --tool "node=$(node --version)" --tool "npm=$(npm --version)"
+      - name: Upload the build record
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build-record-build
+          path: build-record/build.json
+          if-no-files-found: error
+          retention-days: ${{ inputs.retention-days }}
+
+  gateway-dashboard:
+    # RELEASE-BLOCKING: the gateway image this release ships must SERVE ITS DASHBOARD.
+    #
+    # 🔴 THE GAP THIS CLOSES. `images`' own smoke runs `personalclaw --version` with
+    # `--entrypoint ''`, so the gateway NEVER STARTS: it proves the binary exists on both
+    # arches — a real assertion, left exactly as it is — not that the product works. Nothing
+    # at release time asserted the dashboard. Measured 2026-09-23 in containers against the
+    # published 0.1.3 image: `GET /` → **503**, title "PersonalClaw — Build the dashboard",
+    # **zero** asset references, no `static/dist` in site-packages — while the same version
+    # installed with `uv tool install personalclaw` served the real shell with a 6.9 MB
+    # bundle. The wheel could not ship broken (`scripts/verify_wheel.py` is a release gate);
+    # the image could. That asymmetry is the whole reason this job exists.
+    #
+    # WHY THE LAYOUT `images` BUILT, AND NO BUILD OF ITS OWN (#3917). The release builds the
+    # image once: `images` builds both arches clean, with no cache, to an OCI layout, and
+    # release.yml pushes exactly that layout. This job smokes the same bytes: it downloads the
+    # layout, holds its index to the one `images` read (the index the release manifest records
+    # and every pushed tag must name), and loads linux/amd64 out of it. A second build here
+    # would smoke an image nobody ships.
+    #
+    # WHY BEFORE THE PUSH. release.yml's `images` (the push) and `notes` (the GitHub Release)
+    # need `artifacts`, which holds this job, so a red here pushes no tag: no dashboard-less
+    # `:latest` in GHCR, the tag README.md's one-liner and docs/guides/containers.md point at.
+    #
+    # WHY A JOB AND NOT A STEP. A step cannot name which property broke, only a job can —
+    # the argument `ci.yml` acted on when it split `walkthrough` out of `e2e-a11y`. A red
+    # step inside `images (gateway)` reads as "the image build failed"; a red
+    # `gateway-dashboard` names the contract.
+    #
+    # ONE RECIPE. `tools/docker_single_container_smoke.py` owns the assertion, as it does for
+    # the catalogue's `image` entry, which merge.yml runs — healthz 200, `/` 200 HTML carrying the
+    # SPA mount point, and the shell's FIRST script fetched and required to come back as
+    # JavaScript — plus its own negative control, because a fabricated `/assets/*.js` answered
+    # by the SPA's index.html fallback is 200 too, and a status-only check calls that green. It
+    # then asks the image's INSTALLED package for the default chat model's sign-off record and
+    # requires `/api/onboarding` to offer the download: the image once shipped without that
+    # record behind all-200 responses, and the wheel gate, which read the record from the
+    # repository, could not see it. Last, signed in, seven API endpoints must answer 200 with
+    # the JSON their handlers answer. Exit 1 = the image is broken; exit 2 = the run could not
+    # measure, which is never a pass.
+    #
+    # amd64 ONLY, stated rather than implied: this boots a real gateway, and arm64 under QEMU
+    # is a far slower, different measurement. `images`' per-arch `--entrypoint ''` smoke
+    # remains the arm64 evidence and is untouched.
+    needs: [images]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The gateway image's layout, as `images` built and smoked it
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: image-layout-gateway
+          path: ${{ runner.temp }}/layout
+      - name: The gateway image's index, as `images` read it
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: image-index-gateway
+          path: ${{ runner.temp }}/index
+      - name: Load linux/amd64 out of that layout, after holding its index to the one read
+        id: load
+        env:
+          # A local tag, loaded and never pushed.
+          IMAGE: personalclaw-gateway:release-dashboard
+          LAYOUT: ${{ runner.temp }}/layout/personalclaw-gateway.oci.tar
+          INDEX: ${{ runner.temp }}/index/personalclaw-gateway.index.json
+        run: |
+          set -euo pipefail
+          # The layout read again: its index, byte for byte the one `images` read and the
+          # manifest records, so the image smoked is the one every pushed tag names.
+          python3 -I tools/ci/oci_layout.py "$LAYOUT" --name personalclaw-gateway --out "$RUNNER_TEMP/again"
+          cmp "$INDEX" "$RUNNER_TEMP/again/personalclaw-gateway.index.json"
+          echo "index sha256:$(sha256sum "$INDEX" | cut -d' ' -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
+          skopeo copy --quiet --override-os linux --override-arch amd64 "oci-archive:$LAYOUT" "docker-archive:$RUNNER_TEMP/gateway-amd64.tar:$IMAGE"
+          rm "$LAYOUT"
+          docker load --quiet --input "$RUNNER_TEMP/gateway-amd64.tar"
+          rm "$RUNNER_TEMP/gateway-amd64.tar"
+          echo "id=$(docker image inspect --format '{{.Id}}' "$IMAGE")" | tee -a "$GITHUB_OUTPUT"
+      - name: Assert the image serves the dashboard (release-blocking)
+        # The tool makes its own scratch cwd (so a checkout cannot satisfy the command by
+        # accident) and rewrites only the image ref, the container name and the volume name —
+        # the `docker run` itself is READ out of README.md, so a README that drifts into being
+        # wrong cannot leave this green. The image is the one just loaded, by its content ID.
+        env:
+          IMAGE: ${{ steps.load.outputs.id }}
+        run: python3 tools/docker_single_container_smoke.py --image "$IMAGE"
+
+  images:
+    # The release's image build, for both arches with the supply-chain attestations, to an OCI
+    # layout instead of a registry: no login and no push. The image's index (the bytes a registry
+    # would store) and each arch's SPDX SBOM are read out of the layout (tools/ci/oci_layout.py).
+    # Each arch is smoked from the layout itself, and the layout goes up as a workflow artifact:
+    # release.yml pushes exactly it, every digest kept, so what a user pulls is what was smoked
+    # and what the manifest records.
+    needs: [build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 165
+    strategy:
+      matrix:
+        include:
+          # `smoke` is the per-image liveness command run INSIDE the container on
+          # BOTH arches. It differs per image because the
+          # images differ: gateway ships the `personalclaw` CLI; web is nginx and
+          # has no such binary, so it proves its own server binary, then loads its
+          # config as compose starts it: the image's entrypoint runs its hooks (the
+          # cert, the resolvers, the template's envsubst) and `nginx -T` tests the
+          # result and prints each file it loaded. Its `expect` is the rendered
+          # template's file, so a run that rendered nothing (an empty conf.d tests
+          # clean) is red. A single hardcoded `personalclaw --version` would fail on web.
+          #
+          # Each leg names what the smoke's own output must carry, because an exit
+          # status alone is a weak claim about a version command: exit 0 with no
+          # output at all is a real shape (a shell builtin shadowing the binary, a
+          # wrapper that swallows, a later `|| true`). `expect` is a substring of it.
+          # `expect_version` is a VERSION the `personalclaw --version` banner must
+          # report, and for the gateway that is the release-relevant property: not
+          # "some version printed" but "THE version being released printed". A cached
+          # `builder` layer that produced a stale venv would ship an image whose
+          # `--version` reports the PREVIOUS release under a `:latest` claiming this
+          # one — a published tag that lies, which is the defect class this whole step
+          # exists to stop. It is compared as a version, not as text, because the
+          # package spells a release candidate `0.3.0rc1` where its tag says
+          # `0.3.0-rc.1`. `needs` is available in `strategy` (actionlint enumerates the
+          # allowed set as github/inputs/needs/vars).
+          - name: gateway
+            dockerfile: deploy/docker/Dockerfile.backend
+            smoke: personalclaw --version
+            expect_version: ${{ needs.build.outputs.version }}
+          - name: web
+            dockerfile: deploy/docker/Dockerfile.web
+            smoke: >-
+              nginx -v && NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
+              NGINX_ENVSUBST_FILTER=NGINX_LOCAL_RESOLVERS /docker-entrypoint.sh nginx -T
+            expect: '# configuration file /etc/nginx/conf.d/default.conf:'
+    steps:
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        with:
+          # tonistiigi/binfmt:qemu-v10.2.3-68, the linux/amd64 manifest (this runner's platform)
+          # of index sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0.
+          image: docker.io/tonistiigi/binfmt:qemu-v10.2.3-68@sha256:465d3fdd28d0f2b871ba4b4ec98bd183292e96167f00d9fd40bd249f8632d705
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          version: v0.38.0
+          # moby/buildkit:v0.34.0, the linux/amd64 manifest (this runner's platform) of index
+          # sha256:b059f8d7226d0b326bc871af489a5dddf65e36af4d20d14251b072974d9ee87c.
+          driver-opts: image=moby/buildkit:v0.34.0@sha256:3eea2ed5d1766c44eb4740853abf56ba85ad40b2c8d4a22e047cbacf15f463c8
+      - name: Build the image for both arches with supply-chain attestations, to an OCI layout
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          platforms: linux/amd64,linux/arm64
+          push: false
+          outputs: type=oci,dest=${{ runner.temp }}/personalclaw-${{ matrix.name }}.oci.tar
+          sbom: true
+          provenance: mode=max
+          # Clean, for provenance: it reads no cache (#3917).
+          no-cache: true
+      - name: The image's index and its SBOM attestations, read from the layout
+        env:
+          IMAGE_NAME: personalclaw-${{ matrix.name }}
+        run: python3 -I tools/ci/oci_layout.py "$RUNNER_TEMP/$IMAGE_NAME.oci.tar" --name "$IMAGE_NAME" --out image-out
+      - name: Upload image SBOM artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-sbom-${{ matrix.name }}
+          path: image-out/*.spdx.json
+          if-no-files-found: error
+          retention-days: ${{ inputs.retention-days }}
+      - name: Upload the image's index
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-index-${{ matrix.name }}
+          path: image-out/*.index.json
+          if-no-files-found: error
+          retention-days: ${{ inputs.retention-days }}
+      - name: Free the build cache, which nothing after the layout needs
+        # The smoke below loads each arch out of the layout, several gigabytes for the gateway,
+        # so the runner's disk holds the layout, one arch's archive and the loaded image at once.
+        run: |
+          df -h "$RUNNER_TEMP"
+          docker buildx prune --all --force > /dev/null
+          df -h "$RUNNER_TEMP"
+      - name: Smoke both arches (release-blocking)
+        # Each arch of the layout itself, copied out of it to a docker archive on the runner and
+        # loaded, so the bytes smoked are the bytes release.yml pushes. The runner image's skopeo
+        # reads the layout: docker cannot load one arch of a multi-platform index.
+        env:
+          # A local tag, loaded and never pushed, named as the release names its own.
+          IMAGE: ghcr.io/personalclaw/personalclaw-${{ matrix.name }}:rehearsal
+          LAYOUT: ${{ runner.temp }}/personalclaw-${{ matrix.name }}.oci.tar
+          SMOKE: ${{ matrix.smoke }}
+          EXPECT: ${{ matrix.expect }}
+          EXPECT_VERSION: ${{ matrix.expect_version }}
+        run: |
+          set -euo pipefail
+          # An EMPTY expectation is the vacuity hole in the checks below: the `case`
+          # pattern `*""*` matches every possible output, so a matrix leg added
+          # without an expectation would report green having asserted nothing. Refuse
+          # instead. `tests/test_supply_chain.py` holds the same floor statically.
+          if [ -z "$EXPECT" ] && [ -z "$EXPECT_VERSION" ]; then
+            echo "::error::no expected output for $IMAGE — add an 'expect' or 'expect_version' to the matrix"
+            exit 1
+          fi
+          skopeo --version
+          for arch in amd64 arm64; do
+            echo "::group::smoke linux/$arch — $IMAGE — $SMOKE"
+            skopeo copy --quiet --override-os linux --override-arch "$arch" "oci-archive:$LAYOUT" "docker-archive:$RUNNER_TEMP/smoke-$arch.tar:$IMAGE"
+            docker load --quiet --input "$RUNNER_TEMP/smoke-$arch.tar"
+            rm "$RUNNER_TEMP/smoke-$arch.tar"
+            # --entrypoint '' bypasses the image ENTRYPOINT (tini/nginx-entrypoint)
+            # so the smoke command runs directly instead of starting the service.
+            # 2>&1 because a version banner is not reliably on stdout: `nginx -v`
+            # writes to stderr, so capturing stdout alone reads EMPTY and would red
+            # the web leg on a working image.
+            status=0
+            output=$(docker run --rm --platform "linux/$arch" --entrypoint '' "$IMAGE" \
+              sh -c "$SMOKE" 2>&1) || status=$?
+            printf '%s\n' "$output"
+            if [ "$status" -ne 0 ]; then
+              echo "::error::linux/$arch: '$SMOKE' exited $status inside $IMAGE"
+              exit 1
+            fi
+            if [ -n "$EXPECT_VERSION" ]; then
+              if ! docker run -i --rm --platform "linux/$arch" --entrypoint '' "$IMAGE" \
+                python - --installed reports --expect "$EXPECT_VERSION" --output "$output" \
+                < scripts/release_version.py; then
+                echo "::error::linux/$arch: '$SMOKE' ran but did not report version $EXPECT_VERSION"
+                exit 1
+              fi
+            else
+              case "$output" in
+                *"$EXPECT"*) ;;
+                *)
+                  echo "::error::linux/$arch: '$SMOKE' ran but did not report '$EXPECT'"
+                  exit 1
+                  ;;
+              esac
+            fi
+            docker image rm --force "$IMAGE" > /dev/null
+            echo "::endgroup::"
+          done
+      - name: Upload the image's layout, for the release to push
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-layout-${{ matrix.name }}
+          path: ${{ runner.temp }}/personalclaw-${{ matrix.name }}.oci.tar
+          if-no-files-found: error
+          # Its blobs are compressed already.
+          compression-level: 0
+          retention-days: ${{ inputs.retention-days }}
+      - name: Record what built it
+        # The runner, the bases each platform's build resolved (its provenance) and the workflow
+        # containers that ran, for the release manifest, which adds the actions this job's own
+        # set-up log shows (tools/ci/build_identity.py). An image's toolchain is its bases.
+        env:
+          NAME: ${{ matrix.name }}
+        run: |
+          set -euo pipefail
+          # The workflow containers that ran here (QEMU's binfmt, BuildKit), by the digest pulled.
+          docker image ls --digests --format '{{.Repository}}@{{.Digest}}' > "$RUNNER_TEMP/containers.txt"
+          python3 -I tools/ci/build_identity.py record --out build-record --name "images-$NAME" \
+            --image "ghcr.io/personalclaw/personalclaw-$NAME" --artifact 'image-out/*.spdx.json' \
+            --bases 'image-out/*.bases.json' --containers "$RUNNER_TEMP/containers.txt"
+      - name: Upload the build record
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build-record-images-${{ matrix.name }}
+          path: build-record/images-${{ matrix.name }}.json
+          if-no-files-found: error
+          retention-days: ${{ inputs.retention-days }}
+
+  desktop-mac:
+    # macOS desktop shell — AD-HOC SIGNED, NOT NOTARIZED .dmg. "Unsigned" was the word used
+    # here originally and it is not accurate: an arm64 bundle must carry at least an ad-hoc
+    # signature to execute, and the signature is ad-hoc precisely so it needs no Apple
+    # account. What we do not have is a Developer ID and notarization, which is what
+    # Gatekeeper actually asks for. ("We want to generate
+    # an installable app release. We don't need to be able to sign it in order to produce
+    # the installable app. Signing needs apple developer account with an ongoing payment
+    # which we are not ready for right now.")
+    #
+    # SIGNING AND PRODUCING AN INSTALLER ARE ORTHOGONAL, and conflating them is why this
+    # job did not exist. Desktop SIGNING was descoped, and that
+    # was read as descoping the mac artifact itself — so `release.yml` mentioned `macos`
+    # zero times while `desktop/package.json` had carried a working `dist` script
+    # (`electron-builder --mac`, target `dmg`) the whole time. Nothing here needs an Apple
+    # Developer account.
+    #
+    # WHAT UNSIGNED COSTS A MAC USER, unlike Linux. Gatekeeper DOES consume a signature,
+    # so an unsigned, un-notarized dmg will not launch by double-click: the user must go
+    # to System Settings → Privacy & Security → "Open Anyway" once. That is a real first-run
+    # step and docs/guides/desktop.md must say so — shipping it silently would be the
+    # dishonest version of this job.
+    #
+    # ONE DMG PER ARCH, EACH BUILT ON ITS OWN. The bundled backend is a PyInstaller binary,
+    # which CANNOT be cross-compiled: its Python and every native module in it are the build
+    # host's. So each leg builds on a runner of its own arch, `macos-26` (Apple silicon) and
+    # `macos-26-intel`, and names its dmg for it (`PersonalClaw-<version>-arm64.dmg`,
+    # `PersonalClaw-<version>-x64.dmg`). One universal dmg would be twice the download, and
+    # its x86_64 shell would still carry the build host's arm64 backend.
+    name: desktop-mac (${{ matrix.arch }})
+    strategy:
+      matrix:
+        include:
+          # `lipo` is what `lipo -archs` must print for the leg's shell and backend: the one arch.
+          - { arch: arm64, runner: macos-26, lipo: arm64 }
+          - { arch: x64, runner: macos-26-intel, lipo: x86_64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install uv + the venv the Makefile's pyinstaller target expects
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.1"
+          python-version: "3.12.15"
+          # A release restores nothing another run left in the cache, main's pruned wheels
+          # included (tests/rails/test_ci_uv_cache_is_pruned.py).
+          enable-cache: false
+      - name: Create .venv for the bundled backend build
+        # Same reasoning as desktop-linux: the spec collect_submodules()s
+        # openai/anthropic/slack_sdk, which are extras and must be importable here, the
+        # venv is synced from uv.lock, and PyInstaller is pinned to what desktop-linux pins.
+        # The Intel leg syncs everything but cryptography, which the next step builds.
+        env:
+          FROM_SOURCE: ${{ matrix.arch == 'x64' && 'cryptography' || '' }}
+        run: |
+          set -euo pipefail
+          uv sync --locked --no-editable --extra anthropic --extra openai --extra slack ${FROM_SOURCE:+--no-install-package "$FROM_SOURCE"}
+          uv pip install --python .venv/bin/python pyinstaller==6.22.3 pyinstaller-hooks-contrib==2026.8
+      - name: Build cryptography from its locked sdist (Intel)
+        # cryptography ships no Intel-Mac wheel past 48.0.1, so this leg builds the release uv.lock
+        # pins from its sdist, checked against the lock's sha256 and size, with the runner's
+        # OpenSSL 3 linked statically: the backend then needs no OpenSSL dylib, which an Intel Mac
+        # without Homebrew does not have. The installed library must be the one built, carrying
+        # the OpenSSL it was built against (tools/ci/cryptography_from_sdist.py); the record goes
+        # into this leg's build record.
+        if: matrix.arch == 'x64'
+        run: |
+          set -euo pipefail
+          export OPENSSL_STATIC=1 OPENSSL_DIR="$(brew --prefix openssl@3)"
+          mkdir -p built-from-source
+          python3 -I tools/ci/cryptography_from_sdist.py build --python .venv/bin/python --out built-from-source/wheelhouse --record built-from-source/cryptography.json
+          uv pip install --python .venv/bin/python --no-deps built-from-source/wheelhouse/cryptography-*.whl
+          python3 -I tools/ci/cryptography_from_sdist.py installed --python .venv/bin/python --out built-from-source/wheelhouse --record built-from-source/cryptography.json
+      - name: Build the dmg (ad-hoc signed, not notarized)
+        # make desktop-dist = web-build (SPA) -> pyinstaller (the bundled
+        # personalclaw-backend the shell spawns) -> stage into desktop/backend-dist
+        # -> electron-builder --mac for this host's arch (dmg per desktop/package.json, whose afterPack hook
+        # ad-hoc re-signs the packed bundle before the dmg is assembled). The target sets
+        # CSC_IDENTITY_AUTO_DISCOVERY=false and then verifies the built .app is ad-hoc
+        # signed with a VALID seal and no third-party authority — so a runner that ever
+        # acquired a keychain identity, or an Electron bump that reintroduces the stock
+        # linker seal, fails here instead of shipping an uninstallable dmg.
+        run: make desktop-dist
+      - name: Smoke the artifact (release-blocking)
+        # The dmg is this leg's arch alone, and so is what runs in it: `lipo -archs` lists exactly
+        # one arch for the shell's own binary and for the bundled backend. Then both run, on this
+        # runner's own CPU, from inside the mounted dmg, as a user's copy runs: a bundle that
+        # packages but cannot start must fail the release. Locally built files carry no
+        # com.apple.quarantine xattr, so Gatekeeper does not block them; that is why the smoke can
+        # run at all on an unsigned build.
+        #
+        # 🔴 `"$BACKEND" --version` USED TO BE THE WHOLE EXECUTION ASSERTION, and argparse's
+        # `--version` prints and exits before the runner catalogue is read, before any
+        # `personalclaw.sdk.*` submodule is imported, and before an MCP server command is
+        # resolved. So the 2026-09-23 dmg passed this step while being unable to enable a
+        # single extension. `scripts/smoke_backend_bundle.sh` boots the packaged gateway and
+        # drives the surfaces that force those reads; it is a script, not inline shell,
+        # because `desktop-linux` needs the identical assertion and two copies drift.
+        #
+        # The shell starts last, with desktop-smoke's own smoke (desktop/test/smoke/shellSmoke.js)
+        # in `--first-run`: its window must reach the gateway its bundled backend started, with
+        # the desktop bridge on the page and nothing thrown. A first run draws no chat composer
+        # until a provider is set up, so the chat steps stay desktop-smoke's. The app stops its
+        # own gateway when it quits, so nothing may still run from the mount after it.
+        env:
+          ARCH: ${{ matrix.arch }}
+          LIPO: ${{ matrix.lipo }}
+        run: |
+          set -euo pipefail
+          cd desktop/dist
+          ls -la
+          DMGS=(*.dmg)
+          if [ "${#DMGS[@]}" -ne 1 ] || [[ "${DMGS[0]}" != *-"$ARCH".dmg ]]; then
+            echo "::error::desktop/dist holds ${DMGS[*]}, not one dmg named for $ARCH"
+            exit 1
+          fi
+          DMG=${DMGS[0]}
+          MNT=$(mktemp -d)
+          hdiutil attach "$DMG" -mountpoint "$MNT" -nobrowse -quiet
+          trap 'hdiutil detach "$MNT" -quiet || true' EXIT
+          APP=$(ls -1d "$MNT"/*.app | head -1)
+          test -n "$APP"
+          echo "mounted: $DMG -> $APP"
+          test -f "$APP/Contents/Resources/app.asar"
+          # Verify the signature state of the app AS SHIPPED INSIDE THE DMG: ad-hoc signed,
+          # seal valid over the bundle, no third-party authority.
+          #
+          # THIS RUNNER NEVER REPRODUCED THE FOREIGN-IDENTITY BUG — it has no keychain
+          # identity, so auto-discovery finds nothing. It WOULD have reproduced the
+          # damaged-seal bug, because that seal comes from Electron itself rather than the
+          # keychain, and it would have shipped an uninstallable dmg. So local and CI are
+          # now held to one standard instead of differing silently.
+          #
+          # Not a duplicate of the desktop-dist check: that one inspects
+          # desktop/dist/*/PersonalClaw.app (the build output), this one inspects the copy
+          # a user actually mounts and drags to Applications — the artifact whose failed
+          # Install started all of this.
+          sh "$GITHUB_WORKSPACE/scripts/verify_macos_app_signature.sh" "$APP"
+          BACKEND="$APP/Contents/Resources/backend-dist/personalclaw-backend/personalclaw-backend"
+          test -x "$BACKEND"
+          for bin in "$APP/Contents/MacOS/PersonalClaw" "$BACKEND"; do
+            got=$(lipo -archs "$bin")
+            if [ "$got" != "$LIPO" ]; then
+              echo "::error::$bin is built for $got, not $LIPO alone"
+              exit 1
+            fi
+            echo "$bin: $got"
+          done
+          # Every Mach-O in the backend links only /usr/lib, /System and the bundle's own files, and
+          # cryptography's Rust extension carries OpenSSL inside it rather than linking a dylib.
+          BUNDLE=$(dirname "$BACKEND")
+          python3 -I "$GITHUB_WORKSPACE/tools/ci/macho_links.py" "$BUNDLE" --executable "$BACKEND"
+          RUST_EXTENSIONS=$(find "$BUNDLE" -path '*/cryptography/hazmat/bindings/_rust*.so')
+          if [ "$(printf '%s\n' "$RUST_EXTENSIONS" | grep -c .)" -ne 1 ]; then
+            echo "::error::the backend holds not one cryptography Rust extension: $RUST_EXTENSIONS"
+            exit 1
+          fi
+          if otool -L "$RUST_EXTENSIONS" | grep -E 'lib(ssl|crypto)[.0-9]*\.dylib'; then
+            echo "::error::cryptography links OpenSSL as a dylib, which an Intel Mac may not have"
+            exit 1
+          fi
+          sh "$GITHUB_WORKSPACE/scripts/smoke_backend_bundle.sh" "$BACKEND"
+          # cryptography works from the dmg with no library path of the runner's: a Fernet round
+          # trip and an X.509 parse, and on Intel the OpenSSL it carries is the one it was built
+          # against.
+          CRYPTO=$(env -u DYLD_LIBRARY_PATH -u DYLD_FALLBACK_LIBRARY_PATH -u DYLD_INSERT_LIBRARIES "$BACKEND" doctor --crypto)
+          printf '%s\n' "$CRYPTO"
+          if [ "$ARCH" = x64 ]; then
+            BUILT=$(python3 -I -c 'import json, sys; print(json.load(open(sys.argv[1]))["openssl"])' "$GITHUB_WORKSPACE/built-from-source/cryptography.json")
+            if ! printf '%s\n' "$CRYPTO" | grep -qxF "$(printf 'openssl\t%s' "$BUILT")"; then
+              echo "::error::the backend's cryptography does not carry $BUILT, the OpenSSL it was built against"
+              exit 1
+            fi
+          fi
+          node "$GITHUB_WORKSPACE/desktop/test/smoke/shellSmoke.js" "$APP/Contents/MacOS/PersonalClaw" --first-run
+          if pgrep -fl "$MNT/"; then
+            echo "::error::a process still runs from the dmg after the app quit"
+            exit 1
+          fi
+      - name: A Homebrew-linked library fails the link check (its planted control)
+        # The check above must be seen to bite: Homebrew's libssl links Homebrew's libcrypto by its
+        # Homebrew path, the library an Intel Mac without Homebrew does not have.
+        run: |
+          set -euo pipefail
+          PLANT=$(mktemp -d)
+          cp "$(brew --prefix openssl@3)/lib/libssl.3.dylib" "$PLANT/"
+          if python3 -I tools/ci/macho_links.py "$PLANT" --executable "$PLANT/libssl.3.dylib" > "$RUNNER_TEMP/plant.out"; then
+            echo "::error::the link check passed a library that links Homebrew's libcrypto"
+            exit 1
+          fi
+          sed 's/^::error::/planted, and refused: /' "$RUNNER_TEMP/plant.out"
+          grep -q 'libcrypto.3.dylib, which is outside it' "$RUNNER_TEMP/plant.out"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: desktop-mac-${{ matrix.arch }}
+          path: desktop/dist/*.dmg
+          if-no-files-found: error
+          retention-days: ${{ inputs.retention-days }}
+      - name: Record what built it
+        # The runner, the toolchain and what this job built, for the release manifest, which adds
+        # the actions this job's own set-up log shows (tools/ci/build_identity.py). The Intel leg
+        # also names the cryptography it built from source, with the Rust and the OpenSSL it used.
+        env:
+          FROM_SOURCE: ${{ matrix.arch == 'x64' && 'built-from-source/cryptography.json' || '' }}
+        run: >-
+          python3 -I tools/ci/build_identity.py record --out build-record --name desktop-mac-${{ matrix.arch }}
+          --artifact 'desktop/dist/*.dmg'
+          --tool "python=$(.venv/bin/python -c 'import platform; print(platform.python_version())')"
+          --tool "uv=$(uv --version)" --tool "node=$(node --version)" --tool "npm=$(npm --version)"
+          ${FROM_SOURCE:+--built-from-source "$FROM_SOURCE"}
+      - name: Upload the build record
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build-record-desktop-mac-${{ matrix.arch }}
+          path: build-record/desktop-mac-${{ matrix.arch }}.json
+          if-no-files-found: error
+          retention-days: ${{ inputs.retention-days }}
+
+  desktop-linux:
+    # Linux desktop shell — UNSIGNED AppImage + .deb (the Linux target ships now;
+    # Windows stays deferred — the native port is a no-go
+    # per docs/research/windows-native-audit.md:302 and no Windows signing
+    # secrets exist). The macOS dmgs are built by `desktop-mac` above and are also
+    # unsigned, on purpose; the difference is that Gatekeeper consumes a
+    # signature and Linux has no equivalent gate, so here
+    # "unsigned" is the platform norm, not a downgrade — docs/guides/desktop.md says
+    # what that means for users. x86-64 only (this runner's arch); arm64 desktop is
+    # not claimed anywhere until a job proves it.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install uv + the venv the Makefile's pyinstaller target expects
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.1"
+          python-version: "3.12.15"
+          # A release restores nothing another run left in the cache, main's pruned wheels
+          # included (tests/rails/test_ci_uv_cache_is_pruned.py).
+          enable-cache: false
+      - name: Create .venv for the bundled backend build
+        # Plain `.` is not enough: personalclaw-backend.spec collect_submodules()s
+        # openai/anthropic/slack_sdk into the frozen bundle, and those are extras —
+        # absent from core — so they must be importable in the build venv. The heavy
+        # [models] extra stays OUT deliberately (the spec excludes torch/faiss anyway).
+        # Synced from uv.lock, so the bundle freezes the versions CI tested: a
+        # `uv pip install '.[…]'` resolves pyproject's ranges on release day instead.
+        # `--no-editable` installs the package itself, as the frozen bundle needs.
+        # PyInstaller is not in uv.lock, so it is pinned here, both halves of it: its banner
+        # names the two ("PyInstaller: 6.22.3, contrib hooks: 2026.8" on v0.2.0's run), and
+        # the hooks decide what each third-party package brings into the bundle. Unpinned,
+        # a tag froze the bundle with whatever PyInstaller was newest that day.
+        run: |
+          uv sync --locked --no-editable --extra anthropic --extra openai --extra slack
+          uv pip install --python .venv/bin/python pyinstaller==6.22.3 pyinstaller-hooks-contrib==2026.8
+      - name: Build unsigned AppImage + deb
+        # make desktop-dist-linux = web-build (SPA) -> pyinstaller (the bundled
+        # personalclaw-backend the shell spawns) -> stage into desktop/backend-dist
+        # -> electron-builder --linux (AppImage + deb per desktop/package.json).
+        run: make desktop-dist-linux
+      - name: Smoke the artifacts (release-blocking)
+        # The Electron shell itself is NOT launched here. The merge tier's `desktop-smoke`
+        # launches the packed shell under xvfb on every pull request that touches
+        # desktop/ or web/ (#3942), from electron-builder's Linux dir build on a stub
+        # backend: a fast smoke, never this release's artifacts. What
+        # IS run for real is the bundled backend: extract the AppImage (no FUSE
+        # needed) and execute the frozen personalclaw-backend on this OS/arch —
+        # a bundle that packages but cannot start must fail the release, same
+        # rationale as the images job's per-arch smoke.
+        #
+        # 🔴 Same hole as `desktop-mac` had, and closed the same way: `--version` is
+        # argparse, so it exits before the runner catalogue, any `personalclaw.sdk.*`
+        # import, or an MCP server resolution. `scripts/smoke_backend_bundle.sh` boots the
+        # packaged gateway and drives those reads. ONE script for both jobs on purpose.
+        run: |
+          set -euo pipefail
+          cd desktop/dist
+          ls -la
+          chmod +x ./PersonalClaw-*.AppImage
+          ./PersonalClaw-*.AppImage --appimage-extract > /dev/null
+          test -f squashfs-root/resources/app.asar
+          BACKEND=squashfs-root/resources/backend-dist/personalclaw-backend/personalclaw-backend
+          test -x "$BACKEND"
+          sh "$GITHUB_WORKSPACE/scripts/smoke_backend_bundle.sh" "$(pwd)/$BACKEND"
+          # deb: correct package name + the same two load-bearing paths present.
+          # Each listing goes to a file before it is searched: `grep -q` stops reading at its
+          # first match, so under pipefail the tar that dpkg-deb runs fails writing the rest
+          # ("tar: stdout: write error") and the check reds a good package. v0.2.0's run did.
+          dpkg-deb --info personalclaw-desktop_*.deb > "$RUNNER_TEMP/deb-info.txt"
+          dpkg-deb --contents personalclaw-desktop_*.deb > "$RUNNER_TEMP/deb-contents.txt"
+          grep -q "Package: personalclaw-desktop" "$RUNNER_TEMP/deb-info.txt"
+          grep -q "resources/app.asar" "$RUNNER_TEMP/deb-contents.txt"
+          grep -q "backend-dist/personalclaw-backend/personalclaw-backend" "$RUNNER_TEMP/deb-contents.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: desktop-linux
+          path: |
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
+          retention-days: ${{ inputs.retention-days }}
+      - name: Record what built it
+        # The runner, the toolchain and what this job built, for the release manifest, which adds
+        # the actions this job's own set-up log shows (tools/ci/build_identity.py).
+        run: >-
+          python3 -I tools/ci/build_identity.py record --out build-record --name desktop-linux
+          --artifact 'desktop/dist/*.AppImage' --artifact 'desktop/dist/*.deb'
+          --tool "python=$(.venv/bin/python -c 'import platform; print(platform.python_version())')"
+          --tool "uv=$(uv --version)" --tool "node=$(node --version)" --tool "npm=$(npm --version)"
+      - name: Upload the build record
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build-record-desktop-linux
+          path: build-record/desktop-linux.json
+          if-no-files-found: error
+          retention-days: ${{ inputs.retention-days }}
+
+  android:
+    # The companion shell's APK (android-apk.yml), built for every release and rehearsal, and
+    # signed with the release key only for a v* tag once the owner has turned ANDROID_APK on.
+    # Without the key the release has no APK, and the manifest says so. The key's job is the
+    # only one that names its environment (tests/rails/test_ci_contract.py). It waits on `build`,
+    # whose first step refuses a ref that is no release tag, so a dispatch on a branch builds no
+    # APK (tests/rails/test_a_release_dispatched_on_a_branch_publishes_nothing.py). A release
+    # runs it only once ANDROID_APK is on, so no Gradle download runs in a release that signs no
+    # APK; a rehearsal, on main, always builds it unsigned, so a broken build still shows. On a
+    # release a failure of its jobs skips the APK, never the release (android-apk.yml).
+    needs: [build]
+    if: ${{ !startsWith(github.ref, 'refs/tags/v') || vars.ANDROID_APK == 'on' }}
+    uses: ./.github/workflows/android-apk.yml
+    permissions:
+      contents: read
+    with:
+      ref: ${{ inputs.ref }}
+      sign: ${{ startsWith(github.ref, 'refs/tags/v') && vars.ANDROID_APK == 'on' }}
+      retention-days: ${{ inputs.retention-days }}
+    # The key's two secrets, by name and no others: `sign` in android-apk.yml reads them in the
+    # android-signing environment. Not `inherit`, which would hand every job of android-apk.yml
+    # every secret this run was passed.
+    secrets:
+      ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+
+  manifest:
+    # Every artifact above, staged in one folder and recorded in one digest-bound manifest (#3911's
+    # tools/ci/release_manifest.py), written and then verified against the folder and the images'
+    # indexes. A planted change to one staged file must fail the verify, so the check is seen to
+    # bite. The manifest goes up as a workflow artifact kept 3 days; nothing is published.
+    needs: [build, images, desktop-mac, desktop-linux, android]
+    # Every need must succeed, but `android`, which a release with ANDROID_APK off skips.
+    if: >-
+      ${{ !cancelled() && needs.build.result == 'success' && needs.images.result == 'success'
+      && needs.desktop-mac.result == 'success' && needs.desktop-linux.result == 'success'
+      && (needs.android.result == 'success' || needs.android.result == 'skipped') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # This run's own jobs and their set-up logs, which say what built each artifact.
+      actions: read
+    outputs:
+      digest: ${{ steps.manifest.outputs.digest }}
+    steps:
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Every artifact the jobs above uploaded
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: ${{ runner.temp }}/artifacts
+      - name: Stage the release's files
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+          ANDROID_APK: ${{ needs.android.outputs.apk }}
+          # A release that asked for an APK, exactly as the android call's `sign` input asks.
+          APK_REQUIRED: ${{ startsWith(github.ref, 'refs/tags/v') && vars.ANDROID_APK == 'on' }}
+        run: |
+          set -euo pipefail
+          A="$RUNNER_TEMP/artifacts"
+          mkdir staged indexes
+          cp "$A"/dist/*.whl "$A"/dist/*.tar.gz staged/
+          cp "$A"/dist-client/*.whl "$A"/dist-client/*.tar.gz staged/
+          cp "$A"/desktop-linux/*.AppImage "$A"/desktop-linux/*.deb "$A"/desktop-mac-*/*.dmg staged/
+          # Every desktop-mac leg's dmg, each named for its arch.
+          for arch in arm64 x64; do
+            ls staged/PersonalClaw-*-"$arch".dmg
+          done
+          # The names the desktop app's own update takes (desktop/appUpdate.js, assetName), in the
+          # tag's spelling: each desktop-mac leg's dmg, named for its arch, and the AppImage.
+          for name in "PersonalClaw-${VERSION:?}-arm64.dmg" "PersonalClaw-${VERSION}-x64.dmg" "PersonalClaw-${VERSION}.AppImage"; do
+            test -f "staged/$name" || { echo "::error::no staged/$name, the name the desktop app's update takes"; ls staged; exit 1; }
+          done
+          cp "$A"/wheel-sbom/*.spdx.json "$A"/image-sbom-gateway/*.spdx.json "$A"/image-sbom-web/*.spdx.json staged/
+          # The signed APK, its checksum and its SBOM, when the release key signed one: none on a
+          # rehearsal, or before the owner turns ANDROID_APK on.
+          if [ "$ANDROID_APK" = signed ]; then
+            cp "$A"/android-apk/PersonalClaw-*.apk "$A"/android-apk/PersonalClaw-*.apk.sha256 staged/
+            cp "$A"/android-apk/personalclaw-android-*.spdx.json staged/
+            for name in "PersonalClaw-${VERSION}.apk" "PersonalClaw-${VERSION}.apk.sha256" "personalclaw-android-${VERSION}.spdx.json"; do
+              test -f "staged/$name" || { echo "::error::no staged/$name, though the APK was signed"; ls staged; exit 1; }
+            done
+          elif [ "$APK_REQUIRED" = true ]; then
+            # A release with ANDROID_APK on stops here, before anything publishes, rather than go
+            # on green without its app: v0.4.3's key reached its signing job empty, and nothing
+            # said so but a notice.
+            echo "::error title=No Android APK::ANDROID_APK is on for this release, but no signed APK, checksum and SBOM arrived from android-apk.yml: the manifest is not written, and nothing publishes"
+            exit 1
+          else
+            echo "::notice title=No Android APK::the release key signed no APK for this run"
+          fi
+          cp "$A"/image-index-gateway/*.index.json "$A"/image-index-web/*.index.json indexes/
+          mkdir records
+          cp "$A"/build-record-*/*.json records/
+          ls -la staged indexes
+      - name: The APK updates the last one a release published
+        # Android installs an update over an installed app only when it is signed by the same key
+        # and its versionCode is larger: the staged APK is read for the release's app at its
+        # version, one signer, the pinned release key's, then the APK of the highest release
+        # below this one that published an APK: the same app id, a lower versionCode, and the
+        # pinned key on it too (scripts/check_android_release.py), before anything publishes.
+        # This release's own tag is left out, so a run again of it compares with the release
+        # before, and so is a higher release (a back-patch cut after a later line), which a
+        # warning names. A release after the first with an APK that finds none below it stops.
+        if: needs.android.outputs.apk == 'signed'
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          last=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" \
+            --jq '.[] | select(.draft | not) | select(any(.assets[]; .name | test("^PersonalClaw-[A-Za-z0-9._+-]+\\.apk$"))) | .tag_name' \
+            | python3 -I scripts/check_android_release.py last --version "${VERSION:?}")
+          published=()
+          if [ -n "$last" ]; then
+            # Read with GET alone: this job publishes nothing (tests/rails/test_release_rehearsal_tree.py).
+            listing=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$last" \
+              --jq '.assets[] | select(.name | test("^PersonalClaw-[A-Za-z0-9._+-]+\\.apk$")) | "\(.id) \(.name)"')
+            assets=()
+            while read -r id name; do
+              if [ -n "$id" ]; then assets+=("$id $name"); fi
+            done <<<"$listing"
+            if [ "${#assets[@]}" != 1 ]; then
+              echo "::error title=No Android APK::$last published ${#assets[@]} APKs, not one: nothing to hold this release's to"
+              exit 1
+            fi
+            read -r id name <<<"${assets[0]}"
+            mkdir "$RUNNER_TEMP/published"
+            gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$id" \
+              > "$RUNNER_TEMP/published/$name"
+            echo "the last APK a release published: $last's, $name"
+            published=(--published "$RUNNER_TEMP/published/$name")
+          else
+            echo "::notice title=First Android APK::no release below this one published an APK, so there is none this one must be newer than"
+          fi
+          python3 -I scripts/check_android_release.py signed --apk "staged/PersonalClaw-$VERSION.apk" \
+            --version "$VERSION" --aapt2 "$tools/aapt2" --apksigner "$tools/apksigner" ${published[@]+"${published[@]}"}
+      - name: What built each artifact, from its own job's set-up log
+        # Each job's record, borne out by that job's set-up log, read by its runner's name: the
+        # runner image GitHub reports and every action the job downloaded, nested ones included,
+        # with the SHA each resolved to (tools/ci/build_identity.py).
+        env:
+          RUNS_TOKEN: ${{ github.token }}
+        run: >-
+          python3 -I tools/ci/build_identity.py collect --records records
+          --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --out builds.json
+      - name: Write the digest-bound manifest
+        id: manifest
+        run: >-
+          python3 -I tools/ci/release_manifest.py write --staged staged
+          --image ghcr.io/personalclaw/personalclaw-gateway=indexes/personalclaw-gateway.index.json
+          --image ghcr.io/personalclaw/personalclaw-web=indexes/personalclaw-web.index.json
+          --ref "$GITHUB_REF" --commit "$GITHUB_SHA" --builds builds.json --out manifest.json
+      - name: The staged files and the images match it
+        env:
+          DIGEST: ${{ steps.manifest.outputs.digest }}
+        run: >-
+          python3 -I tools/ci/release_manifest.py verify --manifest manifest.json --digest "$DIGEST"
+          --staged staged
+          --image ghcr.io/personalclaw/personalclaw-gateway=indexes/personalclaw-gateway.index.json
+          --image ghcr.io/personalclaw/personalclaw-web=indexes/personalclaw-web.index.json
+      - name: A changed file fails the verify (its planted control)
+        env:
+          DIGEST: ${{ steps.manifest.outputs.digest }}
+        run: |
+          set -euo pipefail
+          cp -R staged planted
+          first=$(find planted -type f -name '*.whl' | head -1)
+          printf 'planted' >> "$first"
+          if python3 -I tools/ci/release_manifest.py verify --manifest manifest.json --digest "$DIGEST" \
+            --staged planted \
+            --image ghcr.io/personalclaw/personalclaw-gateway=indexes/personalclaw-gateway.index.json \
+            --image ghcr.io/personalclaw/personalclaw-web=indexes/personalclaw-web.index.json; then
+            echo "::error::a changed $first matched the manifest: the verify checks nothing"
+            exit 1
+          fi
+          echo "the changed $first was refused, as it must be"
+      - name: Upload the manifest
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-manifest
+          path: manifest.json
+          if-no-files-found: error
+          retention-days: ${{ inputs.retention-days }}

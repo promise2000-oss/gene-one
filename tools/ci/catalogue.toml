@@ -1,0 +1,1326 @@
+# The catalogue of CI's validation jobs, read by tools/ci/catalogue.py.
+#
+# One [[job]] per job. pr.yml and merge.yml run each job through run-job, its steps exactly as
+# written here, so a command is changed in this file alone. breadth.yml still runs its own run:
+# lines, and the CI contract table's row "every catalogue command is the workflow's" holds each
+# of its jobs to the entry it maps to, token for token and in order.
+# docs/maintainers/ci.md ("The catalogue") says what each field means and how to add a job.
+#
+# A step is an argv run from the repository root, or from `workdir` under it, with `env` (its
+# workflow step's own env) set on top of its job's. A value only the runner knows is a
+# placeholder: {runner_temp}, {shard}, {base}, {python} or {run_number}. An install (`uv sync`,
+# `npm ci`, the Playwright browser install) is never a step: it is the job's toolchain, which
+# whatever runs the job installs first, and each job names every install it needs.
+#
+# `inputs` are git pathspecs, and tools/ci/plan.py plans each run from them: a changed path a
+# job's inputs reach, or a path one of its steps runs, schedules that job. A path no input but
+# the whole tree names plans the whole tier. e2e, apps-contract and python-suite name their
+# inputs; every other job still declares the whole tree, and each is narrowed in a change of its
+# own, with its reason and a planted path. tools/ci/areas.toml holds the explicit overrides,
+# which add jobs for named paths and only add.
+
+# The jobs the merge tier must run. Each job whose tiers claim merge is listed here, and only
+# those, so dropping one from the merge tier takes two edits. `every_push` is the ones a push to
+# main runs whatever the tree check answers: the security corpus and apps-contract (the owner's
+# rule, which the loader holds), and browse-live, whose evidence is live. A push whose tree a
+# pull request's run tested runs these alone (`plan merge --tested`).
+[tier.merge]
+jobs = [
+  "static",
+  "rails",
+  "rails-checks",
+  "python-suite",
+  "python-suite-macos",
+  "client",
+  "documents",
+  "web-unit",
+  "desktop-unit",
+  "mobile-unit",
+  "web-build",
+  "desktop-smoke",
+  "package",
+  "image",
+  "e2e",
+  "e2e-shard",
+  "e2e-pinned",
+  "ui-quality",
+  "browse-live",
+  "security",
+  "namespace-sandbox",
+  "security-deep",
+  "apps-contract",
+  "audit",
+]
+every_push = ["browse-live", "security", "security-deep", "apps-contract"]
+
+# The jobs a pull request's run must pass to enter the merge queue, once the queue gates main
+# (`plan-tier`: MERGE_QUEUE_LIVE is true and main's rules hold a merge_queue rule; until then a
+# pull request's run plans the merge tier). The merge tier less python-suite-macos, which the
+# queue's run of the merge tier and breadth's nightly suite-macos still run. Every job here is a
+# merge-tier job, and rails, rails-checks and security never leave (catalogue.ENTRY_NEEDS_JOBS).
+[tier.entry]
+jobs = [
+  "static",
+  "rails",
+  "rails-checks",
+  "python-suite",
+  "client",
+  "documents",
+  "web-unit",
+  "desktop-unit",
+  "mobile-unit",
+  "web-build",
+  "desktop-smoke",
+  "package",
+  "image",
+  "e2e",
+  "e2e-shard",
+  "e2e-pinned",
+  "ui-quality",
+  "browse-live",
+  "security",
+  "namespace-sandbox",
+  "security-deep",
+  "apps-contract",
+  "audit",
+]
+
+# The two suite jobs come first in this file: a plan lists a stage's entries in this order, and
+# merge.yml's test job starts its first ten, so the run's longest entries start at once (the
+# contract's 14-job row holds every suite shard within that cap). A run here (`make gate`) still
+# runs the change tier's jobs first (tools/ci/jobs.py's run_tier).
+#
+# The suite's quick tier (`-m quick`: tools/ci/tier.py), its quick security-marked modules
+# included: the merge tier's security evidence is this run of them, so the job is security
+# posture and never reused, and every plan holds it. The deep security-marked modules run in
+# security-deep: those no import closure reaches on every run, the rest when the change reaches
+# them. The whole deep tier runs in the nightly breadth, whose legs select no tier.
+#
+# So its inputs do not decide whether it runs; they decide which paths are known. They are what
+# the suite reads, held to a census by tests/rails/test_ci_python_suite_inputs_tree.py: every
+# tracked path, since the suite's publication-hygiene tests list the tracked tree and open each
+# file in it, and every path a suite module names. The list is every top-level entry but
+# flake.nix and flake.lock, which the suite reads too and the list leaves out on purpose: the
+# flake is what the Nix workflow builds and checks, a workflow of its own and no catalogue job,
+# so a change to it alone is named by no input and plans the whole tier. A path in the list is
+# known, so a src/ diff plans the jobs it reaches, not the whole tier, and leaves apps-contract
+# out unless it reaches the SDK. A new top-level path no input names plans the whole tier; a new
+# root *.md is named by e2e's exclusion, so it is known. An entry leaves this list only when no
+# suite test reads it, which waits on the publication-hygiene tests' real-tree runs moving to
+# tests/rails.
+[[job]]
+id = "python-suite"
+tiers = ["entry", "merge"]
+inputs = [
+".dockerignore",
+".env.example",
+".gitattributes",
+".githooks/",
+".github/",
+".gitignore",
+".nvmrc",
+".python-version",
+".wt-build-output",
+"AGENTS.md",
+"ASSET_LICENSES.json",
+"CHANGELOG.md",
+"CLAUDE.md",
+"CODE_OF_CONDUCT.md",
+"CONTRIBUTING.md",
+"LICENSE",
+"MAINTAINERS",
+"MANIFEST.in",
+"Makefile",
+"README.md",
+"SECURITY.md",
+"SHOWCASE.md",
+"changelog.d/",
+"config-baseline.json",
+"deploy/",
+"desktop/",
+"docs-lint-baseline.json",
+"docs/",
+"harness/",
+"inert-surface-baseline.json",
+"mobile/",
+"nix/",
+"package-lock.json",
+"package.json",
+"packages/",
+"personalclaw-backend.spec",
+"publication-hygiene-baseline.json",
+"pyproject.toml",
+"schemas/",
+"scripts/",
+"setup.cfg",
+"setup.py",
+"src/",
+"structural-baseline.json",
+"tests/",
+"tools/",
+"uv.lock",
+"web/",
+]
+external_inputs = ["shard-history"]
+# ffmpeg (and ffprobe) for the tests that build and read a video, which skip without them. A job
+# that names the word gets PERSONALCLAW_REQUIRE_FFMPEG from run-job (jobs.REQUIRES), so here a
+# missing program fails them instead (#3918). The macOS suite does not install it: brew's ffmpeg
+# is a long install, and one platform proves them. Its env stays this suite's.
+toolchain = ["uv-sync", "tmux", "ffmpeg"]
+cache = ["uv"]
+security = "security"
+python = "3.12.15"
+timeout_min = 55
+workers = "auto"
+shards = 3
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1", PERSONALCLAW_TEST_CONTAINER_RUNTIME = "1" }
+junit = ["reports/junit-test-shard-{shard}.xml"]
+command = [
+  { argv = ["uv", "run", "python", "-m", "tools.ci", "shards", "list", "--plan", "{runner_temp}/shard-plan/plan.json", "--leg", "test-shard", "--shard", "{shard}/3", "--out", "{runner_temp}/shard.txt"] },
+  { argv = ["uv", "run", "pytest", "-n", "auto", "--dist", "worksteal", "-q", "-m", "quick", "tests", "--shard-list", "{runner_temp}/shard.txt", "--junitxml=reports/junit-test-shard-{shard}.xml"] },
+]
+
+# The suite on macOS in three shards: a queue run holds three of the account's 5 macOS runners, so
+# it still starts with two of them taken or missing. At five shards it held every one, and when the
+# hosted macos-26 pool ran thin (mostly 12 to 15 UTC and 19 to 22 UTC) a shard waited past its
+# limit with no runner while the others had passed. Three shards run the same files in about 29
+# minutes each (80 to 95 shard-minutes a run, measured on 12-01 and 12-02), inside the 50-minute
+# limit. Breadth's macOS jobs hold at most 3. Each shard runs two workers, held there by a macOS
+# runner's memory: at three, its 7 GiB with no swap ran under real pressure (#3923). The contract
+# holds it to at most as many shards as the account has macOS runners, of at most two workers.
+# It runs the quick tier, as python-suite does: the contract holds the two to one selection.
+# Then each shard runs its part of security-deep's pick, the security-marked deep modules,
+# because some branch on macOS (the keychain, the credential store, the sandbox):
+# `tier list security --shard K/3` deals the pick for the diff from {base} across the three
+# shards, every one of them, as tools/ci/tier.py's security_shard says. Its reports are
+# junit-security-macos-*, outside the junit-test-macos- prefix the shard plan and parity
+# read the suite's leg by. At the fail-safe, all 148 modules, a shard's part ran about
+# 9 to 10 serial minutes on CI macOS (main-push run 47218016023, 12-03).
+[[job]]
+id = "python-suite-macos"
+tiers = ["merge"]
+inputs = [":(glob)**"]
+external_inputs = ["shard-history"]
+toolchain = ["uv-sync", "tmux"]
+cache = ["uv"]
+security = "security"
+platform = "macos-26"
+python = "3.13.16"
+timeout_min = 50
+workers = 2
+shards = 3
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1", PERSONALCLAW_TEST_CONTAINER_RUNTIME = "1" }
+junit = ["reports/junit-test-macos-{shard}.xml", "reports/junit-security-macos-{shard}.xml"]
+command = [
+  { argv = ["uv", "run", "python", "-m", "tools.ci", "shards", "list", "--plan", "{runner_temp}/shard-plan/plan.json", "--leg", "test-macos", "--shard", "{shard}/3", "--out", "{runner_temp}/shard.txt"] },
+  { argv = ["uv", "run", "pytest", "-n", "2", "--dist", "worksteal", "-q", "-m", "quick", "tests", "--shard-list", "{runner_temp}/shard.txt", "--junitxml=reports/junit-test-macos-{shard}.xml"] },
+  { argv = ["uv", "run", "python", "-m", "tools.ci", "tier", "list", "security", "--base", "{base}", "--shard", "{shard}/3", "--out", "{runner_temp}/security-deep.txt"] },
+  { argv = ["uv", "run", "pytest", "-n", "2", "--dist", "worksteal", "-q", "tests", "--shard-list", "{runner_temp}/security-deep.txt", "--junitxml=reports/junit-security-macos-{shard}.xml"] },
+]
+
+# A failed static step's output is a pull request's lint remediation (lint_feedback): run-job
+# leaves it, the stage job uploads it as lint-feedback, and pr-feedback.yml posts it. Each step
+# reads the tracked tree alone, so a red one stops none of the others and the remediation names
+# every red tool (#5847): a step that reads what another left belongs in a job of its own. The asset
+# licences are checked here, from the tracked tree alone, so the pre-push hook checks them with no
+# npm install.
+[[job]]
+id = "static"
+tiers = ["change", "entry", "merge"]
+inputs = [":(glob)**"]
+external_inputs = []
+toolchain = ["uv-sync", "shellcheck", "dash"]
+cache = ["uv"]
+security = "ordinary"
+lint_feedback = true
+python = "3.12.15"
+timeout_min = 10
+junit = ["reports/junit-lint-installer.xml"]
+command = [
+  { argv = ["uv", "run", "black", "--check", "src/personalclaw", "tests", "harness", "scripts", "tools/ci"] },
+  { argv = ["uv", "run", "isort", "--check-only", "src/personalclaw", "tests", "harness", "scripts", "tools/ci"] },
+  { argv = ["uv", "run", "flake8", "src/personalclaw", "tests", "harness", "scripts", "tools/ci"] },
+  { argv = ["uv", "run", "mypy", "src/personalclaw", "harness", "tools/ci"] },
+  { argv = ["uv", "run", "python", "scripts/lint_bundled_apps.py"] },
+  { argv = ["uv", "run", "python", "scripts/check_asset_licenses.py"] },
+  { argv = ["sh", "-n", "deploy/website/install.sh"], env = { PERSONALCLAW_REQUIRE_INSTALL_PROOF = "1" } },
+  { argv = ["dash", "-n", "deploy/website/install.sh"], env = { PERSONALCLAW_REQUIRE_INSTALL_PROOF = "1" } },
+  { argv = ["shellcheck", "-s", "sh", "deploy/website/install.sh"], env = { PERSONALCLAW_REQUIRE_INSTALL_PROOF = "1" } },
+  { argv = ["uv", "run", "pytest", "tests/test_website_installer.py", "--junitxml=reports/junit-lint-installer.xml"], env = { PERSONALCLAW_REQUIRE_INSTALL_PROOF = "1" } },
+  { argv = ["uv", "run", "python", "-m", "harness", "validate", "--strict"] },
+  { argv = ["uv", "run", "python", "-m", "harness", "scan"] },
+]
+
+# Its step gets BASE_SHA as {base}: each site baseline is compared with the base commit's copy
+# (tests/site_baseline.py), so a recorded pass is keyed by the base as well as the tree.
+# Its cap gives each leg twice its slowest green run and more: a slow hosted runner runs every
+# rail 1.1 to 1.8 times as long, and a leg its budget cuts off reds a green head
+# (tests/rails/test_the_rails_budget_is_twice_each_legs_slowest_green_run.py).
+[[job]]
+id = "rails"
+tiers = ["change", "entry", "merge"]
+inputs = [":(glob)**"]
+external_inputs = []
+toolchain = ["uv-sync", "node"]
+cache = ["uv", "npm"]
+security = "ordinary"
+python = "3.12.15"
+reuse = "tree"
+timeout_min = 20
+workers = 4
+shards = 3
+needs_node = true
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1", PERSONALCLAW_TEST_CONTAINER_RUNTIME = "1" }
+junit = ["reports/junit-rails-{shard}.xml"]
+prepush = false  # all of tests/rails: CI is its gate, not the pre-push hook
+command = [
+  { argv = ["uv", "run", "pytest", "-n", "4", "--dist", "worksteal", "-q", "tests/rails", "--shard-list", "tools/ci/rails-leg-{shard}.txt", "--junitxml=reports/junit-rails-{shard}.xml"], env = { BASE_SHA = "{base}" } },
+]
+
+# The checks that ran beside the rails before they were split into legs: the census's own
+# verdict (which also holds every rail to exactly one leg), the gate aggregate and the npm
+# advisory floors over the installed tree. The asset licences moved to static. Every plan holds it, as it holds
+# the rails, whatever its inputs (catalogue.RAILS_CHECKS_JOB), and a merge tier whose rails run in
+# legs without it is refused.
+[[job]]
+id = "rails-checks"
+tiers = ["change", "entry", "merge"]
+inputs = [":(glob)**"]
+external_inputs = []
+toolchain = ["uv-sync", "node", "npm-ci"]
+cache = ["uv", "npm"]
+security = "ordinary"
+python = "3.12.15"
+reuse = "tree"
+timeout_min = 10
+needs_node = true
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1", PERSONALCLAW_TEST_CONTAINER_RUNTIME = "1" }
+junit = ["reports/junit-npm-floors.xml"]
+prepush = false  # an npm install: CI is its gate, not the pre-push hook
+command = [
+  { argv = ["uv", "run", "python", "-m", "tools.ci", "rails", "check"] },
+  { argv = ["uv", "run", "python", "scripts/gate_report.py"] },
+  { argv = ["uv", "run", "pytest", "tests/test_npm_advisory_floors.py", "--junitxml=reports/junit-npm-floors.xml"], env = { PERSONALCLAW_REQUIRE_NPM_TREE = "1" } },
+]
+
+# The adversarial scanner corpus and the supply-chain scanner's tests: on every run, the merge
+# tier's third security job, and nightly. No suite shard collects these files (JOB_OWNED).
+[[job]]
+id = "security"
+tiers = ["change", "entry", "merge", "breadth"]
+inputs = [":(glob)**"]
+external_inputs = []
+toolchain = ["uv-sync"]
+cache = ["uv"]
+security = "security"
+python = "3.12.15"
+timeout_min = 25
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1" }
+junit = ["reports/junit-security-corpus.xml"]
+prepush = false  # the security corpus: CI is its gate, not the pre-push hook
+command = [
+  { argv = ["uv", "run", "pytest", "--junitxml=reports/junit-security-corpus.xml", "tests/security", "tests/test_supply_chain_scanner.py", "tests/test_supply_chain_gates.py"] },
+]
+
+# The sandbox's own namespace tests: the home fence, a private chat that writes no memory, a
+# temporary chat that reads none. GitHub's Ubuntu 24.04 runners withhold the user and mount
+# namespaces the launcher needs, so every suite shard skips these cases (#3918). Its `userns`
+# install lifts that for this job's own run, on a GitHub-hosted runner alone (run-job names the job
+# as one it cannot run anywhere else, so `make gate` leaves it out, partial), and with
+# PERSONALCLAW_REQUIRE_NAMESPACE_SANDBOX set, a namespace the host still withholds is an error,
+# never a skip. Security posture: fence tests, never reused or rerun, and in every plan.
+[[job]]
+id = "namespace-sandbox"
+tiers = ["entry", "merge"]
+inputs = [":(glob)**"]
+external_inputs = []
+toolchain = ["uv-sync", "userns"]
+cache = ["uv"]
+security = "security"
+python = "3.12.15"
+timeout_min = 15
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1" }
+junit = ["reports/junit-namespace-sandbox.xml"]
+command = [
+  { argv = ["uv", "run", "pytest", "tests/test_the_home_fence_holds_its_names.py", "tests/test_a_private_chat_changes_no_memory_document.py", "tests/test_a_temporary_chat_reads_no_memory_document.py", "tests/test_a_held_folder_is_held_by_both_sandboxes.py", "--junitxml=reports/junit-namespace-sandbox.xml"], env = { PERSONALCLAW_REQUIRE_NAMESPACE_SANDBOX = "1" } },
+]
+
+# The security-marked deep tests, on every pull request's and queue run, beside the quick suite.
+# Its first step picks them (tools/ci/tier.py's security_pick): every module security_gaps.py's GAPS
+# lists, each of which starts a child the import graph cannot follow, and every other deep
+# security module the diff from {base} reaches through its import closure. In the merge queue
+# {base} is the queue's target, main's tip, so an entry's diff holds the changes of the entries
+# ahead of it. A diff it cannot read, a path that reaches every test or maps to no half, and any
+# error run every security-marked deep module, never the listed ones alone; the step prints what
+# it took and why. Security posture: never reused or rerun, and in every plan.
+#
+# Two shards on two Linux runners, each running its part of the one pick (`--shard {shard}/2`, as
+# tools/ci/tier.py's security_shard deals it): each module runs in exactly one shard, and a shard
+# that picks against a newer base runs fewer, never more. The GAPS modules are dealt by their place
+# in GAPS, so each shard holds one while GAPS lists at least two; the rest go by a hash of the
+# path. At the fail-safe, all 149 modules, the two parts would have run 467 and 446 of the one
+# job's 913 serial seconds (pull request run 47444762360, 12-04).
+[[job]]
+id = "security-deep"
+tiers = ["entry", "merge"]
+inputs = [":(glob)**"]
+external_inputs = []
+toolchain = ["uv-sync", "tmux"]
+cache = ["uv"]
+security = "security"
+python = "3.12.15"
+timeout_min = 30
+workers = "auto"
+shards = 2
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1", PERSONALCLAW_TEST_CONTAINER_RUNTIME = "1" }
+junit = ["reports/junit-security-deep-{shard}.xml"]
+command = [
+  { argv = ["uv", "run", "python", "-m", "tools.ci", "tier", "list", "security", "--base", "{base}", "--shard", "{shard}/2", "--out", "{runner_temp}/security-deep.txt"] },
+  { argv = ["uv", "run", "pytest", "-n", "auto", "--dist", "worksteal", "-q", "tests", "--shard-list", "{runner_temp}/security-deep.txt", "--junitxml=reports/junit-security-deep-{shard}.xml"] },
+]
+
+# The same files on macOS, nightly only: no suite shard collects them (JOB_OWNED), so this leg is
+# their one macOS run. It runs 3.13 and `security` runs 3.12, so the corpus runs on each Python
+# requires-python allows. Security posture, never reused.
+[[job]]
+id = "security-macos"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = []
+toolchain = ["uv-sync"]
+cache = ["uv"]
+security = "security"
+platform = "macos-26"
+python = "3.13.16"
+timeout_min = 25
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1" }
+junit = ["reports/junit-security-corpus-macos.xml"]
+command = [
+  { argv = ["uv", "run", "pytest", "--junitxml=reports/junit-security-corpus-macos.xml", "tests/security", "tests/test_supply_chain_scanner.py", "tests/test_supply_chain_gates.py"] },
+]
+
+# breadth.yml's legs (#3909). Each suite leg runs the suite, so the security-marked modules: it
+# is security posture, never reused, and breadth runs it every night, carrying nothing.
+[[job]]
+id = "suite-ubuntu"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = ["shard-history"]
+toolchain = ["uv-sync", "tmux"]
+cache = ["uv"]
+security = "security"
+platform = "ubuntu-24.04"
+python = "3.13.16"
+timeout_min = 45
+workers = "auto"
+shards = 4
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1", PERSONALCLAW_TEST_CONTAINER_RUNTIME = "1" }
+junit = ["reports/junit-ubuntu.xml"]
+command = [
+  { argv = ["{python}", "-m", "tools.ci", "shards", "list", "--plan", "{runner_temp}/shard-plan/plan.json", "--leg", "ubuntu", "--shard", "{shard}/4", "--out", "{runner_temp}/shard.txt"] },
+  { argv = ["uv", "run", "pytest", "-n", "auto", "--dist", "worksteal", "-q", "tests", "--shard-list", "{runner_temp}/shard.txt", "--junitxml=reports/junit-ubuntu.xml", "--shard-ids", "{runner_temp}/ids/shard-ids-ubuntu-{shard}.txt"] },
+]
+
+[[job]]
+id = "suite-macos"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = ["shard-history"]
+toolchain = ["uv-sync", "tmux"]
+cache = ["uv"]
+security = "security"
+platform = "macos-26"
+python = "3.12.15"
+timeout_min = 45
+workers = 2
+shards = 6
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1", PERSONALCLAW_TEST_CONTAINER_RUNTIME = "1" }
+junit = ["reports/junit-macos.xml"]
+command = [
+  { argv = ["{python}", "-m", "tools.ci", "shards", "list", "--plan", "{runner_temp}/shard-plan/plan.json", "--leg", "macos", "--shard", "{shard}/6", "--out", "{runner_temp}/shard.txt"] },
+  { argv = ["uv", "run", "pytest", "-n", "2", "--dist", "worksteal", "-q", "tests", "--shard-list", "{runner_temp}/shard.txt", "--junitxml=reports/junit-macos.xml", "--shard-ids", "{runner_temp}/ids/shard-ids-macos-{shard}.txt"] },
+]
+
+[[job]]
+id = "suite-arm"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = ["shard-history"]
+toolchain = ["uv-sync", "tmux"]
+cache = ["uv"]
+security = "security"
+platform = "ubuntu-24.04-arm"
+python = "3.13.16"
+timeout_min = 45
+workers = "auto"
+shards = 4
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1", PERSONALCLAW_TEST_CONTAINER_RUNTIME = "1" }
+junit = ["reports/junit-arm.xml"]
+command = [
+  { argv = ["{python}", "-m", "tools.ci", "shards", "list", "--plan", "{runner_temp}/shard-plan/plan.json", "--leg", "arm", "--shard", "{shard}/4", "--out", "{runner_temp}/shard.txt"] },
+  { argv = ["uv", "run", "pytest", "-n", "auto", "--dist", "worksteal", "-q", "tests", "--shard-list", "{runner_temp}/shard.txt", "--junitxml=reports/junit-arm.xml", "--shard-ids", "{runner_temp}/ids/shard-ids-arm-{shard}.txt"] },
+]
+
+[[job]]
+id = "suite-canary"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = ["shard-history"]
+toolchain = ["uv-sync", "tmux"]
+cache = ["uv"]
+security = "security"
+platform = "ubuntu-26.04"
+python = "3.12.15"
+timeout_min = 45
+workers = "auto"
+shards = 4
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1", PERSONALCLAW_TEST_CONTAINER_RUNTIME = "1" }
+junit = ["reports/junit-canary.xml"]
+command = [
+  { argv = ["{python}", "-m", "tools.ci", "shards", "list", "--plan", "{runner_temp}/shard-plan/plan.json", "--leg", "canary", "--shard", "{shard}/4", "--out", "{runner_temp}/shard.txt"] },
+  { argv = ["uv", "run", "pytest", "-n", "auto", "--dist", "worksteal", "-q", "tests", "--shard-list", "{runner_temp}/shard.txt", "--junitxml=reports/junit-canary.xml", "--shard-ids", "{runner_temp}/ids/shard-ids-canary-{shard}.txt"] },
+]
+
+# The suite in two seeded orders every night (#3949; tests/random_order.py): each shard runs its
+# share twice, seeded the run's number times 10 plus 1 and plus 2, so a rerun of the run repeats
+# the orders. It runs the suite, so the security-marked modules: security posture, and never
+# reused, as its seeds change every run ({run_number}). Both orders write the shard's ids, which
+# shard-union holds to planned-ids-random-order. A failed test is rerun by replaying, in one
+# worker, the whole order of the worker it failed in (rerun = "replay-order"): breadth's record
+# keeps what that replay found, and the shard stays red.
+[[job]]
+id = "random-order"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = ["shard-history"]
+toolchain = ["uv-sync", "tmux"]
+cache = ["uv"]
+security = "security"
+platform = "ubuntu-24.04"
+python = "3.13.16"
+timeout_min = 60
+workers = "auto"
+shards = 4
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1", PERSONALCLAW_TEST_CONTAINER_RUNTIME = "1" }
+junit = ["reports/junit-random-order-1.xml", "reports/junit-random-order-2.xml"]
+rerun = "replay-order"
+command = [
+  { argv = ["{python}", "-m", "tools.ci", "shards", "list", "--plan", "{runner_temp}/shard-plan/plan.json", "--leg", "random-order", "--shard", "{shard}/4", "--out", "{runner_temp}/shard.txt"] },
+  { argv = ["uv", "run", "pytest", "-n", "auto", "--dist", "worksteal", "-q", "tests", "--shard-list", "{runner_temp}/shard.txt", "--random-order-seed", "{run_number}1", "--basetemp", "/var/tmp/pytest-random-order-{run_number}1", "--junitxml=reports/junit-random-order-1.xml", "--shard-ids", "{runner_temp}/ids/shard-ids-random-order-{shard}.txt"] },
+  { argv = ["uv", "run", "pytest", "-n", "auto", "--dist", "worksteal", "-q", "tests", "--shard-list", "{runner_temp}/shard.txt", "--random-order-seed", "{run_number}2", "--basetemp", "/var/tmp/pytest-random-order-{run_number}2", "--junitxml=reports/junit-random-order-2.xml", "--shard-ids", "{runner_temp}/ids/shard-ids-random-order-{shard}.txt"] },
+]
+
+# The rails on macOS, and breadth's one whole-tree harness scan: breadth runs no static. No rail
+# is security-marked, so this leg alone may carry an earlier result on identical inputs.
+[[job]]
+id = "rails-macos"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = []
+toolchain = ["uv-sync"]
+cache = ["uv"]
+security = "ordinary"
+platform = "macos-26"
+python = "3.12.15"
+reuse = "tree"
+timeout_min = 45
+workers = 2
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1", PERSONALCLAW_TEST_CONTAINER_RUNTIME = "1" }
+junit = ["reports/junit-rails-macos.xml"]
+command = [
+  { argv = ["uv", "run", "pytest", "-n", "2", "--dist", "worksteal", "-q", "tests/rails", "--junitxml=reports/junit-rails-macos.xml"] },
+  { argv = ["uv", "run", "python", "-m", "harness", "scan"] },
+]
+
+# One whole-suite collection in one process with the parse guard loaded (#3927): red on a parse
+# of the source tree while pytest collects. It collects and runs no test (--collect-only), so it
+# is no security evidence, and it may carry an earlier result on identical inputs.
+[[job]]
+id = "collection-parses"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = []
+toolchain = ["uv-sync"]
+cache = ["uv"]
+security = "ordinary"
+python = "3.13.16"
+reuse = "tree"
+timeout_min = 20
+workers = 0
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1" }
+junit = ["reports/junit-collection-parses.xml"]
+command = [
+  { argv = ["uv", "run", "pytest", "--collect-only", "-qq", "-n0", "-p", "collection_parse_guard", "tests", "--junitxml=reports/junit-collection-parses.xml"], env = { PYTHONPATH = "tests" } },
+]
+
+# The installer smoke, in a bare container: the checkout's wheel, the staged installer and the
+# served one-liner, each a script under tools/ci/ run as `sh <script>`, in turn. It reads PyPI and
+# the installer the website serves as they are the night it runs, so it is live, as the nightly
+# audit is, and its evidence is never reused, by TTL or by tree.
+[[job]]
+id = "install-smoke"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = ["package-index"]
+toolchain = ["uv"]
+cache = []
+security = "ordinary"
+live = true
+python = "3.13.16"
+timeout_min = 20
+script = [
+  "tools/ci/install_smoke_current.sh",
+  "tools/ci/install_smoke_staged.sh",
+  "tools/ci/install_smoke_served.sh",
+]
+container = "ubuntu:26.04@sha256:0d5255be560e2d2ddcfbfda88549e9e815ef29e7cd7fc62183d5709e6e2963c6"
+
+# #3923: each suite leg's planned suite, collected on that leg's own runner and Python, and the
+# union check that holds the leg's shards to it. They collect and run no test, so they are no
+# security evidence; they run every night, since the union reads tonight's collections.
+[[job]]
+id = "planned-ids-ubuntu"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = []
+toolchain = ["uv-sync"]
+cache = ["uv"]
+security = "ordinary"
+platform = "ubuntu-24.04"
+python = "3.13.16"
+timeout_min = 20
+workers = 0
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1", PERSONALCLAW_TEST_CONTAINER_RUNTIME = "1" }
+junit = ["reports/junit-planned-ubuntu.xml"]
+command = [
+  { argv = ["{python}", "-m", "tools.ci", "shards", "universe", "--out", "{runner_temp}/universe.txt"] },
+  { argv = ["uv", "run", "pytest", "--collect-only", "-qq", "-n0", "tests", "--shard-list", "{runner_temp}/universe.txt", "--junitxml=reports/junit-planned-ubuntu.xml", "--shard-ids", "{runner_temp}/ids/planned-ids-ubuntu.txt"] },
+]
+
+[[job]]
+id = "planned-ids-macos"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = []
+toolchain = ["uv-sync"]
+cache = ["uv"]
+security = "ordinary"
+platform = "macos-26"
+python = "3.12.15"
+timeout_min = 20
+workers = 0
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1", PERSONALCLAW_TEST_CONTAINER_RUNTIME = "1" }
+junit = ["reports/junit-planned-macos.xml"]
+command = [
+  { argv = ["{python}", "-m", "tools.ci", "shards", "universe", "--out", "{runner_temp}/universe.txt"] },
+  { argv = ["uv", "run", "pytest", "--collect-only", "-qq", "-n0", "tests", "--shard-list", "{runner_temp}/universe.txt", "--junitxml=reports/junit-planned-macos.xml", "--shard-ids", "{runner_temp}/ids/planned-ids-macos.txt"] },
+]
+
+[[job]]
+id = "planned-ids-arm"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = []
+toolchain = ["uv-sync"]
+cache = ["uv"]
+security = "ordinary"
+platform = "ubuntu-24.04-arm"
+python = "3.13.16"
+timeout_min = 20
+workers = 0
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1", PERSONALCLAW_TEST_CONTAINER_RUNTIME = "1" }
+junit = ["reports/junit-planned-arm.xml"]
+command = [
+  { argv = ["{python}", "-m", "tools.ci", "shards", "universe", "--out", "{runner_temp}/universe.txt"] },
+  { argv = ["uv", "run", "pytest", "--collect-only", "-qq", "-n0", "tests", "--shard-list", "{runner_temp}/universe.txt", "--junitxml=reports/junit-planned-arm.xml", "--shard-ids", "{runner_temp}/ids/planned-ids-arm.txt"] },
+]
+
+[[job]]
+id = "planned-ids-canary"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = []
+toolchain = ["uv-sync"]
+cache = ["uv"]
+security = "ordinary"
+platform = "ubuntu-26.04"
+python = "3.12.15"
+timeout_min = 20
+workers = 0
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1", PERSONALCLAW_TEST_CONTAINER_RUNTIME = "1" }
+junit = ["reports/junit-planned-canary.xml"]
+command = [
+  { argv = ["{python}", "-m", "tools.ci", "shards", "universe", "--out", "{runner_temp}/universe.txt"] },
+  { argv = ["uv", "run", "pytest", "--collect-only", "-qq", "-n0", "tests", "--shard-list", "{runner_temp}/universe.txt", "--junitxml=reports/junit-planned-canary.xml", "--shard-ids", "{runner_temp}/ids/planned-ids-canary.txt"] },
+]
+
+[[job]]
+id = "planned-ids-random-order"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = []
+toolchain = ["uv-sync"]
+cache = ["uv"]
+security = "ordinary"
+platform = "ubuntu-24.04"
+python = "3.13.16"
+timeout_min = 20
+workers = 0
+env = { PERSONALCLAW_SKIP_APP_BACKENDS = "1", PERSONALCLAW_TEST_CONTAINER_RUNTIME = "1" }
+junit = ["reports/junit-planned-random-order.xml"]
+command = [
+  { argv = ["{python}", "-m", "tools.ci", "shards", "universe", "--out", "{runner_temp}/universe.txt"] },
+  { argv = ["uv", "run", "pytest", "--collect-only", "-qq", "-n0", "tests", "--shard-list", "{runner_temp}/universe.txt", "--junitxml=reports/junit-planned-random-order.xml", "--shard-ids", "{runner_temp}/ids/planned-ids-random-order.txt"] },
+]
+
+# The union of the four legs whose red is the run's. The canary's is its own job, advisory as
+# the canary is, so the next image's red never reds this one.
+[[job]]
+id = "shard-union"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = []
+toolchain = []
+cache = ["uv"]
+security = "ordinary"
+python = "3.13.16"
+timeout_min = 10
+after = ["suite-ubuntu", "suite-macos", "suite-arm", "planned-ids-ubuntu", "planned-ids-macos", "planned-ids-arm", "random-order", "planned-ids-random-order"]
+command = [
+  { argv = ["{python}", "-m", "tools.ci", "shards", "union", "--dir", "{runner_temp}/ids", "--leg", "ubuntu:4", "--leg", "macos:6", "--leg", "arm:4", "--leg", "random-order:4"] },
+]
+
+[[job]]
+id = "shard-union-canary"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = []
+toolchain = []
+cache = ["uv"]
+security = "ordinary"
+python = "3.13.16"
+timeout_min = 10
+after = ["suite-canary", "planned-ids-canary"]
+command = [
+  { argv = ["{python}", "-m", "tools.ci", "shards", "union", "--dir", "{runner_temp}/ids", "--leg", "canary:4"] },
+]
+
+# The dependency audit every night on main, where a new advisory lands without a commit. The
+# same command as `audit`, under breadth's cap.
+[[job]]
+id = "audit-nightly"
+tiers = ["breadth"]
+inputs = [":(glob)**"]
+external_inputs = ["advisory-feed", "package-index"]
+toolchain = ["uv", "node"]
+cache = ["uv"]
+security = "ordinary"
+live = true
+python = "3.12.15"
+timeout_min = 20
+needs_node = true
+install_exemptions = [
+  { install = "uv pip install --python {runner_temp}/audit-venv/bin/python pip-audit==2.10.1", reason = "the auditor runs in a venv of its own, apart from the graphs it audits; its version is pinned" },
+]
+command = [
+  { argv = ["uv", "venv", "{runner_temp}/audit-venv"] },
+  { argv = ["uv", "pip", "install", "--python", "{runner_temp}/audit-venv/bin/python", "pip-audit==2.10.1"] },
+  { argv = ["{runner_temp}/audit-venv/bin/python", "-m", "tools.ci", "audit", "run", "--pip-audit", "{runner_temp}/audit-venv/bin/python", "--work", "{runner_temp}/audit"] },
+]
+
+# The Python client, built and tested in a venv of its own. It is no member of core's uv
+# workspace and reads nothing outside its folder, but uv reads the root's settings
+# (pyproject.toml's [tool.uv], .python-version) for every command run there
+# (tests/rails/test_ci_job_inputs_tree.py).
+[[job]]
+id = "client"
+tiers = ["change", "entry", "merge"]
+inputs = ["packages/personalclaw-client-py/", "pyproject.toml", ".python-version"]
+external_inputs = ["package-index"]
+toolchain = ["uv"]
+cache = ["uv"]
+security = "ordinary"
+python = "3.12.15"
+timeout_min = 5
+junit = ["reports/junit-client.xml"]
+install_exemptions = [
+  { install = "uv pip install --python .venv-client packages/personalclaw-client-py[dev]", reason = "the client is not part of core's uv workspace and has no lock of its own" },
+]
+prepush = false  # a client build and its suite: CI is its gate, not the pre-push hook
+command = [
+  { argv = ["uv", "build", "packages/personalclaw-client-py", "--out-dir", "dist-client"] },
+  { argv = ["uv", "venv", ".venv-client"] },
+  { argv = ["uv", "pip", "install", "--python", ".venv-client", "packages/personalclaw-client-py[dev]"] },
+  { argv = [".venv-client/bin/python", "-m", "pytest", "packages/personalclaw-client-py/tests", "--junitxml=reports/junit-client.xml"] },
+]
+
+# The documents package, tested alone (v0.4.0 B4): an environment holding only the lock's
+# `documents` group (`uv run --isolated --only-group`, so no package off the lock and none of core),
+# the package's source on PYTHONPATH, and tests/documents with only its own conftest. A test there
+# that reaches core fails here. Linux only: the shards' run of the same files is their run on macOS
+# and their run with core installed (tests/rails/test_each_tree_check_runs_in_one_place.py). The
+# step's DOCUMENTS_JOB fails the run on any skipped test, so every test the shards run here ran.
+[[job]]
+id = "documents"
+tiers = ["change", "entry", "merge"]
+inputs = [
+  "src/personalclaw/__init__.py",
+  "src/personalclaw/documents/",
+  "tests/documents/",
+  "pyproject.toml",
+  "uv.lock",
+  ".python-version",
+]
+external_inputs = ["package-index"]
+toolchain = ["uv"]
+cache = ["uv"]
+security = "ordinary"
+python = "3.12.15"
+timeout_min = 5
+junit = ["reports/junit-documents.xml"]
+prepush = false  # its own environment and its folder's suite: CI is its gate, not the pre-push hook
+command = [
+  { argv = ["uv", "run", "--locked", "--isolated", "--only-group=documents", "python", "-m", "pytest", "tests/documents", "--confcutdir=tests/documents", "--junitxml=reports/junit-documents.xml"], env = { PYTHONPATH = "src", DOCUMENTS_JOB = "1" } },
+]
+
+# The web job's tests, its build, and the wheel built with that build: three entries, one job.
+# run-job sets VITEST_MAX_WORKERS to the runner's core count before the vitest steps:
+# workers = "auto", and workers_env names the variable it sets.
+#
+# Each of web-unit, desktop-unit, mobile-unit and web-build reads the workspaces its steps run in,
+# what their code names outside them (the backend's sources its parity tests read, the design docs
+# and brand files its tests hold the app to, the scripts it runs), and what its step scripts and
+# toolchain read (tests/rails/test_ci_job_inputs_tree.py). The web, desktop and mobile tests are
+# three jobs, so each plans only for what its own workspace reads, and the desktop tests' 2
+# minutes run beside the web suite's 9 instead of after them.
+[[job]]
+id = "web-unit"
+tiers = ["change", "entry", "merge"]
+inputs = [
+  ".nvmrc",
+  "CHANGELOG.md",
+  "desktop/appUpdate.js",
+  "desktop/package.json",
+  "docs/agents/acp-parity.md",
+  "docs/architecture/widgets.md",
+  "docs/design/buddy/copy.md",
+  "docs/design/buddy/interruption-matrix.json",
+  "docs/design/buddy/poses/",
+  "docs/design/motion.md",
+  "docs/feature-map.md",
+  "docs/guides/getting-started.md",
+  "docs/research/learning-benchmark-protocol.md",
+  "harness/fanout_measure.py",
+  "mobile/package.json",
+  "package-lock.json",
+  "package.json",
+  "scripts/lib/app_validate_form.mjs",
+  "scripts/spa_dist_freshness.py",
+  "src/",
+  "tests/fixtures/version_order.json",
+  "web/",
+]
+external_inputs = []
+toolchain = ["node", "npm-ci"]
+cache = ["npm"]
+security = "ordinary"
+reuse = "tree"
+timeout_min = 45
+workers = "auto"
+workers_env = "VITEST_MAX_WORKERS"
+needs_node = true
+# Vitest writes it under CI (web/vitest.config.ts), and run-job reruns its failed tests from it.
+junit = ["reports/junit-web-unit.xml"]
+prepush = false  # the web suite: CI is its gate, not the pre-push hook
+command = [
+  { argv = ["npm", "run", "typecheck:web"] },
+  { argv = ["npm", "run", "test:web"] },
+  { argv = ["npm", "run", "design:detect"] },
+]
+
+[[job]]
+id = "desktop-unit"
+tiers = ["change", "entry", "merge"]
+inputs = [
+  ".nvmrc",
+  "desktop/",
+  "docs/brand/marks.json",
+  "docs/brand/personalclaw-mark.png",
+  "docs/brand/render_marks.mjs",
+  "docs/design/buddy/render_stills.mjs",
+  "docs/design/buddy/stills.json",
+  "docs/guides/companion-apps.md",
+  "docs/guides/desktop.md",
+  "mobile/package.json",
+  "package-lock.json",
+  "package.json",
+  "scripts/spa_dist_freshness.py",
+  "tests/fixtures/version_order.json",
+  "tools/ci/",
+  "web/e2e/fixtures/home/",
+  "web/e2e/fixtures/scripted-chat.json",
+  "web/index.html",
+  "web/package.json",
+  "web/public/claw.svg",
+  "web/src/",
+]
+external_inputs = []
+toolchain = ["node", "npm-ci", "electron"]
+cache = ["npm"]
+security = "ordinary"
+reuse = "tree"
+timeout_min = 20
+needs_node = true
+prepush = false  # the desktop shell's tests: CI is their gate, not the pre-push hook
+command = [
+  { argv = ["npm", "run", "test:desktop"], env = { PCLAW_REQUIRE_ELECTRON = "1" } },
+]
+
+[[job]]
+id = "mobile-unit"
+tiers = ["change", "entry", "merge"]
+inputs = [
+  ".nvmrc",
+  "desktop/package.json",
+  "mobile/",
+  "package-lock.json",
+  "package.json",
+  "scripts/stamp_android.py",
+  "web/package.json",
+]
+external_inputs = []
+toolchain = ["node", "npm-ci"]
+cache = ["npm"]
+security = "ordinary"
+reuse = "tree"
+timeout_min = 15
+needs_node = true
+prepush = false  # the mobile app's tests: CI is their gate, not the pre-push hook
+command = [
+  { argv = ["npm", "run", "test:mobile"] },
+]
+
+[[job]]
+id = "web-build"
+tiers = ["entry", "merge"]
+inputs = [
+  ".nvmrc",
+  "ASSET_LICENSES.json",
+  "CHANGELOG.md",
+  "LICENSE",
+  "desktop/",
+  "docs/agents/acp-parity.md",
+  "docs/architecture/widgets.md",
+  "docs/brand/marks.json",
+  "docs/brand/personalclaw-mark.png",
+  "docs/brand/render_marks.mjs",
+  "docs/design/buddy/copy.md",
+  "docs/design/buddy/interruption-matrix.json",
+  "docs/design/buddy/poses/",
+  "docs/design/buddy/render_stills.mjs",
+  "docs/design/buddy/stills.json",
+  "docs/design/motion.md",
+  "docs/feature-map.md",
+  "docs/guides/companion-apps.md",
+  "docs/guides/desktop.md",
+  "docs/guides/getting-started.md",
+  "docs/research/learning-benchmark-protocol.md",
+  "harness/fanout_measure.py",
+  "mobile/package.json",
+  "mobile/assets/",
+  "mobile/store/",
+  "mobile/www/",
+  "package-lock.json",
+  "package.json",
+  "scripts/check_asset_licenses.py",
+  "scripts/lib/app_validate_form.mjs",
+  "scripts/lib/named_home.mjs",
+  "scripts/spa_dist_freshness.py",
+  "src/",
+  "tests/fixtures/",
+  "tools/ci/",
+  "web/",
+]
+external_inputs = []
+toolchain = ["node", "npm-ci", "electron"]
+cache = ["npm"]
+security = "ordinary"
+reuse = "tree"
+timeout_min = 45
+needs_node = true
+command = [
+  { argv = ["npm", "run", "build"] },
+  { argv = ["python3", "scripts/check_asset_licenses.py", "--built-web"] },
+  { argv = ["python3", "scripts/spa_dist_freshness.py", "stamp"] },
+  { argv = ["npm", "run", "test:desktop:built"], env = { PCLAW_REQUIRE_ELECTRON = "1" } },
+]
+
+# The wheel. setuptools reads its config (pyproject.toml, setup.py, setup.cfg, MANIFEST.in), the
+# package under src/, the README and the licence, and grafts in web/dist, which npm builds from
+# the web workspace and the root's manifests. verify_wheel.py loads backend_bundle_manifest.py
+# beside it, and its --build path runs spa_dist_freshness.py and check_asset_licenses.py, with
+# the assets the licence check names. uv.lock pins the build backend the wheel's contract test
+# drives (tests/rails/test_ci_job_inputs_tree.py).
+[[job]]
+id = "package"
+tiers = ["entry", "merge"]
+inputs = [
+  "src/",
+  "web/",
+  "package.json",
+  "package-lock.json",
+  "README.md",
+  "CHANGELOG.md",
+  "changelog.d/",
+  ":(glob)LICENSE*",
+  "pyproject.toml",
+  "setup.py",
+  "setup.cfg",
+  "MANIFEST.in",
+  "uv.lock",
+  ".python-version",
+  "scripts/verify_wheel.py",
+  "scripts/backend_bundle_manifest.py",
+  "scripts/spa_dist_freshness.py",
+  "scripts/check_asset_licenses.py",
+  "ASSET_LICENSES.json",
+  "desktop/connectDialog.html",
+  "desktop/icon.png",
+  "desktop/loading.html",
+  "mobile/assets/",
+  "mobile/store/",
+  "mobile/www/",
+  "tests/fixtures/",
+]
+external_inputs = []
+toolchain = ["uv"]
+cache = ["uv"]
+security = "ordinary"
+python = "3.12.15"
+timeout_min = 45
+after = ["web-build"]
+command = [
+  { argv = ["uv", "build", "--wheel", "--out-dir", "dist"] },
+  { argv = ["uv", "run", "--no-project", "python", "scripts/verify_wheel.py", "--wheel", "dist/*.whl"] },
+]
+
+# The gateway image a release ships, built and booted once per candidate (#3917): the README's
+# `docker run` one-liner reaches a usable dashboard, and the API answers signed in
+# (tools/docker_single_container_smoke.py), on the image the build made, by the content ID it
+# wrote. A plain build, from the runner's empty daemon: building every layer was measured faster
+# than reading them from the Actions cache. Its inputs are every path the Dockerfile copies and
+# the smoke reads, src/personalclaw/ and uv.lock among them, so a backend-only change boots the
+# image it ships. The Dockerfile's apt-get installs are pinned by no lock, so it reads the
+# package index and is never reused by tree.
+[[job]]
+id = "image"
+tiers = ["entry", "merge"]
+inputs = [
+  "deploy/docker/",
+  ".dockerignore",
+  "setup.py",
+  "MANIFEST.in",
+  "README.md",
+  "CHANGELOG.md",
+  "web/",
+  "package.json",
+  "package-lock.json",
+  "pyproject.toml",
+  "uv.lock",
+  "src/personalclaw/",
+  "scripts/install_git_hooks.sh",
+  "scripts/installed_bundled_model_probe.py",
+  "tools/docker_single_container_smoke.py",
+  "tools/ci/pull_retry.sh",
+]
+external_inputs = ["package-index"]
+toolchain = []
+cache = []
+security = "ordinary"
+timeout_min = 60
+command = [
+  # Through the retry (tools/ci/pull_retry.sh): the build pulls the Dockerfile's bases.
+  { argv = ["sh", "tools/ci/pull_retry.sh", "docker", "build", "--file", "deploy/docker/Dockerfile.backend", "--target", "runtime", "--iidfile", "{runner_temp}/gateway-image.id", "."] },
+  { argv = ["python3", "tools/docker_single_container_smoke.py", "--image-id-file", "{runner_temp}/gateway-image.id"] },
+]
+
+# The browser run boots the gateway and drives a real Chromium. Its inputs are the whole tree
+# less what provably cannot reach a rendered pixel or the harness boot; each exclusion below
+# carries the reason the ignore-list it replaced gave, word for word. src/personalclaw/** is
+# never excluded: a backend diff can change the DOM the browser run scans.
+# - docs/**: prose only. Nothing under docs/ is served by the gateway or packaged into the wheel at
+#   runtime — pyproject.toml references it only as a Documentation URL.
+# - *.md at the repo root: README / CHANGELOG / CONTRIBUTING / AGENTS / SECURITY. Deliberately NOT
+#   '*.md anywhere': src/personalclaw/config/prompt_snippets/*.md is model input, not prose.
+# - changelog.d/**: the CHANGELOG's unreleased lines, one file per change, folded into CHANGELOG.md
+#   by the release. Prose read where the root CHANGELOG.md is, so no rendered pixel the browser run
+#   scans moves with them.
+# - tests/**: the pytest suite does not run inside the Playwright harness — the harness boots the
+#   gateway, not pytest — so a test-only change cannot alter scanned DOM.
+# - harness/**: repo-inner self-verification infra. src/personalclaw/ imports no `harness` module
+#   (grepped), so it is absent from the gateway the harness boots.
+# - packages/personalclaw-client-py/**: independently versioned/published client, NOT part of the
+#   core uv workspace (the `client` job builds it in its own venv) and not imported by
+#   src/personalclaw/.
+# - .github/** except workflows/ and actions/**: issue templates and dependabot config cannot
+#   change a rendered pixel. The workflows and the local actions under .github/actions/ are
+#   EXCLUDED from this exemption because they define the `e2e` job's run: merge.yml's stage job
+#   runs its steps, and a local action runs its own steps inside the job wherever the job calls
+#   it. Editing either must re-validate the job, or a broken job definition would be waved
+#   through by the very gate it broke.
+# Those exceptions are tools/ci/areas.toml's overrides of every workflow and every local action,
+# which plan the whole tier.
+[[job]]
+id = "e2e"
+tiers = ["entry", "merge"]
+inputs = [
+  ":(glob)**",
+  ":(exclude)docs/",
+  ":(exclude,glob)*.md",
+  ":(exclude)changelog.d/",
+  ":(exclude)tests/",
+  ":(exclude)harness/",
+  ":(exclude)packages/personalclaw-client-py/",
+  ":(exclude).github/",
+]
+external_inputs = []
+toolchain = ["node", "npm-ci"]
+cache = ["npm"]
+security = "ordinary"
+timeout_min = 10
+needs_node = true
+after = ["e2e-shard", "e2e-pinned"]
+command = [
+  { argv = ["node", "e2e/merge-legs.mjs", "blob-report", "shard-1", "shard-2", "idle", "stateful", "matrix", "visual"], workdir = "web" },
+  { argv = ["node", "e2e/assert-no-route-skips.mjs", "e2e-report.json"], workdir = "web" },
+  { argv = ["node", "e2e/assert-one-run.mjs", "e2e-report.json"], workdir = "web" },
+]
+
+# The one named UI quality check (#3941 with #3811): the raw-control ratchet, the design detector,
+# and the `@ui-quality` browser matrix's verdict, read from the legs' blobs merged as `e2e` merges
+# them, so the three report under one name. Its inputs are e2e's, so one plan schedules both, and
+# it runs beside `e2e` after the legs, so the merge tier keeps its stages.
+[[job]]
+id = "ui-quality"
+tiers = ["entry", "merge"]
+inputs = [
+  ":(glob)**",
+  ":(exclude)docs/",
+  ":(exclude,glob)*.md",
+  ":(exclude)changelog.d/",
+  ":(exclude)tests/",
+  ":(exclude)harness/",
+  ":(exclude)packages/personalclaw-client-py/",
+  ":(exclude).github/",
+]
+external_inputs = []
+toolchain = ["node", "npm-ci"]
+cache = ["npm"]
+security = "ordinary"
+timeout_min = 10
+needs_node = true
+after = ["e2e-shard", "e2e-pinned"]
+command = [
+  { argv = ["node", "e2e/merge-legs.mjs", "blob-report", "shard-1", "shard-2", "idle", "stateful", "matrix", "visual"], workdir = "web" },
+  { argv = ["npm", "run", "ui:ratchet"] },
+  { argv = ["npm", "run", "design:detect"] },
+  { argv = ["node", "e2e/ui-quality-report.mjs", "e2e-report.json"], workdir = "web" },
+]
+
+# The browser run itself, in the legs `e2e` merges (#3939): two shards of the specs that share a
+# gateway, each then running on a gateway and home of its own what runs apart (web/e2e/isolation.ts,
+# #3905): shard 1 the idle-cost probe, shard 2 the stateful set and its seeded second pass. A step
+# runs on every shard, so e2e/on-shard.mjs runs each of the two on its own shard alone and passes on
+# the other. The UI quality matrix and the visual rail run against the pinned image's browser in
+# e2e-pinned (#3943). Their inputs are e2e's, so one plan schedules both jobs. Each run writes its
+# blob report under web/blob-report/<leg>/, so a run of the legs one after another in one checkout
+# keeps every blob for the merge.
+[[job]]
+id = "e2e-shard"
+tiers = ["entry", "merge"]
+inputs = [
+  ":(glob)**",
+  ":(exclude)docs/",
+  ":(exclude,glob)*.md",
+  ":(exclude)changelog.d/",
+  ":(exclude)tests/",
+  ":(exclude)harness/",
+  ":(exclude)packages/personalclaw-client-py/",
+  ":(exclude).github/",
+]
+external_inputs = ["browser-download"]
+toolchain = ["uv-sync", "node", "npm-ci", "chromium"]
+cache = ["uv", "npm"]
+security = "ordinary"
+python = "3.12.15"
+timeout_min = 30
+shards = 2
+needs_node = true
+needs_browser = true
+after = ["web-build"]
+command = [
+  { argv = ["npx", "playwright", "test", "--project=smoke", "--project=chromium", "--shard={shard}/2", "--grep-invert", "@visual"], workdir = "web", env = { PLAYWRIGHT_JSON_OUTPUT_NAME = "e2e-report.json", PLAYWRIGHT_BLOB_OUTPUT_DIR = "blob-report/shard-{shard}", PW_STATEFUL_CHAIN = "0" } },
+  { argv = ["node", "e2e/on-shard.mjs", "{shard}", "1", "--", "npx", "playwright", "test", "e2e/idleCost.spec.ts"], workdir = "web", env = { PLAYWRIGHT_JSON_OUTPUT_NAME = "e2e-report-idle.json", PLAYWRIGHT_BLOB_OUTPUT_DIR = "blob-report/idle" } },
+  { argv = ["node", "e2e/on-shard.mjs", "{shard}", "2", "--", "npx", "playwright", "test", "e2e/staleWrite.spec.ts", "e2e/deployedArtifacts.spec.ts"], workdir = "web", env = { PLAYWRIGHT_JSON_OUTPUT_NAME = "e2e-report-stateful.json", PLAYWRIGHT_BLOB_OUTPUT_DIR = "blob-report/stateful" } },
+]
+
+# The UI quality matrix and the visual rail, against the pinned Playwright image's browser
+# (web/e2e/visual-image.json, #3943), the one environment their baselines are made in: the test
+# runner, the harness and the gateway run here as in every leg, and web/e2e/run-pinned.mjs serves
+# the image's browser on 127.0.0.1 after holding the image to the baselines' manifest. Each is an
+# invocation of its own on a fresh home: the matrix and its control alone on the `matrix` home, the
+# matrix first since a red there is the run's red anyway; then the visual rail, which needs a gateway
+# no other spec wrote to. docker is a toolchain program, so a machine without it reports the job as
+# one it cannot run, and `run-pinned` refuses any host that is not linux/amd64.
+[[job]]
+id = "e2e-pinned"
+tiers = ["entry", "merge"]
+inputs = [
+  ":(glob)**",
+  ":(exclude)docs/",
+  ":(exclude,glob)*.md",
+  ":(exclude)changelog.d/",
+  ":(exclude)tests/",
+  ":(exclude)harness/",
+  ":(exclude)packages/personalclaw-client-py/",
+  ":(exclude).github/",
+]
+external_inputs = []
+toolchain = ["uv-sync", "node", "npm-ci", "docker"]
+cache = ["uv", "npm"]
+security = "ordinary"
+python = "3.12.15"
+timeout_min = 40
+needs_node = true
+after = ["web-build"]
+command = [
+  { argv = ["node", "e2e/run-pinned.mjs", "--", "e2e/surfaces.spec.ts", "e2e/surfaceMatrix.control.spec.ts"], workdir = "web", env = { PLAYWRIGHT_JSON_OUTPUT_NAME = "e2e-report-matrix.json", PLAYWRIGHT_BLOB_OUTPUT_DIR = "blob-report/matrix" } },
+  { argv = ["node", "e2e/run-pinned.mjs", "--", "e2e/visual.spec.ts"], workdir = "web", env = { PLAYWRIGHT_JSON_OUTPUT_NAME = "e2e-report-visual.json", PLAYWRIGHT_BLOB_OUTPUT_DIR = "blob-report/visual" } },
+]
+
+# A real browser driven by the browse tool. Its steps run two security-marked modules (the
+# browsed page's safety script, and a denied navigation that never reaches the network), so its
+# result is security evidence; and it is live. Either way it is never reused, and no plan leaves
+# it out: merge.yml runs it on every pull request and every push to main, whatever the tree
+# check answers (every_push).
+[[job]]
+id = "browse-live"
+tiers = ["entry", "merge"]
+inputs = [":(glob)**"]
+external_inputs = ["browser-download", "apps-partner"]
+toolchain = ["uv-sync", "node", "npm-ci", "chromium"]
+cache = ["uv", "npm"]
+security = "security"
+live = true
+python = "3.12.15"
+timeout_min = 20
+needs_node = true
+needs_browser = true
+junit = ["reports/junit-browse-live.xml", "reports/junit-web-tools-app.xml"]
+command = [
+  { argv = ["uv", "run", "pytest", "tests/test_browse_safety_script.py", "tests/test_browse_cdp_live.py", "tests/test_browse_behavioural_proof_is_reachable.py", "--junitxml=reports/junit-browse-live.xml"], env = { PERSONALCLAW_REQUIRE_BROWSE_PROOF = "1", PERSONALCLAW_SKIP_APP_BACKENDS = "1" } },
+  # The web fetch tool's security-marked file, whose web-tools cases read the app, which a core
+  # clone has no copy of: every suite shard skipped them (#3918). Here over the apps checkout
+  # (apps-partner), where a missing app fails them.
+  { argv = ["uv", "run", "pytest", "tests/test_web_fetch.py", "--junitxml=reports/junit-web-tools-app.xml"], env = { PERSONALCLAW_FIRST_PARTY_APPS_DIR = ".ci-apps", PERSONALCLAW_REQUIRE_FIRST_PARTY_APPS = "1", PERSONALCLAW_SKIP_APP_BACKENDS = "1" } },
+]
+
+# What the apps build against. A signature change anywhere in core must regenerate the snapshot
+# under src/personalclaw/sdk/, so a trigger list is sound here where e2e needs default-deny.
+# These are the triggers of the SDK classifier the job was run by before the plan, less that
+# classifier's own file and the workflow it ran in (any workflow plans the whole tier,
+# tools/ci/areas.toml). python-suite names every tracked path but the flake, so on any of them
+# no unknown-path fallback stands behind these inputs, and they alone decide a plan's
+# apps-contract. tests/rails/test_ci_plan_tree.py holds them to the triggers and plans every
+# tracked path the classifier ran the job on.
+# The packed desktop shell, launched as a user starts it (#3942): electron-builder's Linux dir build
+# with a stub backend that runs this checkout's gateway, its app.asar held to build.files, the app
+# started under xvfb reaching that gateway, drawing the chat and following its personalclaw://
+# links, and each planted copy that desktop/test/smoke/packedApp.js's CONTROLS name failing for its
+# own reason. A fast unpackaged smoke, never a packaged-release test: the release rehearsal is that.
+[[job]]
+id = "desktop-smoke"
+tiers = ["entry", "merge"]
+inputs = [
+  "desktop/",
+  "web/",
+  ".github/actions/",
+]
+external_inputs = []
+toolchain = ["uv-sync", "node", "npm-ci", "electron"]
+cache = ["uv", "npm"]
+security = "ordinary"
+python = "3.12.15"
+timeout_min = 15
+needs_node = true
+after = ["web-build"]
+command = [
+  { argv = ["node", "desktop/test/smoke/writeStubBackend.js", "desktop/backend-dist/smoke"] },
+  { argv = ["npm", "run", "dist:linux-dir", "--workspace=desktop"] },
+  { argv = ["sh", "tools/ci/sandbox_helper.sh", "desktop/dist/linux-unpacked/chrome-sandbox"] },
+  { argv = ["node", "desktop/test/smoke/packedApp.js", "check", "desktop/dist/linux-unpacked"] },
+  { argv = ["node", "desktop/test/smoke/shellSmoke.js", "desktop/dist/linux-unpacked/personalclaw-desktop", "--gateway-pid-file", "desktop/backend-dist/smoke/gateway.pid"] },
+  { argv = ["node", "desktop/test/smoke/packedApp.js", "controls", "desktop/dist/linux-unpacked", "--gateway-pid-file", "desktop/backend-dist/smoke/gateway.pid"] },
+]
+
+[[job]]
+id = "apps-contract"
+tiers = ["entry", "merge"]
+inputs = [
+  "src/personalclaw/sdk/",
+  "scripts/apps_sdk_contract.py",
+  "scripts/sdk_signature_snapshot.py",
+  ".github/actions/",
+]
+external_inputs = ["apps-partner", "package-index"]
+toolchain = ["uv-sync"]
+cache = ["uv"]
+security = "ordinary"
+python = "3.12.15"
+timeout_min = 15
+junit = ["reports/junit-first-party-apps.xml"]
+command = [
+  { argv = ["uv", "run", "python", "scripts/apps_sdk_contract.py", "--apps-dir", ".ci-apps", "--base-ref", "{base}", "--install-deps"] },
+  # Core's tests that read a first-party app (an agent bundle, web-tools, webhook-action, every
+  # manifest's settings). A core clone has no copy of the apps, so every suite shard skips those
+  # cases, and before this step no job ran them (#3918). Over the checkout above, a missing app
+  # fails them.
+  { argv = ["uv", "run", "pytest", "tests/test_acp_bundles.py", "tests/test_app_owned_prompts.py", "tests/test_web_extract_tool.py", "tests/test_web_render.py", "tests/test_action_schema_executor_parity.py", "tests/test_app_manifest_secret_fields.py", "tests/rails/test_app_manifest_secret_fields_tree.py", "--junitxml=reports/junit-first-party-apps.xml"], env = { PERSONALCLAW_FIRST_PARTY_APPS_DIR = ".ci-apps", PERSONALCLAW_REQUIRE_FIRST_PARTY_APPS = "1" } },
+]
+
+# The dependency audit reads the advisories published at the time of the run: live, never reused.
+# Its inputs are what it audits: uv.lock and the pyproject.toml uv holds it to, every npm manifest
+# and lock, and its own code and waivers, with the Python and Node versions its toolchain reads
+# (tests/rails/test_ci_job_inputs_tree.py). Its nightly mark lets the plan select it by them:
+# breadth's audit-nightly runs its steps every night whatever changed, and a red one opens the
+# leg's issue and holds a release (the release gate's breadth check).
+[[job]]
+id = "audit"
+tiers = ["entry", "merge"]
+nightly = "audit-nightly"
+inputs = [
+  "uv.lock",
+  "pyproject.toml",
+  ".python-version",
+  ".nvmrc",
+  ":(glob)**/package.json",
+  ":(glob)**/package-lock.json",
+  "tools/ci/audit.py",
+  "tools/ci/audit-baseline.toml",
+]
+external_inputs = ["advisory-feed", "package-index"]
+toolchain = ["uv", "node"]
+cache = ["uv"]
+security = "ordinary"
+live = true
+python = "3.12.15"
+timeout_min = 15
+needs_node = true
+install_exemptions = [
+  { install = "uv pip install --python {runner_temp}/audit-venv/bin/python pip-audit==2.10.1", reason = "the auditor runs in a venv of its own, apart from the graphs it audits; its version is pinned" },
+]
+command = [
+  { argv = ["uv", "venv", "{runner_temp}/audit-venv"] },
+  { argv = ["uv", "pip", "install", "--python", "{runner_temp}/audit-venv/bin/python", "pip-audit==2.10.1"] },
+  { argv = ["{runner_temp}/audit-venv/bin/python", "-m", "tools.ci", "audit", "run", "--pip-audit", "{runner_temp}/audit-venv/bin/python", "--work", "{runner_temp}/audit"] },
+]

@@ -1,0 +1,46 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"Acknowledge\""
+      ],
+      "390": [
+        "button \"Acknowledge\""
+      ],
+      "412": [
+        "button \"Acknowledge\""
+      ],
+      "768": [
+        "button \"Acknowledge\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#",
+        "<span> \"E#E UI fixture\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"Acknowledge\""
+      ],
+      "390": [
+        "button \"Acknowledge\""
+      ],
+      "412": [
+        "button \"Acknowledge\""
+      ],
+      "768": [
+        "button \"Acknowledge\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#",
+        "<span> \"E#E UI fixture\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

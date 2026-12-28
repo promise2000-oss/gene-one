@@ -1,0 +1,27 @@
+{
+  "name": "native-tasks",
+  "version": "1.0.0",
+  "displayName": "Native Tasks",
+  "description": "Filesystem-backed task management. Create, edit, and organize tasks with labels, priorities, and dependencies.",
+  "icon": "ListTodo",
+  "author": "PersonalClaw",
+  "tags": [
+    "task",
+    "bundled"
+  ],
+  "providers": [
+    {
+      "id": "tasks",
+      "label": "Your tasks",
+      "type": "task",
+      "implementation": "personalclaw.tasks.native:create_provider",
+      "capabilities": [
+        "crud",
+        "comments",
+        "labels",
+        "dependencies"
+      ]
+    }
+  ],
+  "native": true
+}

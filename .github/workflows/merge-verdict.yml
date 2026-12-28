@@ -1,0 +1,433 @@
+# Merge verdict: the controller posts `merge-verdict` on a pull request's head (#3910, #4584).
+#
+# It runs when a Merge run (merge.yml) completes, and when a pull request's Merge run starts, to
+# start main's contract for a head that changes a definition beside the run (`decide --start`,
+# which posts nothing). GitHub runs a `workflow_run` listener from the default branch, so this
+# file and the tools/ci it runs are main's, whatever the candidate brings. It never checks out or fetches the candidate: `python -m tools.ci merge-controller
+# decide` (tools/ci/merge_controller.py) reads everything through the API by the run's id, both
+# trees included, and judges it by main's rules. A run of another workflow named Merge, which a
+# candidate can add, a push run and a schedule post nothing. Both jobs' condition reads the
+# triggering run's event and branch only to start no runner for a run that can judge no pull
+# request's head; it names nothing of the candidate anywhere else.
+#
+# The verdict is green only when the head is up to date with main, merge.yml's `results` job,
+# which judges the run with main's verdict.py, passed on every attempt, but for the reds the
+# controller's rule 4 excuses (the first attempts', on a rerun of a pull request's or a dispatch's
+# run, each red only for jobs no runner took), the head adds no package version with a known
+# vulnerability, by the dependency graph the controller reads itself (#4585 step 6), its commits
+# pass main's commit-policy check, which the controller runs itself (#3908), and CodeQL analysed
+# the head in every language main's analyses name, with no alert of the pull request's own; and,
+# for a head that changes a CI definition
+# (tools/ci/trust.py), main's CI contract passed over its definitions; and every run on the head of
+# a workflow of its own that a pull request's paths start (tools/ci/workflows.py's GATES: Nix,
+# Action pins, Release image tooling) passed on every attempt, with one required whenever the head
+# changes a path main's copy of its filter names. Anything else, an answer the API would not give
+# included, posts failure, never neutral. A completed gate run, or code
+# scanning's CodeQL check, judges its head again from the head's own completed Merge run, so they
+# may finish in any order.
+#
+# A head that changes a CI definition is judged by its own run and by main's CI contract over its
+# definitions (#4584 step 4). The `contract` job points the branch `contract-run/<head>` at
+# main's tip with the controller App's token and runs main's contract.yml there, which runs
+# main's contract rails against the head's tree. The branch is main's tip, so every push trigger
+# there is main's alone and its push starts nothing, and the workflow that runs is main's; what
+# that run writes to the Actions cache is the branch's, never main's, since it runs the head's
+# tools/ci. When it completes, the head is judged again and its verdict posted, and the branch is
+# deleted.
+#
+# A queue commit whose red is flake-class, with time left in main's merge queue's check limit,
+# reruns its failed jobs in place (#5809 piece 3): post posts its verdict in progress, so the
+# queue keeps the entry; the `rerun` job reruns those jobs, waits for that attempt and dispatches
+# this poster for the queue commit; and `rerun-fallback` posts attempt 1's red if it ends any
+# other way. The rerun attempt is green only when main's verdict in its `results` is red for
+# nothing but the jobs the note named, each green on the attempt it judges. A red only for jobs
+# no runner took reruns too, with no retry left, and again up to attempt 4, ten minutes apart,
+# while each attempt fits before the note's deadline.
+#
+# The check run is posted with the controller App's token (personalclaw-ci-controller, the one
+# App main-protect will name), minted only when there is one to post and handed only to the
+# step that posts. Its key is a secret of the `ci-controller` environment, which only main may
+# deploy to. The reads use this job's own token, which holds `contents: read` and
+# `actions: read`.
+#
+# REQUIRED. main-protect requires `merge-verdict` from the controller App, on a head up to date
+# with main, since 2026-10-25 22:55Z (#3910 piece 5). See docs/maintainers/ci.md, "The merge
+# controller's poster".
+name: Merge verdict
+
+on:
+  # A Merge run is judged. A gate run (matched by its run's path
+  # and event, never its name), GitHub's dynamic CodeQL workflow (by its run's path), or a
+  # Contract run (by its path and branch) judges its head again. The contract job's own
+  # dispatch uses the job's token, whose events start no workflow, so that run's completion
+  # raises nothing here; one a person runs again does, and the run's own `wake` job dispatches
+  # this (below). A pull request's Merge run, merge.yml's by its path, starts its head's
+  # contract when it starts: no other run's start takes a runner.
+  workflow_run:
+    workflows:
+      - Merge
+      - CodeQL
+      - Contract
+      - Nix
+      - Action pins
+      - Release image tooling
+    types: [in_progress, completed]
+  # Code scanning's CodeQL check, completed, wakes the poster to judge its head again; its
+  # conclusion is never read. The job skips every other check run without a runner.
+  check_run:
+    types: [completed]
+  # Every ten minutes: judge again the open pull requests whose newest verdict is a red that still
+  # waits, on CodeQL to finish or to process, on the head's contract run to report or on a gate's
+  # run to finish, posting only what changed and deleting the contract branch of each head judged.
+  # GitHub fires it far less often (7 of 144 in the 24 hours to 2026-10-25 09:47 UTC), so a Merge
+  # run's completion and a contract run's wake also judge again the few oldest waiting heads.
+  schedule:
+    - cron: "*/10 * * * *"
+  # A contract run's last job (contract.yml's `wake`) dispatches this on main for the head it
+  # judged, so the head is judged again as soon as its contract reports: a dispatch made with the
+  # job's token starts a run, where its run's completion raises no workflow_run. The head only
+  # names which one to judge: decide reads everything again through the API.
+  workflow_dispatch:
+    inputs:
+      head:
+        description: the head whose contract run reported (a full commit id)
+        required: true
+
+# One post per Merge run and attempt, never cancelled: each run's verdict is its own check run,
+# and verify-check-run reads the newest. A wake (a dispatch on main) keys on the head it names, so
+# two heads' wakes, and a wake and the schedule, never replace each other's pending run. It is
+# `github.event.inputs.head`, which every other event leaves empty. The run's start and its
+# completion key apart too, by the event's action: GitHub sends a run's `in_progress` again as
+# its jobs start, so its starts collapse to one running and one pending, and its completion never
+# queues behind them.
+concurrency:
+  group: merge-verdict-run-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}-check-${{ github.event.check_run.id }}-on-${{ github.event.action }}-head-${{ github.event.inputs.head }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    # Only what can judge a pull request's head takes a runner: the sweep; a dispatch of this file
+    # on main (a contract run's wake), never off it; a completed dispatch off main (a contract run,
+    # a dispatch proof); and, once merge.yml runs on pull requests (MERGE_VERDICT_LIVE, which
+    # #3915's flip sets to 'true'), code scanning's CodeQL check, a completed run of a pull request
+    # (its own, a gate's, or CodeQL's on refs/pull/*),
+    # and a pull request's own Merge run starting. A push, a dispatch on main, CodeQL on main, any
+    # other run's start and any other check run start no runner. decide checks each again through
+    # the API, which is the gate: this only spares the queue (#3910). Whether a started run's head
+    # may have its contract started (its run approved, a job of attempt 1 on a runner) is read from
+    # the jobs API by decide, never from this condition.
+    if: >-
+      github.event_name == 'schedule'
+      || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+      || (github.event_name == 'workflow_run'
+      && github.event.action == 'completed'
+      && github.event.workflow_run.event == 'workflow_dispatch'
+      && github.event.workflow_run.head_branch != 'main')
+      || (vars.MERGE_VERDICT_LIVE == 'true'
+      && ((github.event_name == 'check_run'
+      && github.event.check_run.app.id == 57789 && github.event.check_run.name == 'CodeQL')
+      || (github.event_name == 'workflow_run'
+      && github.event.action == 'completed'
+      && (github.event.workflow_run.event == 'pull_request'
+      || github.event.workflow_run.event == 'merge_group'
+      || (github.event.workflow_run.event == 'dynamic'
+      && startsWith(github.event.workflow_run.head_branch, 'refs/pull/'))))
+      || (github.event_name == 'workflow_run'
+      && github.event.action == 'in_progress'
+      && (github.event.workflow_run.event == 'pull_request'
+      || github.event.workflow_run.event == 'merge_group')
+      && github.event.workflow_run.path == '.github/workflows/merge.yml')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: ci-controller
+    permissions:
+      contents: read          # main's tip, both trees and the comparison
+      actions: read           # the run, every attempt's jobs and the run's artifact digests
+      security-events: read   # CodeQL's analyses on main and the open alerts on main and the head
+    outputs:
+      dispatch: ${{ steps.decide.outputs.dispatch }}
+      base: ${{ steps.decide.outputs.base }}
+      cleanup: ${{ steps.decide.outputs.cleanup }}
+      rerun: ${{ steps.decide.outputs.rerun }}
+      # The controller App's id, for the rerun job: it is a variable of ci-controller alone, and
+      # the rerun job deploys nowhere, so it reads the variable as empty.
+      app: ${{ vars.CONTROLLER_APP_ID }}
+    steps:
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      # Main's tools/ci, run on the image's python3: standard-library Python, nothing installed.
+      # No `ref:`: under `workflow_run` GitHub checks out the default branch.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: decide the verdict from the API
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          CHECK_RUN_ID: ${{ github.event.check_run.id }}
+          ACTION: ${{ github.event.action }}
+          WAKE_HEAD: ${{ inputs.head }}
+          APP_ID: ${{ vars.CONTROLLER_APP_ID }}
+        run: |
+          set -euo pipefail
+          # A Merge run's completion and a wake also judge again a few heads whose red still waits:
+          # the schedule fires far less often than its cron says. Any other run judges its own
+          # head alone, so its reads stay within the job token's hourly budget.
+          if [ -n "$RUN_ID" ] && [ "$ACTION" = in_progress ]; then
+            # A pull request's Merge run has started: at most its head's contract, beside it.
+            which=(--start "$RUN_ID")
+          elif [ -n "$RUN_ID" ]; then
+            which=(--run-id "$RUN_ID")
+          elif [ -n "$WAKE_HEAD" ]; then
+            # A contract run's wake: its head, checked whole before the controller reads it, so a
+            # value that starts with `-` never reaches its options. Not echoed: it is any text.
+            if [[ ! "$WAKE_HEAD" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "::notice title=no head::the dispatch names no full commit id"
+              echo "post=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            which=(--head "$WAKE_HEAD")
+          elif [ -n "$CHECK_RUN_ID" ]; then
+            which=(--check-run-id "$CHECK_RUN_ID")
+          else
+            which=(--waiting)
+          fi
+          python3 -m tools.ci merge-controller decide --repo "$GITHUB_REPOSITORY" "${which[@]}" \
+            --controller-app-id "$APP_ID" \
+            --controller-revision "$GITHUB_SHA" --out "$RUNNER_TEMP/merge-verdict.json"
+      - name: the controller's token
+        id: controller
+        if: steps.decide.outputs.post == 'true'
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ vars.CONTROLLER_APP_ID }}
+          private-key: ${{ secrets.CONTROLLER_APP_KEY }}
+          permission-checks: write
+      - name: post merge-verdict
+        if: steps.decide.outputs.post == 'true'
+        env:
+          GH_TOKEN: ${{ steps.controller.outputs.token }}
+        run: |
+          set -euo pipefail
+          python3 -m tools.ci merge-controller post --repo "$GITHUB_REPOSITORY" \
+            --body "$RUNNER_TEMP/merge-verdict.json"
+
+  contract:
+    # A head that changes a CI definition: point its contract branch at main's tip and run main's
+    # contract.yml there. Before that, delete the contract branches of judged heads and any no
+    # longer at main's tip, and trusted-run branches the old path left.
+    needs: post
+    if: >-
+      (github.event_name == 'schedule'
+      || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+      || (github.event_name == 'workflow_run'
+      && github.event.action == 'completed'
+      && github.event.workflow_run.event == 'workflow_dispatch'
+      && github.event.workflow_run.head_branch != 'main')
+      || (vars.MERGE_VERDICT_LIVE == 'true'
+      && ((github.event_name == 'check_run'
+      && github.event.check_run.app.id == 57789 && github.event.check_run.name == 'CodeQL')
+      || (github.event_name == 'workflow_run'
+      && github.event.action == 'completed'
+      && (github.event.workflow_run.event == 'pull_request'
+      || github.event.workflow_run.event == 'merge_group'
+      || (github.event.workflow_run.event == 'dynamic'
+      && startsWith(github.event.workflow_run.head_branch, 'refs/pull/'))))
+      || (github.event_name == 'workflow_run'
+      && github.event.action == 'in_progress'
+      && (github.event.workflow_run.event == 'pull_request'
+      || github.event.workflow_run.event == 'merge_group')
+      && github.event.workflow_run.path == '.github/workflows/merge.yml'))))
+      && (needs.post.outputs.dispatch != '' || needs.post.outputs.cleanup != '')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: ci-controller
+    permissions:
+      contents: read   # main's tip
+      actions: write   # dispatch main's contract.yml on the contract branch
+    steps:
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      # Main's tools/ci again, from the default branch, with no credential kept.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: the controller's token
+        id: controller
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ vars.CONTROLLER_APP_ID }}
+          private-key: ${{ secrets.CONTROLLER_APP_KEY }}
+          permission-contents: write
+      - name: delete judged and stale contract branches, then point the head's at main's tip
+        id: tree
+        env:
+          GH_TOKEN: ${{ steps.controller.outputs.token }}
+          HEAD_SHA: ${{ needs.post.outputs.dispatch }}
+          BASE: ${{ needs.post.outputs.base }}
+          CLEANUP: ${{ needs.post.outputs.cleanup }}
+        run: |
+          set -euo pipefail
+          # The judged and stale branches first, then the new one, so a sweep never takes the
+          # branch this run is about to use.
+          if [ -n "$CLEANUP" ]; then
+            gone=()
+            for branch in $CLEANUP; do gone+=(--branch "$branch"); done
+            python3 -m tools.ci merge-controller cleanup --repo "$GITHUB_REPOSITORY" "${gone[@]}"
+          fi
+          if [ -n "$HEAD_SHA" ]; then
+            python3 -m tools.ci merge-controller contract-branch --repo "$GITHUB_REPOSITORY" \
+              --head "$HEAD_SHA" --base "$BASE"
+          fi
+      - name: run main's contract.yml on it
+        if: steps.tree.outputs.branch != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.tree.outputs.branch }}
+        run: |
+          set -euo pipefail
+          python3 -m tools.ci merge-controller dispatch --repo "$GITHUB_REPOSITORY" --branch "$BRANCH"
+
+  # A queue commit whose red is flake-class, with time left in main's merge queue's check limit:
+  # post has posted its verdict in progress, so the queue keeps the entry, and names the run
+  # here (#5809 piece 3). Rerun its failed jobs in place, wait for that attempt, then dispatch
+  # this poster on main for the queue commit: a rerun asked with the job's token raises no
+  # workflow_run when it completes. The controller reads the run again first (it must still be
+  # the queue commit's attempt 1, red, its failed jobs the note's) and waits no longer than the
+  # note's deadline. The job's token holds actions: write for this alone: no action but main's
+  # checkout, no secret, nothing of the candidate's checked out, fetched or run. It deploys
+  # nowhere, so the App's id, a variable of ci-controller alone, comes from post. One Linux
+  # runner, held while the jobs rerun: it counts in the account's concurrent jobs.
+  rerun:
+    needs: post
+    if: >-
+      (github.event_name == 'schedule'
+      || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+      || (github.event_name == 'workflow_run'
+      && github.event.action == 'completed'
+      && github.event.workflow_run.event == 'workflow_dispatch'
+      && github.event.workflow_run.head_branch != 'main')
+      || (vars.MERGE_VERDICT_LIVE == 'true'
+      && ((github.event_name == 'check_run'
+      && github.event.check_run.app.id == 57789 && github.event.check_run.name == 'CodeQL')
+      || (github.event_name == 'workflow_run'
+      && github.event.action == 'completed'
+      && (github.event.workflow_run.event == 'pull_request'
+      || github.event.workflow_run.event == 'merge_group'
+      || (github.event.workflow_run.event == 'dynamic'
+      && startsWith(github.event.workflow_run.head_branch, 'refs/pull/'))))
+      || (github.event_name == 'workflow_run'
+      && github.event.action == 'in_progress'
+      && (github.event.workflow_run.event == 'pull_request'
+      || github.event.workflow_run.event == 'merge_group')
+      && github.event.workflow_run.path == '.github/workflows/merge.yml'))))
+      && needs.post.outputs.rerun != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    # contents: read for main's tip; actions: write to rerun the run's failed jobs, read its
+    # attempts and dispatch this poster.
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Runner identity
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: rerun the failed jobs in place, then wake the poster
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RERUN: ${{ needs.post.outputs.rerun }}
+          APP_ID: ${{ needs.post.outputs.app }}
+        run: |
+          set -euo pipefail
+          python3 -m tools.ci merge-controller rerun --repo "$GITHUB_REPOSITORY" \
+            --run-id "$RERUN" --controller-app-id "$APP_ID"
+
+  # rerun did not end with its wake sent: refused, past the note's deadline, timed out or
+  # cancelled. Judge the queue commit again with its rerun ended: attempt 2's verdict when it
+  # has completed, else attempt 1's red, so the queue drops the entry and the lane re-enqueues
+  # it as before. A rerun attempt still running before the note's deadline (one asked by hand,
+  # or rerun's own after it was cancelled) is waited for first, as rerun would have, for up to
+  # the controller's 95-minute poll bound, with this job's bound holding that and a judgment:
+  # rerun's own attempt is judged once it completes (it raises no wake), one asked by hand is
+  # left to its own wake, and past the note's deadline, 12 minutes before the queue's limit (where
+  # that deadline would fall, from the run's start, while the note is unread), or the wait's
+  # bound, attempt 1's red posts inside that limit. It posts only while the note is
+  # the queue commit's newest verdict, so a rerun never stays in progress for good. Never for a
+  # poster run that names no run to rerun.
+  rerun-fallback:
+    needs: [post, rerun]
+    if: >-
+      always()
+      && (github.event_name == 'schedule'
+      || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+      || (github.event_name == 'workflow_run'
+      && github.event.action == 'completed'
+      && github.event.workflow_run.event == 'workflow_dispatch'
+      && github.event.workflow_run.head_branch != 'main')
+      || (vars.MERGE_VERDICT_LIVE == 'true'
+      && ((github.event_name == 'check_run'
+      && github.event.check_run.app.id == 57789 && github.event.check_run.name == 'CodeQL')
+      || (github.event_name == 'workflow_run'
+      && github.event.action == 'completed'
+      && (github.event.workflow_run.event == 'pull_request'
+      || github.event.workflow_run.event == 'merge_group'
+      || (github.event.workflow_run.event == 'dynamic'
+      && startsWith(github.event.workflow_run.head_branch, 'refs/pull/'))))
+      || (github.event_name == 'workflow_run'
+      && github.event.action == 'in_progress'
+      && (github.event.workflow_run.event == 'pull_request'
+      || github.event.workflow_run.event == 'merge_group')
+      && github.event.workflow_run.path == '.github/workflows/merge.yml'))))
+      && needs.post.outputs.rerun != ''
+      && needs.rerun.result != 'success'
+    # post's reads: main's tip, both trees and the comparison; the run, every attempt's jobs and
+    # the run's artifact digests; CodeQL's analyses on main and the open alerts.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    environment: ci-controller
+    permissions:
+      contents: read
+      actions: read
+      security-events: read
+    steps:
+      - name: Runner identity
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: judge the queue commit with its rerun ended
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RERUN: ${{ needs.post.outputs.rerun }}
+          APP_ID: ${{ vars.CONTROLLER_APP_ID }}
+        run: |
+          set -euo pipefail
+          python3 -m tools.ci merge-controller decide --repo "$GITHUB_REPOSITORY" \
+            --rerun-ended "$RERUN" --controller-app-id "$APP_ID" \
+            --controller-revision "$GITHUB_SHA" --out "$RUNNER_TEMP/merge-verdict.json"
+      - name: the controller's token
+        id: controller
+        if: steps.decide.outputs.post == 'true'
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ vars.CONTROLLER_APP_ID }}
+          private-key: ${{ secrets.CONTROLLER_APP_KEY }}
+          permission-checks: write
+      - name: post merge-verdict
+        if: steps.decide.outputs.post == 'true'
+        env:
+          GH_TOKEN: ${{ steps.controller.outputs.token }}
+        run: |
+          set -euo pipefail
+          python3 -m tools.ci merge-controller post --repo "$GITHUB_REPOSITORY" \
+            --body "$RUNNER_TEMP/merge-verdict.json"

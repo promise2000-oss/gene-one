@@ -1,0 +1,94 @@
+# Flaky tests (#3948's flake rule): one issue for each test that keeps passing as a flake.
+#
+# The merge verdict passes a pull request run whose only failures are flakes, so a test can flake
+# on every run and still merge. Once a day `flaky-tests` fetches the last 14 days of the
+# collector's histories (`python -m tools.ci fetch --days 15 --carry flaky-tests`), each checked
+# to be the collector's own upload as the weekly report checks it, and
+# `python -m tools.ci flaky-issues` keeps one issue for each test that passed as a flake twice in
+# 7 days, titled
+# "Flaky test: <id>" and labelled `flaky-test`. It edits that test's open issue, reopens its
+# closed one when two flakes came after it closed, or opens one; and it closes an open one after
+# 14 days with no flake, only when the window holds all 14 days. A merge queue run's flakes count
+# like any run's, but its history counts toward those 14 days only once its commit is on main
+# (the comparison the job token's `contents: read` reads). It writes only the issues this
+# workflow's account opened, and a body holds the test's id, its counts and its runs' links,
+# never a log line.
+#
+# It carries the window it fetched to its next run (`flaky-tests-window`, kept 3 days). The next
+# run takes it only when this workflow's own run on main uploaded it, started by its schedule, a
+# dispatch or CI telemetry's run (tools/ci/fetch.py, CARRIES), checks every history in it again,
+# and fetches only the collector runs it does not hold: about 25 a day, where 15 days fetched
+# afresh were about 740 histories and twice the token's hourly calls.
+#
+# A workflow of its own, so the collector (ci-telemetry.yml) holds no write. It runs minutes after
+# the collector's daily run, CI telemetry's scheduled one, finishes green on main (#5850), however
+# late GitHub fires that, rather than waiting on a second late cron of its own: GitHub started
+# the scheduled workflows here 283-335 min late (the median, 2026-10-21..26). Its own cron stays as
+# the fallback, in its own slot, daily at 11:23 UTC, after the collector's and clear of every
+# other workflow's; on a day the chained run ran, the cron run fetches only the histories since.
+name: Flaky tests
+
+on:
+  schedule:
+    - cron: "23 11 * * *"  # daily, 11:23 UTC
+  workflow_dispatch:
+  # CI telemetry's scheduled run finishing (#5850): every run of it on main starts one here,
+  # and the job skips all but the scheduled one, finished green.
+  workflow_run:
+    workflows: ["CI telemetry"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  flaky-tests:
+    if: >-
+      ${{ github.ref == 'refs/heads/main'
+      && (github.event_name != 'workflow_run'
+          || (github.event.workflow_run.event == 'schedule'
+              && github.event.workflow_run.head_branch == 'main'
+              && github.event.workflow_run.conclusion == 'success')) }}
+    # One run at a time, never cancelled: a second would list the same issues and open a
+    # test's twice. The job's group, not the workflow's: a skipped run joins no group, and a
+    # run queued in the workflow's would cancel the one pending there.
+    concurrency:
+      group: flaky-tests
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    # The carried window down and up (about 0.4 GB), and the day's new histories, two calls and one
+    # download each. A run with no carried window lists every collector run of the 15 days.
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read   # the collector's runs and their history archives
+      issues: write   # the "Flaky test: <id>" issues this workflow opens, edits, reopens and closes
+    steps:
+      - name: Runner identity
+        # The image this job ran on, so a runner image that moves is visible in the log.
+        run: echo "runner image ${ImageOS:?not a GitHub-hosted runner image} ${ImageVersion:?no image version} on ${RUNNER_OS} ${RUNNER_ARCH}"
+      # Main's own tools/ci, run on the image's python3: standard-library Python, nothing installed.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: fetch the last 14 days' histories
+        id: fetch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m tools.ci fetch --repo "$GITHUB_REPOSITORY" --out "$RUNNER_TEMP/window" --days 15 --carry flaky-tests
+      - name: open, edit, reopen and close the flaky tests' issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m tools.ci flaky-issues --repo "$GITHUB_REPOSITORY" --window "$RUNNER_TEMP/window"
+      # The window, for tomorrow's run: only once the fetch that built it succeeded, the window
+      # archive alone (the next run refuses an artifact holding anything else), stored as built.
+      - name: carry the window to the next run
+        if: ${{ !cancelled() && steps.fetch.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: flaky-tests-window
+          path: ${{ runner.temp }}/window/window.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3

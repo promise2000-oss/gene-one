@@ -1,0 +1,48 @@
+- navigation:
+  - button "PersonalClaw, Home":
+    - img "PersonalClaw"
+    - text: PersonalClaw
+  - button "Chat"
+  - button "Projects"
+  - button "Library"
+  - group "Chat history":
+    - button "New chat"
+    - button "Open Chat history"
+    - searchbox "Search chats"
+    - 'button "Sort and filter: Recent activity · Active"'
+    - status
+    - text: No chats yet
+  - text: Platform
+  - button "Inbox"
+  - button "Automations"
+  - button "Capabilities"
+  - button "Settings"
+- separator "Resize navigation — arrow keys to resize"
+- main:
+  - button "Collapse sidebar"
+  - button "Open terminal"
+  - button "Notifications"
+  - 'button "Theme: <theme> — switch to <theme>"'
+  - button "Choose a model"
+  - radiogroup "Library":
+    - radio "Artifacts"
+    - radio "Memory"
+    - radio "Files"
+    - radio "Apps" [checked]
+    - radio "More"
+  - heading "Apps" [level=#]
+  - searchbox "Search apps"
+  - 'button "Show: All apps · Sorted by name"'
+  - radiogroup "Native or Library":
+    - radio "Native"
+    - radio "Library" [checked]
+  - button "Install from URL"
+  - status
+  - text: e#e-fixture #
+  - button "E#E UI fixture — details"
+  - text: E#E UI fixture v#.#.#
+  - button "Actions for E#E UI fixture"
+  - paragraph: "Contributes one UI page so the a#y harness can sweep app-AUTHORED DOM, which no other route reaches. Test fixture: seeded into the e#e home by web/playwright.config.ts and never published."
+  - button "Open"
+- contentinfo "Status":
+  - button "<theme> status — Gateway connected"

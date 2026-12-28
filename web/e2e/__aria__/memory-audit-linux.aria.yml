@@ -1,0 +1,49 @@
+- navigation:
+  - button "PersonalClaw, Home":
+    - img "PersonalClaw"
+    - text: PersonalClaw
+  - button "Chat"
+  - button "Projects"
+  - button "Library"
+  - group "Chat history":
+    - button "New chat"
+    - button "Open Chat history"
+    - searchbox "Search chats"
+    - 'button "Sort and filter: Recent activity · Active"'
+    - status
+    - text: No chats yet
+  - text: Platform
+  - button "Inbox"
+  - button "Automations"
+  - button "Capabilities"
+  - button "Settings"
+- separator "Resize navigation — arrow keys to resize"
+- main:
+  - button "Collapse sidebar"
+  - button "Open terminal"
+  - button "Notifications"
+  - 'button "Theme: <theme> — switch to <theme>"'
+  - button "Choose a model"
+  - radiogroup "Library":
+    - radio "Artifacts"
+    - radio "Memory" [checked]
+    - radio "Files"
+    - radio "Apps"
+    - radio "More"
+  - heading "Memory" [level=#]
+  - searchbox "Filter memory audit log"
+  - radiogroup "Memory view":
+    - radio "Studio"
+    - radio "Health"
+    - radio "Recall"
+    - radio "Inspect"
+    - radio "Audit" [checked]
+    - radio "Settings"
+  - button "Reload the audit log"
+  - paragraph: Explore and manage what the <theme> remembers — a studio over semantic facts, episodes, lessons, and documents, plus health, recall, and the audit trail.
+  - text: # Semantic # Episodic # Events # Embedded · no model bound
+  - status
+  - heading "Nothing recorded yet" [level=#]
+  - paragraph: Every memory write, update and deletion lands here — reversibly. It fills as agents remember things.
+- contentinfo "Status":
+  - button "<theme> status — Gateway connected"

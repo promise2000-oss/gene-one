@@ -1,0 +1,5156 @@
+{
+ "candidate": "layered",
+ "fps": 30,
+ "versions": {
+  "electron": "44.7.2",
+  "chrome": "152.0.7977.149",
+  "node": "24.21.0"
+ },
+ "window": {
+  "width": 420,
+  "height": 600,
+  "scaleFactor": 2,
+  "refreshHz": 120.00000762939453
+ },
+ "start": {
+  "phase": "idle",
+  "card": false,
+  "looping": null,
+  "view": "layered",
+  "size": 48,
+  "fps": 30,
+  "dials": {
+   "bounciness": 1,
+   "expressiveness": 0.8
+  },
+  "scheme": "coral",
+  "mode": "dark",
+  "reduced": false
+ },
+ "resources": {
+  "baseline": [
+   "/assets/index-B4XQ47l4.js",
+   "/assets/rolldown-runtime-COiEfhsA.js",
+   "/assets/jsx-runtime-DePvh3-m.js",
+   "/assets/react-B8SKf8RM.js",
+   "/assets/preload-helper-BLdHbfdN.js",
+   "/assets/theme-BjD3LF2p.js",
+   "/assets/use-combine-values-BVlFSfFn.js",
+   "/assets/loader-circle-D6ebn-QV.js",
+   "/assets/errText-DgTRAvrO.js",
+   "/assets/motion-Cjvb5aHE.js",
+   "/assets/triangle-alert-D2qTjOFC.js",
+   "/assets/target-tSlfmuTL.js",
+   "/assets/Surface-CUUldZOF.js",
+   "/assets/dialog-DD7oVQCO.js",
+   "/assets/appSdk-ast0G_-y.js",
+   "/assets/personality-RNkxQrmQ.js",
+   "/assets/anchor-C415QKKw.js",
+   "/assets/activity-xKloc2B5.js",
+   "/assets/editor.api-B8xKZlHV.js",
+   "/assets/archive-C2_n-X5V.js",
+   "/assets/file-box-D5I9uVXh.js",
+   "/assets/arrow-left-right-DqgWH-26.js",
+   "/assets/share-2-XqtgX-RW.js",
+   "/assets/trending-up-BT2-NV_s.js",
+   "/assets/user-check-BSgmmthx.js",
+   "/assets/slash-DHiTK5aB.js",
+   "/assets/arrow-up-right-KsyKSxDJ.js",
+   "/assets/ban-Bar84hEi.js",
+   "/assets/sticky-note-ByayK4i_.js",
+   "/assets/orbit-DqlsQvRl.js",
+   "/assets/panel-top-C5gvDy9C.js",
+   "/assets/webhook-DRj6zI-N.js",
+   "/assets/book-bookmark-D0tx0zwT.js",
+   "/assets/wifi-off-BVSTb5Em.js",
+   "/assets/feather-sguUiEQ3.js",
+   "/assets/bookmark-B2kASeOc.js",
+   "/assets/bot-vZs_EKG_.js",
+   "/assets/file-plus-corner-OdWmUJMJ.js",
+   "/assets/box-DaVriGht.js",
+   "/assets/calendar-clock-BKw8nX7Y.js",
+   "/assets/braces-Yt9jaG6Z.js",
+   "/assets/boxes-BO2mbyTz.js",
+   "/assets/brain-Dj4u9BhN.js",
+   "/assets/calendar-days-DyUbr-B5.js",
+   "/assets/sunrise-7NFsr70T.js",
+   "/assets/chart-column-Cce39v1V.js",
+   "/assets/tags-DIRA2Vyg.js",
+   "/assets/chevron-up-CECD1yI5.js",
+   "/assets/circle-play-CSrDjKpv.js",
+   "/assets/message-circle-B-NWvupm.js",
+   "/assets/circle-alert-_nluwIr0.js",
+   "/assets/circle-slash-CHhTW05T.js",
+   "/assets/circle-dot-CHl9fi-c.js",
+   "/assets/circle-question-mark-DwVOWwUC.js",
+   "/assets/circle-pause-CGNajvqM.js",
+   "/assets/circle-stop-CVowAuIP.js",
+   "/assets/circle-x-COOmjiD_.js",
+   "/assets/circle-Ci-MDeFd.js",
+   "/assets/text-wrap-DUs38VkU.js",
+   "/assets/folder-git-2-C43NReAm.js",
+   "/assets/cog-fcusiz9F.js",
+   "/assets/code-xml-CqUQR6be.js",
+   "/assets/compass-DAaCInUa.js",
+   "/assets/contrast-CnSbLqMo.js",
+   "/assets/corner-down-left-CBqjDQh7.js",
+   "/assets/corner-down-right-DFdvVWPT.js",
+   "/assets/cpu-BLPKbttf.js",
+   "/assets/copy-CtlXNOR1.js",
+   "/assets/folder-tree-Ct2V0t45.js",
+   "/assets/sliders-vertical-DTTQ4HAY.js",
+   "/assets/split-OOWIR33E.js",
+   "/assets/database-BEA-D33D.js",
+   "/assets/table-BdD0y1Ej.js",
+   "/assets/dollar-sign-XTip0MiD.js",
+   "/assets/ellipsis-C0LmoCdM.js",
+   "/assets/file-code-corner-CNQU_KNp.js",
+   "/assets/file-pen-CZLLUEPf.js",
+   "/assets/store-Bp_pTnX3.js",
+   "/assets/file-exclamation-point-pN_PP-D7.js",
+   "/assets/sparkle-DnokJdXI.js",
+   "/assets/file-jVSEhn_E.js",
+   "/assets/files-BC4IB58L.js",
+   "/assets/flask-conical-Ca8YdVeu.js",
+   "/assets/link-CadRoI0K.js",
+   "/assets/folder-open-DpLfchoi.js",
+   "/assets/folder-lock-itjBAvBr.js",
+   "/assets/folder-plus-Cta3b89j.js",
+   "/assets/folder-CdlqWl3c.js",
+   "/assets/git-merge-DOxhv5mZ.js",
+   "/assets/globe-DXWKLzSM.js",
+   "/assets/gavel-Cu6DfV1J.js",
+   "/assets/funnel-D_LbEG2C.js",
+   "/assets/gauge-DGEF9fp8.js",
+   "/assets/grip-vertical-vOCKkVwm.js",
+   "/assets/hand-tr3T0tQ_.js",
+   "/assets/graduation-cap-DZwqpFKo.js",
+   "/assets/panel-right-open-Bopttc8b.js",
+   "/assets/heart-pulse-Cpds8cxp.js",
+   "/assets/hash-CUFJ13AN.js",
+   "/assets/image-BTRe23F2.js",
+   "/assets/info-DjmdisZ2.js",
+   "/assets/key-round-D0WnwAej.js",
+   "/assets/smartphone-eepDPB-G.js",
+   "/assets/layers-B2lXIxKz.js",
+   "/assets/layout-grid-ndjlxwtU.js",
+   "/assets/list-plus-3-ooT5n9.js",
+   "/assets/list-todo-BYzUDldF.js",
+   "/assets/message-circle-question-mark-Cuiw4xVM.js",
+   "/assets/list-CQkAn62C.js",
+   "/assets/maximize-2-D0iPssAk.js",
+   "/assets/message-square-plus-Eo6qIT0t.js",
+   "/assets/PageTitle-BCEOrj2Q.js",
+   "/assets/minimize-2-CxXTF8VZ.js",
+   "/assets/minus-CT3KH-7f.js",
+   "/assets/octagon-alert-edDHEHn7.js",
+   "/assets/messages-square-LRSsFcxO.js",
+   "/assets/package-D_lHdINe.js",
+   "/assets/paperclip-CBx7NaGn.js",
+   "/assets/panel-right-close-CzNiGofK.js",
+   "/assets/panel-right-NEuPUI3X.js",
+   "/assets/palette-DPlV3s6k.js",
+   "/assets/pause-CaOHOQr3.js",
+   "/assets/pencil-line-CRyaoQBP.js",
+   "/assets/pin-RDf7-kwp.js",
+   "/assets/pin-off-C4S5h7pN.js",
+   "/assets/user-plus-DXmAHnxf.js",
+   "/assets/plug-SJFtyoMu.js",
+   "/assets/power-off-CA0YqS9p.js",
+   "/assets/repeat-CphqK7ul.js",
+   "/assets/rocket-ZNb8WUcB.js",
+   "/assets/rotate-ccw-clock-DUa1UInb.js",
+   "/assets/type-6JQwHKsC.js",
+   "/assets/rotate-cw-DycjWJuA.js",
+   "/assets/route-DGZ0QpjW.js",
+   "/assets/save-Cm1rropn.js",
+   "/assets/scale-BmXn1LOq.js",
+   "/assets/scroll-text-c4Cu3QBt.js",
+   "/assets/scissors-_NUL7AEE.js",
+   "/assets/server-BuXiwq6T.js",
+   "/assets/settings-2-iwz_cCpm.js",
+   "/assets/settings-RiRnNW9Y.js",
+   "/assets/shield-question-mark-Dsj5k5pD.js",
+   "/assets/shield-alert-Ce9n-ILs.js",
+   "/assets/shield-off-C4qwLnbf.js",
+   "/assets/sliders-horizontal-bto9Lt76.js",
+   "/assets/shield-x-Dj10XPab.js",
+   "/assets/shield-DUlaPRWt.js",
+   "/assets/terminal-CtlvhgXX.js",
+   "/assets/square-Dq1mP79E.js",
+   "/assets/telescope-_ib3dlrP.js",
+   "/assets/tag-CnBSDkK6.js",
+   "/assets/square-function-B22XOP4F.js",
+   "/assets/square-terminal-CG2uHJLD.js",
+   "/assets/thumbs-down-Q5fgYrec.js",
+   "/assets/user-6VsjzZgu.js",
+   "/assets/upload-Bj6TAFzH.js",
+   "/assets/user-round-BNcTVWlT.js",
+   "/assets/undo-2-Bo_6dMmV.js",
+   "/assets/volume-x-_QfyRGzJ.js",
+   "/assets/workflow-Dxk7gW3v.js",
+   "/assets/data-C0M2GG9q.js",
+   "/assets/wrench-CFLBogmE.js",
+   "/assets/wand-sparkles-C0tCgul3.js",
+   "/assets/appIcon-DWRav9IV.js",
+   "/assets/TextLink-DWNqAF5N.js",
+   "/assets/useMenuCursor-DxsgOetx.js",
+   "/assets/reportingWrite-Bfd9R82K.js",
+   "/assets/Segmented-DMLh8aIi.js",
+   "/assets/Modal-BWz3wFFe.js",
+   "/assets/approvalMeta-DXtg1CPN.js",
+   "/assets/Toggle--M63kfkx.js",
+   "/assets/katex-0lCm1UqL.js",
+   "/assets/widgetStyles-B40Ap6z0.js",
+   "/assets/agentMeta-DQ_dh7Br.js",
+   "/assets/QuietButton-CT8DxvM3.js",
+   "/assets/editor-B8GMDV7_.css",
+   "/assets/index-B9vOnY-y.css",
+   "/assets/Combobox-CjvCnRT5.js",
+   "/assets/lib-Du2jb7_Y.js",
+   "/assets/tailwindcss-CEFBKf7v.js",
+   "/assets/BuddyRigHarness-C6M1cm9T.js"
+  ],
+  "loaded": [
+   "/assets/index-B4XQ47l4.js",
+   "/assets/rolldown-runtime-COiEfhsA.js",
+   "/assets/react-B8SKf8RM.js",
+   "/assets/preload-helper-BLdHbfdN.js",
+   "/assets/jsx-runtime-DePvh3-m.js",
+   "/assets/theme-BjD3LF2p.js",
+   "/assets/loader-circle-D6ebn-QV.js",
+   "/assets/motion-Cjvb5aHE.js",
+   "/assets/use-combine-values-BVlFSfFn.js",
+   "/assets/errText-DgTRAvrO.js",
+   "/assets/dialog-DD7oVQCO.js",
+   "/assets/Surface-CUUldZOF.js",
+   "/assets/personality-RNkxQrmQ.js",
+   "/assets/triangle-alert-D2qTjOFC.js",
+   "/assets/target-tSlfmuTL.js",
+   "/assets/appSdk-ast0G_-y.js",
+   "/assets/activity-xKloc2B5.js",
+   "/assets/editor.api-B8xKZlHV.js",
+   "/assets/anchor-C415QKKw.js",
+   "/assets/file-box-D5I9uVXh.js",
+   "/assets/archive-C2_n-X5V.js",
+   "/assets/arrow-left-right-DqgWH-26.js",
+   "/assets/share-2-XqtgX-RW.js",
+   "/assets/arrow-up-right-KsyKSxDJ.js",
+   "/assets/slash-DHiTK5aB.js",
+   "/assets/trending-up-BT2-NV_s.js",
+   "/assets/ban-Bar84hEi.js",
+   "/assets/user-check-BSgmmthx.js",
+   "/assets/sticky-note-ByayK4i_.js",
+   "/assets/webhook-DRj6zI-N.js",
+   "/assets/book-bookmark-D0tx0zwT.js",
+   "/assets/orbit-DqlsQvRl.js",
+   "/assets/panel-top-C5gvDy9C.js",
+   "/assets/wifi-off-BVSTb5Em.js",
+   "/assets/feather-sguUiEQ3.js",
+   "/assets/file-plus-corner-OdWmUJMJ.js",
+   "/assets/bot-vZs_EKG_.js",
+   "/assets/bookmark-B2kASeOc.js",
+   "/assets/boxes-BO2mbyTz.js",
+   "/assets/box-DaVriGht.js",
+   "/assets/calendar-days-DyUbr-B5.js",
+   "/assets/braces-Yt9jaG6Z.js",
+   "/assets/brain-Dj4u9BhN.js",
+   "/assets/calendar-clock-BKw8nX7Y.js",
+   "/assets/sunrise-7NFsr70T.js",
+   "/assets/chart-column-Cce39v1V.js",
+   "/assets/message-circle-B-NWvupm.js",
+   "/assets/circle-alert-_nluwIr0.js",
+   "/assets/tags-DIRA2Vyg.js",
+   "/assets/chevron-up-CECD1yI5.js",
+   "/assets/circle-play-CSrDjKpv.js",
+   "/assets/circle-slash-CHhTW05T.js",
+   "/assets/circle-dot-CHl9fi-c.js",
+   "/assets/circle-question-mark-DwVOWwUC.js",
+   "/assets/circle-stop-CVowAuIP.js",
+   "/assets/circle-pause-CGNajvqM.js",
+   "/assets/circle-x-COOmjiD_.js",
+   "/assets/circle-Ci-MDeFd.js",
+   "/assets/code-xml-CqUQR6be.js",
+   "/assets/cog-fcusiz9F.js",
+   "/assets/folder-git-2-C43NReAm.js",
+   "/assets/text-wrap-DUs38VkU.js",
+   "/assets/compass-DAaCInUa.js",
+   "/assets/contrast-CnSbLqMo.js",
+   "/assets/copy-CtlXNOR1.js",
+   "/assets/corner-down-left-CBqjDQh7.js",
+   "/assets/corner-down-right-DFdvVWPT.js",
+   "/assets/folder-tree-Ct2V0t45.js",
+   "/assets/cpu-BLPKbttf.js",
+   "/assets/sliders-vertical-DTTQ4HAY.js",
+   "/assets/dollar-sign-XTip0MiD.js",
+   "/assets/database-BEA-D33D.js",
+   "/assets/ellipsis-C0LmoCdM.js",
+   "/assets/table-BdD0y1Ej.js",
+   "/assets/split-OOWIR33E.js",
+   "/assets/file-code-corner-CNQU_KNp.js",
+   "/assets/file-exclamation-point-pN_PP-D7.js",
+   "/assets/file-pen-CZLLUEPf.js",
+   "/assets/sparkle-DnokJdXI.js",
+   "/assets/store-Bp_pTnX3.js",
+   "/assets/file-jVSEhn_E.js",
+   "/assets/files-BC4IB58L.js",
+   "/assets/link-CadRoI0K.js",
+   "/assets/folder-lock-itjBAvBr.js",
+   "/assets/flask-conical-Ca8YdVeu.js",
+   "/assets/folder-CdlqWl3c.js",
+   "/assets/folder-plus-Cta3b89j.js",
+   "/assets/folder-open-DpLfchoi.js",
+   "/assets/funnel-D_LbEG2C.js",
+   "/assets/gauge-DGEF9fp8.js",
+   "/assets/gavel-Cu6DfV1J.js",
+   "/assets/git-merge-DOxhv5mZ.js",
+   "/assets/graduation-cap-DZwqpFKo.js",
+   "/assets/globe-DXWKLzSM.js",
+   "/assets/grip-vertical-vOCKkVwm.js",
+   "/assets/hand-tr3T0tQ_.js",
+   "/assets/hash-CUFJ13AN.js",
+   "/assets/panel-right-open-Bopttc8b.js",
+   "/assets/heart-pulse-Cpds8cxp.js",
+   "/assets/image-BTRe23F2.js",
+   "/assets/info-DjmdisZ2.js",
+   "/assets/key-round-D0WnwAej.js",
+   "/assets/layers-B2lXIxKz.js",
+   "/assets/smartphone-eepDPB-G.js",
+   "/assets/layout-grid-ndjlxwtU.js",
+   "/assets/list-plus-3-ooT5n9.js",
+   "/assets/maximize-2-D0iPssAk.js",
+   "/assets/message-circle-question-mark-Cuiw4xVM.js",
+   "/assets/list-CQkAn62C.js",
+   "/assets/list-todo-BYzUDldF.js",
+   "/assets/message-square-plus-Eo6qIT0t.js",
+   "/assets/messages-square-LRSsFcxO.js",
+   "/assets/minimize-2-CxXTF8VZ.js",
+   "/assets/minus-CT3KH-7f.js",
+   "/assets/octagon-alert-edDHEHn7.js",
+   "/assets/PageTitle-BCEOrj2Q.js",
+   "/assets/palette-DPlV3s6k.js",
+   "/assets/package-D_lHdINe.js",
+   "/assets/panel-right-NEuPUI3X.js",
+   "/assets/panel-right-close-CzNiGofK.js",
+   "/assets/pause-CaOHOQr3.js",
+   "/assets/paperclip-CBx7NaGn.js",
+   "/assets/pencil-line-CRyaoQBP.js",
+   "/assets/pin-RDf7-kwp.js",
+   "/assets/pin-off-C4S5h7pN.js",
+   "/assets/plug-SJFtyoMu.js",
+   "/assets/user-plus-DXmAHnxf.js",
+   "/assets/repeat-CphqK7ul.js",
+   "/assets/power-off-CA0YqS9p.js",
+   "/assets/rocket-ZNb8WUcB.js",
+   "/assets/rotate-ccw-clock-DUa1UInb.js",
+   "/assets/route-DGZ0QpjW.js",
+   "/assets/type-6JQwHKsC.js",
+   "/assets/save-Cm1rropn.js",
+   "/assets/rotate-cw-DycjWJuA.js",
+   "/assets/scale-BmXn1LOq.js",
+   "/assets/scissors-_NUL7AEE.js",
+   "/assets/scroll-text-c4Cu3QBt.js",
+   "/assets/server-BuXiwq6T.js",
+   "/assets/settings-RiRnNW9Y.js",
+   "/assets/shield-alert-Ce9n-ILs.js",
+   "/assets/settings-2-iwz_cCpm.js",
+   "/assets/shield-off-C4qwLnbf.js",
+   "/assets/shield-x-Dj10XPab.js",
+   "/assets/shield-DUlaPRWt.js",
+   "/assets/shield-question-mark-Dsj5k5pD.js",
+   "/assets/sliders-horizontal-bto9Lt76.js",
+   "/assets/terminal-CtlvhgXX.js",
+   "/assets/square-function-B22XOP4F.js",
+   "/assets/square-terminal-CG2uHJLD.js",
+   "/assets/square-Dq1mP79E.js",
+   "/assets/tag-CnBSDkK6.js",
+   "/assets/telescope-_ib3dlrP.js",
+   "/assets/thumbs-down-Q5fgYrec.js",
+   "/assets/undo-2-Bo_6dMmV.js",
+   "/assets/upload-Bj6TAFzH.js",
+   "/assets/user-6VsjzZgu.js",
+   "/assets/volume-x-_QfyRGzJ.js",
+   "/assets/user-round-BNcTVWlT.js",
+   "/assets/wand-sparkles-C0tCgul3.js",
+   "/assets/workflow-Dxk7gW3v.js",
+   "/assets/wrench-CFLBogmE.js",
+   "/assets/data-C0M2GG9q.js",
+   "/assets/appIcon-DWRav9IV.js",
+   "/assets/Segmented-DMLh8aIi.js",
+   "/assets/TextLink-DWNqAF5N.js",
+   "/assets/useMenuCursor-DxsgOetx.js",
+   "/assets/approvalMeta-DXtg1CPN.js",
+   "/assets/reportingWrite-Bfd9R82K.js",
+   "/assets/Modal-BWz3wFFe.js",
+   "/assets/agentMeta-DQ_dh7Br.js",
+   "/assets/katex-0lCm1UqL.js",
+   "/assets/widgetStyles-B40Ap6z0.js",
+   "/assets/Toggle--M63kfkx.js",
+   "/assets/QuietButton-CT8DxvM3.js",
+   "/assets/editor-B8GMDV7_.css",
+   "/assets/Combobox-CjvCnRT5.js",
+   "/assets/index-B9vOnY-y.css",
+   "/assets/tailwindcss-CEFBKf7v.js",
+   "/assets/lib-Du2jb7_Y.js",
+   "/assets/BuddyRigHarness-C6M1cm9T.js",
+   "/assets/CandidateLayered-BOGScZsg.js",
+   "/assets/usePose-DQ7obWyu.js"
+  ]
+ },
+ "harness": {
+  "rows": [
+   {
+    "t": 1,
+    "renderer": {
+     "cpu": 0.03968095712861511,
+     "reportedCpu": 0.002204811963331872,
+     "idleWakeups": 0,
+     "workingSetKb": 165392
+    },
+    "gpu": {
+     "cpu": 0.23070787637088563,
+     "reportedCpu": 0.012818919084811165,
+     "idleWakeups": 31,
+     "workingSetKb": 70288
+    },
+    "browser": {
+     "cpu": 0.17736789631106986,
+     "reportedCpu": 0.00985511813012678,
+     "idleWakeups": 4,
+     "workingSetKb": 153680
+    },
+    "load": [
+     11.3623046875,
+     15.2041015625,
+     17.7939453125
+    ]
+   },
+   {
+    "t": 2,
+    "renderer": {
+     "cpu": 0.020239282153545788,
+     "reportedCpu": 0.0011249653643668608,
+     "idleWakeups": 3,
+     "workingSetKb": 165440
+    },
+    "gpu": {
+     "cpu": 0.06181455633100793,
+     "reportedCpu": 0.0034358445255968754,
+     "idleWakeups": 2,
+     "workingSetKb": 70320
+    },
+    "browser": {
+     "cpu": 0.2458624127617117,
+     "reportedCpu": 0.013665685463800398,
+     "idleWakeups": 7,
+     "workingSetKb": 153632
+    },
+    "load": [
+     11.3623046875,
+     15.2041015625,
+     17.7939453125
+    ]
+   },
+   {
+    "t": 3,
+    "renderer": {
+     "cpu": 0.016367265469056085,
+     "reportedCpu": 0.0009089967845901545,
+     "idleWakeups": 2,
+     "workingSetKb": 165152
+    },
+    "gpu": {
+     "cpu": 0.005489021956087773,
+     "reportedCpu": 0.000304851653088574,
+     "idleWakeups": 1,
+     "workingSetKb": 70000
+    },
+    "browser": {
+     "cpu": 0.04540918163673041,
+     "reportedCpu": 0.0025219696816010505,
+     "idleWakeups": 2,
+     "workingSetKb": 153184
+    },
+    "load": [
+     11.3623046875,
+     15.2041015625,
+     17.7939453125
+    ]
+   },
+   {
+    "t": 4,
+    "renderer": {
+     "cpu": 0.005782652043868644,
+     "reportedCpu": 0.0003214231642359317,
+     "idleWakeups": 1,
+     "workingSetKb": 165152
+    },
+    "gpu": {
+     "cpu": 0.0036889332003997256,
+     "reportedCpu": 0.0002050456071306217,
+     "idleWakeups": 1,
+     "workingSetKb": 70016
+    },
+    "browser": {
+     "cpu": 0.05373878364904848,
+     "reportedCpu": 0.002986887618768959,
+     "idleWakeups": 2,
+     "workingSetKb": 153184
+    },
+    "load": [
+     11.3623046875,
+     15.2041015625,
+     17.7939453125
+    ]
+   },
+   {
+    "t": 5,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 140416
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 63104
+    },
+    "browser": {
+     "cpu": 0.1519960079840316,
+     "reportedCpu": 0.008444601914368521,
+     "idleWakeups": 2,
+     "workingSetKb": 126912
+    },
+    "load": [
+     11.3623046875,
+     15.2041015625,
+     17.7939453125
+    ]
+   },
+   {
+    "t": 6,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 91376
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 62544
+    },
+    "browser": {
+     "cpu": 0.3720837487537401,
+     "reportedCpu": 0.020665426741062202,
+     "idleWakeups": 4,
+     "workingSetKb": 126576
+    },
+    "load": [
+     11.7333984375,
+     15.21728515625,
+     17.783203125
+    ]
+   },
+   {
+    "t": 7,
+    "renderer": {
+     "cpu": 0.0933200398803637,
+     "reportedCpu": 0.005184384633483946,
+     "idleWakeups": 6,
+     "workingSetKb": 93152
+    },
+    "gpu": {
+     "cpu": 0.007577268195413035,
+     "reportedCpu": 0.0004209509503521587,
+     "idleWakeups": 1,
+     "workingSetKb": 59488
+    },
+    "browser": {
+     "cpu": 0.2586241276171471,
+     "reportedCpu": 0.014367262226794932,
+     "idleWakeups": 5,
+     "workingSetKb": 125936
+    },
+    "load": [
+     11.7333984375,
+     15.21728515625,
+     17.783203125
+    ]
+   },
+   {
+    "t": 8,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 92592
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59248
+    },
+    "browser": {
+     "cpu": 0.16181455633101108,
+     "reportedCpu": 0.008990235374665152,
+     "idleWakeups": 4,
+     "workingSetKb": 126640
+    },
+    "load": [
+     11.7333984375,
+     15.21728515625,
+     17.783203125
+    ]
+   },
+   {
+    "t": 9,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 92592
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59248
+    },
+    "browser": {
+     "cpu": 0.13076923076923125,
+     "reportedCpu": 0.007261866800165186,
+     "idleWakeups": 3,
+     "workingSetKb": 125952
+    },
+    "load": [
+     11.7333984375,
+     15.21728515625,
+     17.783203125
+    ]
+   },
+   {
+    "t": 10,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 92560
+    },
+    "gpu": {
+     "cpu": 0.014570858283433855,
+     "reportedCpu": 0.000809812172386603,
+     "idleWakeups": 6,
+     "workingSetKb": 59456
+    },
+    "browser": {
+     "cpu": 0.0975049900199551,
+     "reportedCpu": 0.005419393975297992,
+     "idleWakeups": 2,
+     "workingSetKb": 125744
+    },
+    "load": [
+     11.7333984375,
+     15.21728515625,
+     17.783203125
+    ]
+   }
+  ],
+  "callbacks": 0,
+  "frames": 0
+ },
+ "rest": {
+  "rows": [
+   {
+    "t": 1,
+    "renderer": {
+     "cpu": 0.18904382470119077,
+     "reportedCpu": 0.010497875867097998,
+     "idleWakeups": 3,
+     "workingSetKb": 104208
+    },
+    "gpu": {
+     "cpu": 0.07370517928287036,
+     "reportedCpu": 0.00409336229221208,
+     "idleWakeups": 0,
+     "workingSetKb": 64688
+    },
+    "browser": {
+     "cpu": 0.16225099601593543,
+     "reportedCpu": 0.009012256669069935,
+     "idleWakeups": 3,
+     "workingSetKb": 130880
+    },
+    "load": [
+     10.91845703125,
+     14.92919921875,
+     17.65087890625
+    ]
+   },
+   {
+    "t": 2,
+    "renderer": {
+     "cpu": 0.04630738522954291,
+     "reportedCpu": 0.0025743513161759473,
+     "idleWakeups": 2,
+     "workingSetKb": 104448
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 64144
+    },
+    "browser": {
+     "cpu": 0.1455089820359241,
+     "reportedCpu": 0.008089532145403847,
+     "idleWakeups": 3,
+     "workingSetKb": 131120
+    },
+    "load": [
+     10.91845703125,
+     14.92919921875,
+     17.65087890625
+    ]
+   },
+   {
+    "t": 3,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 97376
+    },
+    "gpu": {
+     "cpu": 0.00588235294117682,
+     "reportedCpu": 0.00032681889115114034,
+     "idleWakeups": 1,
+     "workingSetKb": 61120
+    },
+    "browser": {
+     "cpu": 0.1262213359920229,
+     "reportedCpu": 0.007012869779317286,
+     "idleWakeups": 4,
+     "workingSetKb": 129104
+    },
+    "load": [
+     10.91845703125,
+     14.92919921875,
+     17.65087890625
+    ]
+   },
+   {
+    "t": 4,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 96944
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 61120
+    },
+    "browser": {
+     "cpu": 0.06307385229541686,
+     "reportedCpu": 0.0035017998253754376,
+     "idleWakeups": 2,
+     "workingSetKb": 128592
+    },
+    "load": [
+     10.91845703125,
+     14.92919921875,
+     17.65087890625
+    ]
+   },
+   {
+    "t": 5,
+    "renderer": {
+     "cpu": 0.0350947158524335,
+     "reportedCpu": 0.0019504823509607068,
+     "idleWakeups": 1,
+     "workingSetKb": 97504
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 61072
+    },
+    "browser": {
+     "cpu": 0.08763708873379494,
+     "reportedCpu": 0.004871257486025476,
+     "idleWakeups": 4,
+     "workingSetKb": 129216
+    },
+    "load": [
+     10.5244140625,
+     14.78076171875,
+     17.58251953125
+    ]
+   },
+   {
+    "t": 6,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 97504
+    },
+    "gpu": {
+     "cpu": 0.034431137724549324,
+     "reportedCpu": 0.0019115990176708211,
+     "idleWakeups": 2,
+     "workingSetKb": 61536
+    },
+    "browser": {
+     "cpu": 0.09101796407185866,
+     "reportedCpu": 0.0050534619705376515,
+     "idleWakeups": 4,
+     "workingSetKb": 129280
+    },
+    "load": [
+     10.5244140625,
+     14.78076171875,
+     17.58251953125
+    ]
+   },
+   {
+    "t": 7,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 97504
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 61536
+    },
+    "browser": {
+     "cpu": 0.0704885343968109,
+     "reportedCpu": 0.003917975004316977,
+     "idleWakeups": 2,
+     "workingSetKb": 129312
+    },
+    "load": [
+     10.5244140625,
+     14.78076171875,
+     17.58251953125
+    ]
+   },
+   {
+    "t": 8,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 97504
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 61536
+    },
+    "browser": {
+     "cpu": 0.041516966067861476,
+     "reportedCpu": 0.0023055432242246087,
+     "idleWakeups": 2,
+     "workingSetKb": 129312
+    },
+    "load": [
+     10.5244140625,
+     14.78076171875,
+     17.58251953125
+    ]
+   },
+   {
+    "t": 9,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 97488
+    },
+    "gpu": {
+     "cpu": 0.004386839481556955,
+     "reportedCpu": 0.00024384166784154017,
+     "idleWakeups": 1,
+     "workingSetKb": 61520
+    },
+    "browser": {
+     "cpu": 0.03968095712861511,
+     "reportedCpu": 0.0022058105483633936,
+     "idleWakeups": 2,
+     "workingSetKb": 129376
+    },
+    "load": [
+     10.5244140625,
+     14.78076171875,
+     17.58251953125
+    ]
+   },
+   {
+    "t": 10,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 96928
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 61056
+    },
+    "browser": {
+     "cpu": 0.06147704590817863,
+     "reportedCpu": 0.0034136880022166806,
+     "idleWakeups": 3,
+     "workingSetKb": 128864
+    },
+    "load": [
+     10.00146484375,
+     14.6015625,
+     17.5029296875
+    ]
+   },
+   {
+    "t": 11,
+    "renderer": {
+     "cpu": 7.683916083916083,
+     "reportedCpu": 0.4268650371472922,
+     "idleWakeups": 10,
+     "workingSetKb": 138656
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59808
+    },
+    "browser": {
+     "cpu": 1.1002997002997084,
+     "reportedCpu": 0.06112861607344048,
+     "idleWakeups": 15,
+     "workingSetKb": 135904
+    },
+    "load": [
+     10.00146484375,
+     14.6015625,
+     17.5029296875
+    ]
+   },
+   {
+    "t": 12,
+    "renderer": {
+     "cpu": 5.255444555444563,
+     "reportedCpu": 0.2919965622257346,
+     "idleWakeups": 2,
+     "workingSetKb": 135392
+    },
+    "gpu": {
+     "cpu": 0.007392607392606469,
+     "reportedCpu": 0.0004107365194054134,
+     "idleWakeups": 1,
+     "workingSetKb": 59952
+    },
+    "browser": {
+     "cpu": 0.7906093906093883,
+     "reportedCpu": 0.04392169085523091,
+     "idleWakeups": 9,
+     "workingSetKb": 133584
+    },
+    "load": [
+     10.00146484375,
+     14.6015625,
+     17.5029296875
+    ]
+   },
+   {
+    "t": 13,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 122016
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59808
+    },
+    "browser": {
+     "cpu": 0.0473526473526448,
+     "reportedCpu": 0.0026319331449002462,
+     "idleWakeups": 2,
+     "workingSetKb": 128768
+    },
+    "load": [
+     10.00146484375,
+     14.6015625,
+     17.5029296875
+    ]
+   },
+   {
+    "t": 14,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 119936
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59808
+    },
+    "browser": {
+     "cpu": 0.06273726273725894,
+     "reportedCpu": 0.0034857691255215473,
+     "idleWakeups": 2,
+     "workingSetKb": 128768
+    },
+    "load": [
+     10.00146484375,
+     14.6015625,
+     17.5029296875
+    ]
+   },
+   {
+    "t": 15,
+    "renderer": {
+     "cpu": 0.04605394605395052,
+     "reportedCpu": 0.0025571041289410607,
+     "idleWakeups": 0,
+     "workingSetKb": 120720
+    },
+    "gpu": {
+     "cpu": 0.006693306693307843,
+     "reportedCpu": 0.000371646912801206,
+     "idleWakeups": 1,
+     "workingSetKb": 59936
+    },
+    "browser": {
+     "cpu": 0.08111888111888461,
+     "reportedCpu": 0.004504287116130174,
+     "idleWakeups": 3,
+     "workingSetKb": 129280
+    },
+    "load": [
+     9.7607421875,
+     14.47509765625,
+     17.44091796875
+    ]
+   },
+   {
+    "t": 16,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 120720
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59936
+    },
+    "browser": {
+     "cpu": 0.066467065868269,
+     "reportedCpu": 0.0036942443672757846,
+     "idleWakeups": 3,
+     "workingSetKb": 129296
+    },
+    "load": [
+     9.7607421875,
+     14.47509765625,
+     17.44091796875
+    ]
+   },
+   {
+    "t": 17,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 119936
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59808
+    },
+    "browser": {
+     "cpu": 0.04485514485513704,
+     "reportedCpu": 0.0024905740923050024,
+     "idleWakeups": 2,
+     "workingSetKb": 128704
+    },
+    "load": [
+     9.7607421875,
+     14.47509765625,
+     17.44091796875
+    ]
+   },
+   {
+    "t": 18,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 119936
+    },
+    "gpu": {
+     "cpu": 0.042714570858281835,
+     "reportedCpu": 0.0023743895239271336,
+     "idleWakeups": 1,
+     "workingSetKb": 60960
+    },
+    "browser": {
+     "cpu": 0.04211576846307719,
+     "reportedCpu": 0.0023411247295779033,
+     "idleWakeups": 2,
+     "workingSetKb": 128720
+    },
+    "load": [
+     9.7607421875,
+     14.47509765625,
+     17.44091796875
+    ]
+   },
+   {
+    "t": 19,
+    "renderer": {
+     "cpu": 0.009090909090915412,
+     "reportedCpu": 0.0005047897894449676,
+     "idleWakeups": 1,
+     "workingSetKb": 120080
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59984
+    },
+    "browser": {
+     "cpu": 0.05114885114884685,
+     "reportedCpu": 0.0028401359581958613,
+     "idleWakeups": 2,
+     "workingSetKb": 128720
+    },
+    "load": [
+     9.7607421875,
+     14.47509765625,
+     17.44091796875
+    ]
+   },
+   {
+    "t": 20,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 120080
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59952
+    },
+    "browser": {
+     "cpu": 0.06836327345309848,
+     "reportedCpu": 0.003799241216653478,
+     "idleWakeups": 2,
+     "workingSetKb": 128672
+    },
+    "load": [
+     9.29931640625,
+     14.30078125,
+     17.36181640625
+    ]
+   },
+   {
+    "t": 21,
+    "renderer": {
+     "cpu": 0.06563436563435641,
+     "reportedCpu": 0.0036444822538676445,
+     "idleWakeups": 2,
+     "workingSetKb": 95600
+    },
+    "gpu": {
+     "cpu": 0.002897102897103022,
+     "reportedCpu": 0.00016089358298691282,
+     "idleWakeups": 1,
+     "workingSetKb": 59968
+    },
+    "browser": {
+     "cpu": 0.0848151848151837,
+     "reportedCpu": 0.004710067861592576,
+     "idleWakeups": 3,
+     "workingSetKb": 126512
+    },
+    "load": [
+     9.29931640625,
+     14.30078125,
+     17.36181640625
+    ]
+   },
+   {
+    "t": 22,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 94256
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59856
+    },
+    "browser": {
+     "cpu": 0.0752247752247756,
+     "reportedCpu": 0.004179429745950616,
+     "idleWakeups": 2,
+     "workingSetKb": 126240
+    },
+    "load": [
+     9.29931640625,
+     14.30078125,
+     17.36181640625
+    ]
+   },
+   {
+    "t": 23,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 94256
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59728
+    },
+    "browser": {
+     "cpu": 0.06536926147704203,
+     "reportedCpu": 0.003634001157332277,
+     "idleWakeups": 2,
+     "workingSetKb": 126144
+    },
+    "load": [
+     9.29931640625,
+     14.30078125,
+     17.36181640625
+    ]
+   },
+   {
+    "t": 24,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 94256
+    },
+    "gpu": {
+     "cpu": 0.08721278721278848,
+     "reportedCpu": 0.004844332131406255,
+     "idleWakeups": 2,
+     "workingSetKb": 59936
+    },
+    "browser": {
+     "cpu": 0.06843156843157311,
+     "reportedCpu": 0.003801127242318255,
+     "idleWakeups": 2,
+     "workingSetKb": 126032
+    },
+    "load": [
+     9.29931640625,
+     14.30078125,
+     17.36181640625
+    ]
+   },
+   {
+    "t": 25,
+    "renderer": {
+     "cpu": 2.284015984015992,
+     "reportedCpu": 0.12681756309261127,
+     "idleWakeups": 3,
+     "workingSetKb": 118576
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59936
+    },
+    "browser": {
+     "cpu": 1.7308691308691264,
+     "reportedCpu": 0.09610390359568158,
+     "idleWakeups": 4,
+     "workingSetKb": 138768
+    },
+    "load": [
+     10.55615234375,
+     14.47802734375,
+     17.40625
+    ]
+   },
+   {
+    "t": 26,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 118576
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59744
+    },
+    "browser": {
+     "cpu": 0.06407185628742829,
+     "reportedCpu": 0.003561431362563698,
+     "idleWakeups": 3,
+     "workingSetKb": 138800
+    },
+    "load": [
+     10.55615234375,
+     14.47802734375,
+     17.40625
+    ]
+   },
+   {
+    "t": 27,
+    "renderer": {
+     "cpu": 0.013486513486513113,
+     "reportedCpu": 0.0007489275357687791,
+     "idleWakeups": 1,
+     "workingSetKb": 116256
+    },
+    "gpu": {
+     "cpu": 0.005994005994003671,
+     "reportedCpu": 0.00033286133595894355,
+     "idleWakeups": 1,
+     "workingSetKb": 59936
+    },
+    "browser": {
+     "cpu": 0.04135864135864391,
+     "reportedCpu": 0.0022967363376641793,
+     "idleWakeups": 2,
+     "workingSetKb": 136160
+    },
+    "load": [
+     10.55615234375,
+     14.47802734375,
+     17.40625
+    ]
+   },
+   {
+    "t": 28,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 98144
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59728
+    },
+    "browser": {
+     "cpu": 0.06353646353646053,
+     "reportedCpu": 0.0035291125147656737,
+     "idleWakeups": 2,
+     "workingSetKb": 128000
+    },
+    "load": [
+     10.55615234375,
+     14.47802734375,
+     17.40625
+    ]
+   },
+   {
+    "t": 29,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 98144
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59728
+    },
+    "browser": {
+     "cpu": 0.057185628742519534,
+     "reportedCpu": 0.0031784036293042825,
+     "idleWakeups": 2,
+     "workingSetKb": 127840
+    },
+    "load": [
+     10.55615234375,
+     14.47802734375,
+     17.40625
+    ]
+   },
+   {
+    "t": 30,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 97424
+    },
+    "gpu": {
+     "cpu": 0.03796203796203989,
+     "reportedCpu": 0.0021079218253892973,
+     "idleWakeups": 6,
+     "workingSetKb": 59936
+    },
+    "browser": {
+     "cpu": 0.046553446553443206,
+     "reportedCpu": 0.0025851301097093715,
+     "idleWakeups": 2,
+     "workingSetKb": 127680
+    },
+    "load": [
+     10.91162109375,
+     14.486328125,
+     17.39208984375
+    ]
+   },
+   {
+    "t": 31,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 97424
+    },
+    "gpu": {
+     "cpu": 0.018063872255487695,
+     "reportedCpu": 0.0010040945979155882,
+     "idleWakeups": 1,
+     "workingSetKb": 60512
+    },
+    "browser": {
+     "cpu": 0.06996007984031453,
+     "reportedCpu": 0.003888580465103069,
+     "idleWakeups": 3,
+     "workingSetKb": 127968
+    },
+    "load": [
+     10.91162109375,
+     14.486328125,
+     17.39208984375
+    ]
+   },
+   {
+    "t": 32,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 97424
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 60464
+    },
+    "browser": {
+     "cpu": 0.039960039960046656,
+     "reportedCpu": 0.0022203349375253256,
+     "idleWakeups": 2,
+     "workingSetKb": 127968
+    },
+    "load": [
+     10.91162109375,
+     14.486328125,
+     17.39208984375
+    ]
+   },
+   {
+    "t": 33,
+    "renderer": {
+     "cpu": 0.019280719280708066,
+     "reportedCpu": 0.001070637678458104,
+     "idleWakeups": 1,
+     "workingSetKb": 98000
+    },
+    "gpu": {
+     "cpu": 0.0037962037962048206,
+     "reportedCpu": 0.00021080060182462345,
+     "idleWakeups": 1,
+     "workingSetKb": 60016
+    },
+    "browser": {
+     "cpu": 0.040359640359636365,
+     "reportedCpu": 0.002241252900314397,
+     "idleWakeups": 2,
+     "workingSetKb": 127952
+    },
+    "load": [
+     10.91162109375,
+     14.486328125,
+     17.39208984375
+    ]
+   },
+   {
+    "t": 34,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 93904
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59888
+    },
+    "browser": {
+     "cpu": 0.09811320754716873,
+     "reportedCpu": 0.005452325593459152,
+     "idleWakeups": 2,
+     "workingSetKb": 125792
+    },
+    "load": [
+     10.91162109375,
+     14.486328125,
+     17.39208984375
+    ]
+   },
+   {
+    "t": 35,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 93904
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59888
+    },
+    "browser": {
+     "cpu": 0.14561752988048549,
+     "reportedCpu": 0.008086157957730744,
+     "idleWakeups": 2,
+     "workingSetKb": 125936
+    },
+    "load": [
+     11.79931640625,
+     14.61083984375,
+     17.4189453125
+    ]
+   },
+   {
+    "t": 36,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 93904
+    },
+    "gpu": {
+     "cpu": 0.0035928143712583077,
+     "reportedCpu": 0.00019957669782391546,
+     "idleWakeups": 1,
+     "workingSetKb": 59936
+    },
+    "browser": {
+     "cpu": 0.14111776447104943,
+     "reportedCpu": 0.007838991765954095,
+     "idleWakeups": 3,
+     "workingSetKb": 125696
+    },
+    "load": [
+     11.79931640625,
+     14.61083984375,
+     17.4189453125
+    ]
+   },
+   {
+    "t": 37,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 93904
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59728
+    },
+    "browser": {
+     "cpu": 0.1690618762475134,
+     "reportedCpu": 0.009394726707732825,
+     "idleWakeups": 2,
+     "workingSetKb": 126672
+    },
+    "load": [
+     11.79931640625,
+     14.61083984375,
+     17.4189453125
+    ]
+   },
+   {
+    "t": 38,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 93904
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59728
+    },
+    "browser": {
+     "cpu": 0.18444666001994203,
+     "reportedCpu": 0.010251482724589207,
+     "idleWakeups": 2,
+     "workingSetKb": 126448
+    },
+    "load": [
+     11.79931640625,
+     14.61083984375,
+     17.4189453125
+    ]
+   },
+   {
+    "t": 39,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 93904
+    },
+    "gpu": {
+     "cpu": 0.007884231536925723,
+     "reportedCpu": 0.0004381147401430561,
+     "idleWakeups": 1,
+     "workingSetKb": 59952
+    },
+    "browser": {
+     "cpu": 0.09131736526946099,
+     "reportedCpu": 0.005073794599486299,
+     "idleWakeups": 2,
+     "workingSetKb": 127280
+    },
+    "load": [
+     11.79931640625,
+     14.61083984375,
+     17.4189453125
+    ]
+   },
+   {
+    "t": 40,
+    "renderer": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 93904
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59952
+    },
+    "browser": {
+     "cpu": 0.0788211788211717,
+     "reportedCpu": 0.004378788151232354,
+     "idleWakeups": 2,
+     "workingSetKb": 127568
+    },
+    "load": [
+     11.09423828125,
+     14.41796875,
+     17.333984375
+    ]
+   },
+   {
+    "t": 41,
+    "renderer": {
+     "cpu": 0.4023976023975945,
+     "reportedCpu": 0.02234372593944606,
+     "idleWakeups": 2,
+     "workingSetKb": 102032
+    },
+    "gpu": {
+     "cpu": 0.14035964035963933,
+     "reportedCpu": 0.007793179985738203,
+     "idleWakeups": 1,
+     "workingSetKb": 64352
+    },
+    "browser": {
+     "cpu": 0.681418581418578,
+     "reportedCpu": 0.03782945344342863,
+     "idleWakeups": 16,
+     "workingSetKb": 135456
+    },
+    "load": [
+     11.09423828125,
+     14.41796875,
+     17.333984375
+    ]
+   },
+   {
+    "t": 42,
+    "renderer": {
+     "cpu": 0.06663336663338615,
+     "reportedCpu": 0.003703781444243763,
+     "idleWakeups": 2,
+     "workingSetKb": 102416
+    },
+    "gpu": {
+     "cpu": 0.09120879120879094,
+     "reportedCpu": 0.005069814060543464,
+     "idleWakeups": 6,
+     "workingSetKb": 64512
+    },
+    "browser": {
+     "cpu": 0.09490509490509555,
+     "reportedCpu": 0.005275071666013113,
+     "idleWakeups": 6,
+     "workingSetKb": 135568
+    },
+    "load": [
+     11.09423828125,
+     14.41796875,
+     17.333984375
+    ]
+   },
+   {
+    "t": 43,
+    "renderer": {
+     "cpu": 0.005694305694303072,
+     "reportedCpu": 0.00031618732667942066,
+     "idleWakeups": 1,
+     "workingSetKb": 96336
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 61568
+    },
+    "browser": {
+     "cpu": 0.09610389610389795,
+     "reportedCpu": 0.005336439784767294,
+     "idleWakeups": 3,
+     "workingSetKb": 131312
+    },
+    "load": [
+     11.09423828125,
+     14.41796875,
+     17.333984375
+    ]
+   },
+   {
+    "t": 44,
+    "renderer": {
+     "cpu": 0.0057884231536817835,
+     "reportedCpu": 0.00032172451439844784,
+     "idleWakeups": 1,
+     "workingSetKb": 96240
+    },
+    "gpu": {
+     "cpu": 0.004790419161675897,
+     "reportedCpu": 0.00026625689730171934,
+     "idleWakeups": 1,
+     "workingSetKb": 61648
+    },
+    "browser": {
+     "cpu": 0.05219560878244024,
+     "reportedCpu": 0.002901142917178527,
+     "idleWakeups": 2,
+     "workingSetKb": 130752
+    },
+    "load": [
+     11.09423828125,
+     14.41796875,
+     17.333984375
+    ]
+   },
+   {
+    "t": 45,
+    "renderer": {
+     "cpu": 0.00559440559441119,
+     "reportedCpu": 0.00031091865246523514,
+     "idleWakeups": 1,
+     "workingSetKb": 96240
+    },
+    "gpu": {
+     "cpu": 0.0654345654345671,
+     "reportedCpu": 0.0036366232725900654,
+     "idleWakeups": 2,
+     "workingSetKb": 63552
+    },
+    "browser": {
+     "cpu": 0.20149850149849508,
+     "reportedCpu": 0.011199295149566947,
+     "idleWakeups": 4,
+     "workingSetKb": 136960
+    },
+    "load": [
+     10.92626953125,
+     14.32763671875,
+     17.28466796875
+    ]
+   },
+   {
+    "t": 46,
+    "renderer": {
+     "cpu": 0.005894105894109016,
+     "reportedCpu": 0.0003272656071026621,
+     "idleWakeups": 1,
+     "workingSetKb": 96240
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 61680
+    },
+    "browser": {
+     "cpu": 0.14025974025974744,
+     "reportedCpu": 0.007787532161010222,
+     "idleWakeups": 3,
+     "workingSetKb": 130112
+    },
+    "load": [
+     10.92626953125,
+     14.32763671875,
+     17.28466796875
+    ]
+   },
+   {
+    "t": 47,
+    "renderer": {
+     "cpu": 0.005489021956079464,
+     "reportedCpu": 0.00030510918082401003,
+     "idleWakeups": 1,
+     "workingSetKb": 96240
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 61680
+    },
+    "browser": {
+     "cpu": 0.05349301397205399,
+     "reportedCpu": 0.002973276237554121,
+     "idleWakeups": 3,
+     "workingSetKb": 130112
+    },
+    "load": [
+     10.92626953125,
+     14.32763671875,
+     17.28466796875
+    ]
+   },
+   {
+    "t": 48,
+    "renderer": {
+     "cpu": 0.0154845154845282,
+     "reportedCpu": 0.0008602457039329546,
+     "idleWakeups": 1,
+     "workingSetKb": 95664
+    },
+    "gpu": {
+     "cpu": 0.023376623376621802,
+     "reportedCpu": 0.0012987012987012987,
+     "idleWakeups": 2,
+     "workingSetKb": 61024
+    },
+    "browser": {
+     "cpu": 0.08601398601398609,
+     "reportedCpu": 0.004778554778554778,
+     "idleWakeups": 3,
+     "workingSetKb": 126560
+    },
+    "load": [
+     10.92626953125,
+     14.32763671875,
+     17.28466796875
+    ]
+   },
+   {
+    "t": 49,
+    "renderer": {
+     "cpu": 0.012599999999984846,
+     "reportedCpu": 0.0006994572211963516,
+     "idleWakeups": 1,
+     "workingSetKb": 95600
+    },
+    "gpu": {
+     "cpu": 0.012300000000001199,
+     "reportedCpu": 0.0006828068892217433,
+     "idleWakeups": 1,
+     "workingSetKb": 60928
+    },
+    "browser": {
+     "cpu": 0.298200000000004,
+     "reportedCpu": 0.016554234436604774,
+     "idleWakeups": 4,
+     "workingSetKb": 127040
+    },
+    "load": [
+     10.92626953125,
+     14.32763671875,
+     17.28466796875
+    ]
+   },
+   {
+    "t": 50,
+    "renderer": {
+     "cpu": 0.007485029940124476,
+     "reportedCpu": 0.0004160048030250538,
+     "idleWakeups": 1,
+     "workingSetKb": 95600
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 60816
+    },
+    "browser": {
+     "cpu": 0.06077844311376953,
+     "reportedCpu": 0.0033779353925759968,
+     "idleWakeups": 2,
+     "workingSetKb": 126720
+    },
+    "load": [
+     10.77197265625,
+     14.23876953125,
+     17.23583984375
+    ]
+   },
+   {
+    "t": 51,
+    "renderer": {
+     "cpu": 0.0165668662674761,
+     "reportedCpu": 0.0009206920320649303,
+     "idleWakeups": 1,
+     "workingSetKb": 95600
+    },
+    "gpu": {
+     "cpu": 0.012475049900200996,
+     "reportedCpu": 0.0006933191874032889,
+     "idleWakeups": 1,
+     "workingSetKb": 61040
+    },
+    "browser": {
+     "cpu": 0.0870259481037908,
+     "reportedCpu": 0.004836773321955822,
+     "idleWakeups": 3,
+     "workingSetKb": 126000
+    },
+    "load": [
+     10.77197265625,
+     14.23876953125,
+     17.23583984375
+    ]
+   },
+   {
+    "t": 52,
+    "renderer": {
+     "cpu": 0.021978021978010687,
+     "reportedCpu": 0.0012202015684249106,
+     "idleWakeups": 1,
+     "workingSetKb": 95584
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59728
+    },
+    "browser": {
+     "cpu": 0.07212787212787218,
+     "reportedCpu": 0.004004371753450055,
+     "idleWakeups": 3,
+     "workingSetKb": 125792
+    },
+    "load": [
+     10.77197265625,
+     14.23876953125,
+     17.23583984375
+    ]
+   },
+   {
+    "t": 53,
+    "renderer": {
+     "cpu": 0.009880239520965194,
+     "reportedCpu": 0.0005491060553419033,
+     "idleWakeups": 1,
+     "workingSetKb": 95664
+    },
+    "gpu": {
+     "cpu": 0.04231536926147504,
+     "reportedCpu": 0.0023516776391286323,
+     "idleWakeups": 1,
+     "workingSetKb": 61120
+    },
+    "browser": {
+     "cpu": 0.09740518962075619,
+     "reportedCpu": 0.005413138975022135,
+     "idleWakeups": 3,
+     "workingSetKb": 127520
+    },
+    "load": [
+     10.77197265625,
+     14.23876953125,
+     17.23583984375
+    ]
+   },
+   {
+    "t": 54,
+    "renderer": {
+     "cpu": 0.008083832335329114,
+     "reportedCpu": 0.0004493278056028182,
+     "idleWakeups": 1,
+     "workingSetKb": 95728
+    },
+    "gpu": {
+     "cpu": 0.008083832335329114,
+     "reportedCpu": 0.00044932152449800804,
+     "idleWakeups": 1,
+     "workingSetKb": 59952
+    },
+    "browser": {
+     "cpu": 0.05279441117764488,
+     "reportedCpu": 0.0029344226975432284,
+     "idleWakeups": 2,
+     "workingSetKb": 126592
+    },
+    "load": [
+     10.77197265625,
+     14.23876953125,
+     17.23583984375
+    ]
+   },
+   {
+    "t": 55,
+    "renderer": {
+     "cpu": 0.005994005994000898,
+     "reportedCpu": 0.0003328969054902356,
+     "idleWakeups": 1,
+     "workingSetKb": 95680
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59728
+    },
+    "browser": {
+     "cpu": 0.07192807192807733,
+     "reportedCpu": 0.003994874575919096,
+     "idleWakeups": 4,
+     "workingSetKb": 126672
+    },
+    "load": [
+     11.1103515625,
+     14.2509765625,
+     17.22265625
+    ]
+   },
+   {
+    "t": 56,
+    "renderer": {
+     "cpu": 0.00558882235529501,
+     "reportedCpu": 0.00031056110738992356,
+     "idleWakeups": 1,
+     "workingSetKb": 95680
+    },
+    "gpu": {
+     "cpu": 0.0642714570858289,
+     "reportedCpu": 0.003571445604720608,
+     "idleWakeups": 3,
+     "workingSetKb": 59728
+    },
+    "browser": {
+     "cpu": 0.21007984031935256,
+     "reportedCpu": 0.011674026571970069,
+     "idleWakeups": 5,
+     "workingSetKb": 127744
+    },
+    "load": [
+     11.1103515625,
+     14.2509765625,
+     17.22265625
+    ]
+   },
+   {
+    "t": 57,
+    "renderer": {
+     "cpu": 0.016183816183815737,
+     "reportedCpu": 0.0008988862798992048,
+     "idleWakeups": 1,
+     "workingSetKb": 95648
+    },
+    "gpu": {
+     "cpu": 0.075924075924077,
+     "reportedCpu": 0.004217009997864861,
+     "idleWakeups": 2,
+     "workingSetKb": 59936
+    },
+    "browser": {
+     "cpu": 0.21728271728272108,
+     "reportedCpu": 0.012068477038099433,
+     "idleWakeups": 6,
+     "workingSetKb": 128112
+    },
+    "load": [
+     11.1103515625,
+     14.2509765625,
+     17.22265625
+    ]
+   },
+   {
+    "t": 58,
+    "renderer": {
+     "cpu": 0.005489021956079464,
+     "reportedCpu": 0.0003050123285983219,
+     "idleWakeups": 1,
+     "workingSetKb": 95648
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59728
+    },
+    "browser": {
+     "cpu": 0.07994011976048421,
+     "reportedCpu": 0.004442013260158235,
+     "idleWakeups": 2,
+     "workingSetKb": 128064
+    },
+    "load": [
+     11.1103515625,
+     14.2509765625,
+     17.22265625
+    ]
+   },
+   {
+    "t": 59,
+    "renderer": {
+     "cpu": 0.006393606393612788,
+     "reportedCpu": 0.00035491599692908933,
+     "idleWakeups": 1,
+     "workingSetKb": 95648
+    },
+    "gpu": {
+     "cpu": 0,
+     "reportedCpu": 0,
+     "idleWakeups": 0,
+     "workingSetKb": 59728
+    },
+    "browser": {
+     "cpu": 0.09999999999999187,
+     "reportedCpu": 0.005551030439832376,
+     "idleWakeups": 2,
+     "workingSetKb": 128784
+    },
+    "load": [
+     11.1103515625,
+     14.2509765625,
+     17.22265625
+    ]
+   },
+   {
+    "t": 60,
+    "renderer": {
+     "cpu": 0.0057884231536817835,
+     "reportedCpu": 0.000321738649032726,
+     "idleWakeups": 1,
+     "workingSetKb": 95632
+    },
+    "gpu": {
+     "cpu": 0.017465069860277516,
+     "reportedCpu": 0.0009707728583447135,
+     "idleWakeups": 5,
+     "workingSetKb": 59920
+    },
+    "browser": {
+     "cpu": 0.09960079840319903,
+     "reportedCpu": 0.0055363005463407765,
+     "idleWakeups": 2,
+     "workingSetKb": 127056
+    },
+    "load": [
+     10.70068359375,
+     14.11376953125,
+     17.15673828125
+    ]
+   }
+  ],
+  "callbacks": 0,
+  "frames": 0
+ },
+ "loop": {
+  "rows": [
+   {
+    "t": 1,
+    "renderer": {
+     "cpu": 11.338142292490108,
+     "reportedCpu": 0.6297219404054364,
+     "idleWakeups": 42,
+     "workingSetKb": 136720
+    },
+    "gpu": {
+     "cpu": 7.7911067193675905,
+     "reportedCpu": 0.43272081982830124,
+     "idleWakeups": 248,
+     "workingSetKb": 74352
+    },
+    "browser": {
+     "cpu": 0.2988142292490035,
+     "reportedCpu": 0.016597739941078025,
+     "idleWakeups": 4,
+     "workingSetKb": 128144
+    },
+    "load": [
+     10.70068359375,
+     14.11376953125,
+     17.15673828125
+    ]
+   },
+   {
+    "t": 2,
+    "renderer": {
+     "cpu": 9.176423576423593,
+     "reportedCpu": 0.5094786230410621,
+     "idleWakeups": 94,
+     "workingSetKb": 157936
+    },
+    "gpu": {
+     "cpu": 5.958641358641357,
+     "reportedCpu": 0.3308449242211699,
+     "idleWakeups": 257,
+     "workingSetKb": 77536
+    },
+    "browser": {
+     "cpu": 0.4766233766233847,
+     "reportedCpu": 0.0264643241385477,
+     "idleWakeups": 5,
+     "workingSetKb": 129392
+    },
+    "load": [
+     10.70068359375,
+     14.11376953125,
+     17.15673828125
+    ]
+   },
+   {
+    "t": 3,
+    "renderer": {
+     "cpu": 5.863073852295411,
+     "reportedCpu": 0.32585022626146043,
+     "idleWakeups": 66,
+     "workingSetKb": 151984
+    },
+    "gpu": {
+     "cpu": 2.5987025948103826,
+     "reportedCpu": 0.14441949729214137,
+     "idleWakeups": 172,
+     "workingSetKb": 71568
+    },
+    "browser": {
+     "cpu": 0.10439121756486941,
+     "reportedCpu": 0.005801231613673026,
+     "idleWakeups": 2,
+     "workingSetKb": 128320
+    },
+    "load": [
+     10.70068359375,
+     14.11376953125,
+     17.15673828125
+    ]
+   },
+   {
+    "t": 4,
+    "renderer": {
+     "cpu": 4.1253746253746115,
+     "reportedCpu": 0.22922526357158438,
+     "idleWakeups": 66,
+     "workingSetKb": 149488
+    },
+    "gpu": {
+     "cpu": 2.4739260739260693,
+     "reportedCpu": 0.1374631335244184,
+     "idleWakeups": 156,
+     "workingSetKb": 71584
+    },
+    "browser": {
+     "cpu": 0.06873126873127093,
+     "reportedCpu": 0.003819262293944415,
+     "idleWakeups": 2,
+     "workingSetKb": 128496
+    },
+    "load": [
+     10.70068359375,
+     14.11376953125,
+     17.15673828125
+    ]
+   },
+   {
+    "t": 5,
+    "renderer": {
+     "cpu": 6.113672654690614,
+     "reportedCpu": 0.3397675011683512,
+     "idleWakeups": 63,
+     "workingSetKb": 149920
+    },
+    "gpu": {
+     "cpu": 4.989421157684634,
+     "reportedCpu": 0.27728609053678716,
+     "idleWakeups": 259,
+     "workingSetKb": 71936
+    },
+    "browser": {
+     "cpu": 0.11357285429141441,
+     "reportedCpu": 0.0063114170761877884,
+     "idleWakeups": 3,
+     "workingSetKb": 128416
+    },
+    "load": [
+     10.484375,
+     14.01220703125,
+     17.10302734375
+    ]
+   },
+   {
+    "t": 6,
+    "renderer": {
+     "cpu": 2.2768231768231777,
+     "reportedCpu": 0.12642563752836133,
+     "idleWakeups": 66,
+     "workingSetKb": 144288
+    },
+    "gpu": {
+     "cpu": 5.334965034965039,
+     "reportedCpu": 0.29623158017356865,
+     "idleWakeups": 127,
+     "workingSetKb": 78768
+    },
+    "browser": {
+     "cpu": 0.6016983016983019,
+     "reportedCpu": 0.03340976030951539,
+     "idleWakeups": 3,
+     "workingSetKb": 128560
+    },
+    "load": [
+     10.484375,
+     14.01220703125,
+     17.10302734375
+    ]
+   },
+   {
+    "t": 7,
+    "renderer": {
+     "cpu": 2.056087824351298,
+     "reportedCpu": 0.1142854987334402,
+     "idleWakeups": 56,
+     "workingSetKb": 141600
+    },
+    "gpu": {
+     "cpu": 4.823153692614763,
+     "reportedCpu": 0.2680894356298005,
+     "idleWakeups": 187,
+     "workingSetKb": 75680
+    },
+    "browser": {
+     "cpu": 0.12614770459081157,
+     "reportedCpu": 0.007011725668895886,
+     "idleWakeups": 3,
+     "workingSetKb": 128112
+    },
+    "load": [
+     10.484375,
+     14.01220703125,
+     17.10302734375
+    ]
+   },
+   {
+    "t": 8,
+    "renderer": {
+     "cpu": 4.9980000000000135,
+     "reportedCpu": 0.2774807545611107,
+     "idleWakeups": 79,
+     "workingSetKb": 148368
+    },
+    "gpu": {
+     "cpu": 3.5150000000000015,
+     "reportedCpu": 0.19514644422081717,
+     "idleWakeups": 206,
+     "workingSetKb": 75984
+    },
+    "browser": {
+     "cpu": 0.054799999999999294,
+     "reportedCpu": 0.0030423573872767726,
+     "idleWakeups": 2,
+     "workingSetKb": 128080
+    },
+    "load": [
+     10.484375,
+     14.01220703125,
+     17.10302734375
+    ]
+   },
+   {
+    "t": 9,
+    "renderer": {
+     "cpu": 12.141258741258746,
+     "reportedCpu": 0.6746174878766573,
+     "idleWakeups": 87,
+     "workingSetKb": 163376
+    },
+    "gpu": {
+     "cpu": 4.907692307692309,
+     "reportedCpu": 0.2726934324324114,
+     "idleWakeups": 258,
+     "workingSetKb": 74448
+    },
+    "browser": {
+     "cpu": 0.11238761238761664,
+     "reportedCpu": 0.0062448729593004145,
+     "idleWakeups": 3,
+     "workingSetKb": 127872
+    },
+    "load": [
+     10.484375,
+     14.01220703125,
+     17.10302734375
+    ]
+   },
+   {
+    "t": 10,
+    "renderer": {
+     "cpu": 4.867632367632359,
+     "reportedCpu": 0.270487791771531,
+     "idleWakeups": 86,
+     "workingSetKb": 152992
+    },
+    "gpu": {
+     "cpu": 3.2831168831168838,
+     "reportedCpu": 0.182439670946871,
+     "idleWakeups": 181,
+     "workingSetKb": 74384
+    },
+    "browser": {
+     "cpu": 0.07102897102897275,
+     "reportedCpu": 0.003947142268997245,
+     "idleWakeups": 2,
+     "workingSetKb": 127872
+    },
+    "load": [
+     10.685546875,
+     13.9951171875,
+     17.07861328125
+    ]
+   },
+   {
+    "t": 11,
+    "renderer": {
+     "cpu": 3.760039761431403,
+     "reportedCpu": 0.20873154064581292,
+     "idleWakeups": 67,
+     "workingSetKb": 151696
+    },
+    "gpu": {
+     "cpu": 2.9459244532803175,
+     "reportedCpu": 0.16353973354435236,
+     "idleWakeups": 168,
+     "workingSetKb": 73232
+    },
+    "browser": {
+     "cpu": 0.23250497017892444,
+     "reportedCpu": 0.012907961105040673,
+     "idleWakeups": 4,
+     "workingSetKb": 122784
+    },
+    "load": [
+     10.685546875,
+     13.9951171875,
+     17.07861328125
+    ]
+   },
+   {
+    "t": 12,
+    "renderer": {
+     "cpu": 4.672754491017964,
+     "reportedCpu": 0.25967158956215713,
+     "idleWakeups": 59,
+     "workingSetKb": 149552
+    },
+    "gpu": {
+     "cpu": 3.6208582834331344,
+     "reportedCpu": 0.2012130125993143,
+     "idleWakeups": 208,
+     "workingSetKb": 69824
+    },
+    "browser": {
+     "cpu": 0.2072854291417161,
+     "reportedCpu": 0.011521330381387654,
+     "idleWakeups": 4,
+     "workingSetKb": 120256
+    },
+    "load": [
+     10.685546875,
+     13.9951171875,
+     17.07861328125
+    ]
+   },
+   {
+    "t": 13,
+    "renderer": {
+     "cpu": 3.1655688622754545,
+     "reportedCpu": 0.17597540438725176,
+     "idleWakeups": 45,
+     "workingSetKb": 150192
+    },
+    "gpu": {
+     "cpu": 3.7911177644710574,
+     "reportedCpu": 0.2107501611680886,
+     "idleWakeups": 134,
+     "workingSetKb": 71152
+    },
+    "browser": {
+     "cpu": 0.3489021956087879,
+     "reportedCpu": 0.019390073480391734,
+     "idleWakeups": 4,
+     "workingSetKb": 121536
+    },
+    "load": [
+     10.685546875,
+     13.9951171875,
+     17.07861328125
+    ]
+   },
+   {
+    "t": 14,
+    "renderer": {
+     "cpu": 2.3674650698602817,
+     "reportedCpu": 0.13146928705206531,
+     "idleWakeups": 57,
+     "workingSetKb": 129600
+    },
+    "gpu": {
+     "cpu": 6.175948103792417,
+     "reportedCpu": 0.3429583120795944,
+     "idleWakeups": 232,
+     "workingSetKb": 70448
+    },
+    "browser": {
+     "cpu": 0.12055888223552763,
+     "reportedCpu": 0.006694829286286862,
+     "idleWakeups": 2,
+     "workingSetKb": 120912
+    },
+    "load": [
+     10.685546875,
+     13.9951171875,
+     17.07861328125
+    ]
+   },
+   {
+    "t": 15,
+    "renderer": {
+     "cpu": 4.082053838484542,
+     "reportedCpu": 0.22685269219065576,
+     "idleWakeups": 108,
+     "workingSetKb": 139440
+    },
+    "gpu": {
+     "cpu": 3.0290129611166496,
+     "reportedCpu": 0.1683375754335852,
+     "idleWakeups": 154,
+     "workingSetKb": 70624
+    },
+    "browser": {
+     "cpu": 0.11096709870388033,
+     "reportedCpu": 0.006167482902274488,
+     "idleWakeups": 2,
+     "workingSetKb": 120880
+    },
+    "load": [
+     10.22998046875,
+     13.845703125,
+     17.0078125
+    ]
+   },
+   {
+    "t": 16,
+    "renderer": {
+     "cpu": 10.348502994011966,
+     "reportedCpu": 0.5750356277860463,
+     "idleWakeups": 83,
+     "workingSetKb": 148848
+    },
+    "gpu": {
+     "cpu": 4.252694610778442,
+     "reportedCpu": 0.23630019507575944,
+     "idleWakeups": 258,
+     "workingSetKb": 70160
+    },
+    "browser": {
+     "cpu": 0.13882235528942427,
+     "reportedCpu": 0.007713076653675872,
+     "idleWakeups": 3,
+     "workingSetKb": 120736
+    },
+    "load": [
+     10.22998046875,
+     13.845703125,
+     17.0078125
+    ]
+   },
+   {
+    "t": 17,
+    "renderer": {
+     "cpu": 4.89280719280722,
+     "reportedCpu": 0.2717599079976993,
+     "idleWakeups": 72,
+     "workingSetKb": 145568
+    },
+    "gpu": {
+     "cpu": 3.335764235764242,
+     "reportedCpu": 0.18528043982117282,
+     "idleWakeups": 180,
+     "workingSetKb": 69536
+    },
+    "browser": {
+     "cpu": 0.225274725274726,
+     "reportedCpu": 0.012512749965069729,
+     "idleWakeups": 4,
+     "workingSetKb": 115264
+    },
+    "load": [
+     10.22998046875,
+     13.845703125,
+     17.0078125
+    ]
+   },
+   {
+    "t": 18,
+    "renderer": {
+     "cpu": 3.9418581418581193,
+     "reportedCpu": 0.21893394074213157,
+     "idleWakeups": 73,
+     "workingSetKb": 144400
+    },
+    "gpu": {
+     "cpu": 2.957342657342651,
+     "reportedCpu": 0.16425283851187805,
+     "idleWakeups": 175,
+     "workingSetKb": 69360
+    },
+    "browser": {
+     "cpu": 0.11218781218781072,
+     "reportedCpu": 0.0062312991665040875,
+     "idleWakeups": 2,
+     "workingSetKb": 115280
+    },
+    "load": [
+     10.22998046875,
+     13.845703125,
+     17.0078125
+    ]
+   },
+   {
+    "t": 19,
+    "renderer": {
+     "cpu": 4.2087824351297725,
+     "reportedCpu": 0.23380211288985223,
+     "idleWakeups": 68,
+     "workingSetKb": 142544
+    },
+    "gpu": {
+     "cpu": 3.4489021956087913,
+     "reportedCpu": 0.19159076328278724,
+     "idleWakeups": 219,
+     "workingSetKb": 69312
+    },
+    "browser": {
+     "cpu": 0.10868263473053957,
+     "reportedCpu": 0.006037363797571683,
+     "idleWakeups": 2,
+     "workingSetKb": 115280
+    },
+    "load": [
+     10.22998046875,
+     13.845703125,
+     17.0078125
+    ]
+   },
+   {
+    "t": 20,
+    "renderer": {
+     "cpu": 3.6342315369261344,
+     "reportedCpu": 0.2018151447538038,
+     "idleWakeups": 58,
+     "workingSetKb": 135040
+    },
+    "gpu": {
+     "cpu": 2.650299401197607,
+     "reportedCpu": 0.14717701777330416,
+     "idleWakeups": 128,
+     "workingSetKb": 69712
+    },
+    "browser": {
+     "cpu": 0.16916167664670678,
+     "reportedCpu": 0.009394205122219439,
+     "idleWakeups": 2,
+     "workingSetKb": 115984
+    },
+    "load": [
+     9.97119140625,
+     13.73193359375,
+     16.94873046875
+    ]
+   },
+   {
+    "t": 21,
+    "renderer": {
+     "cpu": 3.7494023904382257,
+     "reportedCpu": 0.20816453558472203,
+     "idleWakeups": 40,
+     "workingSetKb": 132928
+    },
+    "gpu": {
+     "cpu": 10.788745019920302,
+     "reportedCpu": 0.5989833557179992,
+     "idleWakeups": 257,
+     "workingSetKb": 69968
+    },
+    "browser": {
+     "cpu": 0.46733067729083955,
+     "reportedCpu": 0.025953612729616455,
+     "idleWakeups": 4,
+     "workingSetKb": 115520
+    },
+    "load": [
+     9.97119140625,
+     13.73193359375,
+     16.94873046875
+    ]
+   },
+   {
+    "t": 22,
+    "renderer": {
+     "cpu": 2.7902293120638375,
+     "reportedCpu": 0.15518571825601996,
+     "idleWakeups": 119,
+     "workingSetKb": 138032
+    },
+    "gpu": {
+     "cpu": 2.1475573280159637,
+     "reportedCpu": 0.11943889669067755,
+     "idleWakeups": 139,
+     "workingSetKb": 70288
+    },
+    "browser": {
+     "cpu": 0.15932203389830393,
+     "reportedCpu": 0.00885726435353499,
+     "idleWakeups": 3,
+     "workingSetKb": 115888
+    },
+    "load": [
+     9.97119140625,
+     13.73193359375,
+     16.94873046875
+    ]
+   },
+   {
+    "t": 23,
+    "renderer": {
+     "cpu": 9.970658682634713,
+     "reportedCpu": 0.5542546056124479,
+     "idleWakeups": 68,
+     "workingSetKb": 161360
+    },
+    "gpu": {
+     "cpu": 3.51037924151697,
+     "reportedCpu": 0.1951359693942652,
+     "idleWakeups": 251,
+     "workingSetKb": 70112
+    },
+    "browser": {
+     "cpu": 0.042714570858281835,
+     "reportedCpu": 0.0023744108631737976,
+     "idleWakeups": 2,
+     "workingSetKb": 115888
+    },
+    "load": [
+     9.97119140625,
+     13.73193359375,
+     16.94873046875
+    ]
+   },
+   {
+    "t": 24,
+    "renderer": {
+     "cpu": 4.76743256743255,
+     "reportedCpu": 0.2647264561702477,
+     "idleWakeups": 70,
+     "workingSetKb": 164400
+    },
+    "gpu": {
+     "cpu": 3.6452547452547455,
+     "reportedCpu": 0.20245913864231366,
+     "idleWakeups": 187,
+     "workingSetKb": 70112
+    },
+    "browser": {
+     "cpu": 0.04985014985015257,
+     "reportedCpu": 0.002769259114969205,
+     "idleWakeups": 2,
+     "workingSetKb": 115808
+    },
+    "load": [
+     9.97119140625,
+     13.73193359375,
+     16.94873046875
+    ]
+   },
+   {
+    "t": 25,
+    "renderer": {
+     "cpu": 6.337924151696635,
+     "reportedCpu": 0.3521395809302771,
+     "idleWakeups": 73,
+     "workingSetKb": 151776
+    },
+    "gpu": {
+     "cpu": 4.283732534930122,
+     "reportedCpu": 0.23795616812235545,
+     "idleWakeups": 181,
+     "workingSetKb": 70080
+    },
+    "browser": {
+     "cpu": 0.17025948103792268,
+     "reportedCpu": 0.009455594952020339,
+     "idleWakeups": 3,
+     "workingSetKb": 115824
+    },
+    "load": [
+     9.89306640625,
+     13.6533203125,
+     16.90185546875
+    ]
+   },
+   {
+    "t": 26,
+    "renderer": {
+     "cpu": 4.448103792415147,
+     "reportedCpu": 0.2471491892763536,
+     "idleWakeups": 69,
+     "workingSetKb": 150896
+    },
+    "gpu": {
+     "cpu": 3.6094810379241573,
+     "reportedCpu": 0.2005731644230778,
+     "idleWakeups": 202,
+     "workingSetKb": 70032
+    },
+    "browser": {
+     "cpu": 0.08223552894212045,
+     "reportedCpu": 0.004570236886914369,
+     "idleWakeups": 3,
+     "workingSetKb": 115040
+    },
+    "load": [
+     9.89306640625,
+     13.6533203125,
+     16.90185546875
+    ]
+   },
+   {
+    "t": 27,
+    "renderer": {
+     "cpu": 5.096203796203817,
+     "reportedCpu": 0.2828638712421269,
+     "idleWakeups": 73,
+     "workingSetKb": 150128
+    },
+    "gpu": {
+     "cpu": 4.30799200799201,
+     "reportedCpu": 0.23917471384780717,
+     "idleWakeups": 184,
+     "workingSetKb": 69808
+    },
+    "browser": {
+     "cpu": 0.13996003996003853,
+     "reportedCpu": 0.007771637019618808,
+     "idleWakeups": 3,
+     "workingSetKb": 114784
+    },
+    "load": [
+     9.89306640625,
+     13.6533203125,
+     16.90185546875
+    ]
+   },
+   {
+    "t": 28,
+    "renderer": {
+     "cpu": 3.00488534396811,
+     "reportedCpu": 0.1671330354340446,
+     "idleWakeups": 46,
+     "workingSetKb": 151120
+    },
+    "gpu": {
+     "cpu": 6.479960119641078,
+     "reportedCpu": 0.3602998903145886,
+     "idleWakeups": 204,
+     "workingSetKb": 70576
+    },
+    "browser": {
+     "cpu": 0.17746759720837527,
+     "reportedCpu": 0.00986521237917886,
+     "idleWakeups": 2,
+     "workingSetKb": 116416
+    },
+    "load": [
+     9.89306640625,
+     13.6533203125,
+     16.90185546875
+    ]
+   },
+   {
+    "t": 29,
+    "renderer": {
+     "cpu": 3.40069999999999,
+     "reportedCpu": 0.1888039224046803,
+     "idleWakeups": 93,
+     "workingSetKb": 144864
+    },
+    "gpu": {
+     "cpu": 4.086199999999995,
+     "reportedCpu": 0.22685503484713626,
+     "idleWakeups": 133,
+     "workingSetKb": 70368
+    },
+    "browser": {
+     "cpu": 0.10899999999999244,
+     "reportedCpu": 0.006051361961716086,
+     "idleWakeups": 3,
+     "workingSetKb": 115552
+    },
+    "load": [
+     9.89306640625,
+     13.6533203125,
+     16.90185546875
+    ]
+   },
+   {
+    "t": 30,
+    "renderer": {
+     "cpu": 5.494405594405597,
+     "reportedCpu": 0.3053231449033368,
+     "idleWakeups": 75,
+     "workingSetKb": 144064
+    },
+    "gpu": {
+     "cpu": 3.962837162837167,
+     "reportedCpu": 0.220214818811857,
+     "idleWakeups": 253,
+     "workingSetKb": 69856
+    },
+    "browser": {
+     "cpu": 0.04955044955045475,
+     "reportedCpu": 0.002753410648660249,
+     "idleWakeups": 2,
+     "workingSetKb": 115552
+    },
+    "load": [
+     9.6611328125,
+     13.54248046875,
+     16.84375
+    ]
+   },
+   {
+    "t": 31,
+    "renderer": {
+     "cpu": 10.35938123752493,
+     "reportedCpu": 0.5757067619823778,
+     "idleWakeups": 83,
+     "workingSetKb": 148736
+    },
+    "gpu": {
+     "cpu": 3.9625748502994114,
+     "reportedCpu": 0.22021535347767215,
+     "idleWakeups": 227,
+     "workingSetKb": 69776
+    },
+    "browser": {
+     "cpu": 0.11536926147705048,
+     "reportedCpu": 0.006411886261568574,
+     "idleWakeups": 3,
+     "workingSetKb": 115424
+    },
+    "load": [
+     9.6611328125,
+     13.54248046875,
+     16.84375
+    ]
+   },
+   {
+    "t": 32,
+    "renderer": {
+     "cpu": 4.35964035964035,
+     "reportedCpu": 0.24218482231492283,
+     "idleWakeups": 59,
+     "workingSetKb": 151136
+    },
+    "gpu": {
+     "cpu": 2.3923076923076865,
+     "reportedCpu": 0.1329008049525432,
+     "idleWakeups": 130,
+     "workingSetKb": 70016
+    },
+    "browser": {
+     "cpu": 0.07282717282717081,
+     "reportedCpu": 0.0040461399824567364,
+     "idleWakeups": 3,
+     "workingSetKb": 115696
+    },
+    "load": [
+     9.6611328125,
+     13.54248046875,
+     16.84375
+    ]
+   },
+   {
+    "t": 33,
+    "renderer": {
+     "cpu": 6.248651348651368,
+     "reportedCpu": 0.34705923216730666,
+     "idleWakeups": 45,
+     "workingSetKb": 148848
+    },
+    "gpu": {
+     "cpu": 4.146153846153854,
+     "reportedCpu": 0.23028091686239127,
+     "idleWakeups": 202,
+     "workingSetKb": 69088
+    },
+    "browser": {
+     "cpu": 0.13676323676323215,
+     "reportedCpu": 0.0075955142856699,
+     "idleWakeups": 3,
+     "workingSetKb": 114512
+    },
+    "load": [
+     9.6611328125,
+     13.54248046875,
+     16.84375
+    ]
+   },
+   {
+    "t": 34,
+    "renderer": {
+     "cpu": 3.58383233532933,
+     "reportedCpu": 0.1991123282968061,
+     "idleWakeups": 71,
+     "workingSetKb": 148288
+    },
+    "gpu": {
+     "cpu": 3.3369261477045926,
+     "reportedCpu": 0.18539810800332515,
+     "idleWakeups": 219,
+     "workingSetKb": 69824
+    },
+    "browser": {
+     "cpu": 0.09620758483033581,
+     "reportedCpu": 0.005345175225268085,
+     "idleWakeups": 2,
+     "workingSetKb": 115520
+    },
+    "load": [
+     9.6611328125,
+     13.54248046875,
+     16.84375
+    ]
+   },
+   {
+    "t": 35,
+    "renderer": {
+     "cpu": 1.8664342629482134,
+     "reportedCpu": 0.10369347767527401,
+     "idleWakeups": 45,
+     "workingSetKb": 147312
+    },
+    "gpu": {
+     "cpu": 5.045418326693209,
+     "reportedCpu": 0.28029710962419074,
+     "idleWakeups": 160,
+     "workingSetKb": 70416
+    },
+    "browser": {
+     "cpu": 0.15527888446216018,
+     "reportedCpu": 0.00862624383353596,
+     "idleWakeups": 2,
+     "workingSetKb": 116448
+    },
+    "load": [
+     9.44775390625,
+     13.43359375,
+     16.78564453125
+    ]
+   },
+   {
+    "t": 36,
+    "renderer": {
+     "cpu": 2.605189620758496,
+     "reportedCpu": 0.14478535338408585,
+     "idleWakeups": 88,
+     "workingSetKb": 147136
+    },
+    "gpu": {
+     "cpu": 3.6073852295409194,
+     "reportedCpu": 0.20048772441163515,
+     "idleWakeups": 140,
+     "workingSetKb": 70224
+    },
+    "browser": {
+     "cpu": 0.0803393213572799,
+     "reportedCpu": 0.004465167257954653,
+     "idleWakeups": 3,
+     "workingSetKb": 115536
+    },
+    "load": [
+     9.44775390625,
+     13.43359375,
+     16.78564453125
+    ]
+   },
+   {
+    "t": 37,
+    "renderer": {
+     "cpu": 8.087212787212792,
+     "reportedCpu": 0.4489899736129026,
+     "idleWakeups": 69,
+     "workingSetKb": 148784
+    },
+    "gpu": {
+     "cpu": 5.325174825174842,
+     "reportedCpu": 0.2957996067399582,
+     "idleWakeups": 253,
+     "workingSetKb": 70096
+    },
+    "browser": {
+     "cpu": 0.10329670329670125,
+     "reportedCpu": 0.005737840190385311,
+     "idleWakeups": 4,
+     "workingSetKb": 115568
+    },
+    "load": [
+     9.44775390625,
+     13.43359375,
+     16.78564453125
+    ]
+   },
+   {
+    "t": 38,
+    "renderer": {
+     "cpu": 11.341716566866253,
+     "reportedCpu": 0.6302198992970224,
+     "idleWakeups": 90,
+     "workingSetKb": 162112
+    },
+    "gpu": {
+     "cpu": 4.290319361277439,
+     "reportedCpu": 0.23826856146402176,
+     "idleWakeups": 259,
+     "workingSetKb": 69984
+    },
+    "browser": {
+     "cpu": 0.11207584830339172,
+     "reportedCpu": 0.006224150101448658,
+     "idleWakeups": 2,
+     "workingSetKb": 115440
+    },
+    "load": [
+     9.44775390625,
+     13.43359375,
+     16.78564453125
+    ]
+   },
+   {
+    "t": 39,
+    "renderer": {
+     "cpu": 3.115968063872264,
+     "reportedCpu": 0.17318746136536198,
+     "idleWakeups": 61,
+     "workingSetKb": 150992
+    },
+    "gpu": {
+     "cpu": 2.101497005988012,
+     "reportedCpu": 0.11680124019986177,
+     "idleWakeups": 143,
+     "workingSetKb": 70032
+    },
+    "browser": {
+     "cpu": 0.057185628742519534,
+     "reportedCpu": 0.003178343334298485,
+     "idleWakeups": 2,
+     "workingSetKb": 115488
+    },
+    "load": [
+     9.44775390625,
+     13.43359375,
+     16.78564453125
+    ]
+   },
+   {
+    "t": 40,
+    "renderer": {
+     "cpu": 4.0762237762237685,
+     "reportedCpu": 0.22644895866111905,
+     "idleWakeups": 67,
+     "workingSetKb": 149104
+    },
+    "gpu": {
+     "cpu": 2.862037962037977,
+     "reportedCpu": 0.159002109002109,
+     "idleWakeups": 174,
+     "workingSetKb": 69872
+    },
+    "browser": {
+     "cpu": 0.08011988011987707,
+     "reportedCpu": 0.004451313453834052,
+     "idleWakeups": 2,
+     "workingSetKb": 114448
+    },
+    "load": [
+     10.45263671875,
+     13.57568359375,
+     16.81591796875
+    ]
+   },
+   {
+    "t": 41,
+    "renderer": {
+     "cpu": 6.628043912175633,
+     "reportedCpu": 0.3681533825897093,
+     "idleWakeups": 66,
+     "workingSetKb": 148944
+    },
+    "gpu": {
+     "cpu": 5.16487025948104,
+     "reportedCpu": 0.2869074578198581,
+     "idleWakeups": 251,
+     "workingSetKb": 69856
+    },
+    "browser": {
+     "cpu": 0.34111776447106107,
+     "reportedCpu": 0.018952575753744715,
+     "idleWakeups": 7,
+     "workingSetKb": 117216
+    },
+    "load": [
+     10.45263671875,
+     13.57568359375,
+     16.81591796875
+    ]
+   },
+   {
+    "t": 42,
+    "renderer": {
+     "cpu": 1.6585828343313755,
+     "reportedCpu": 0.0921254702451195,
+     "idleWakeups": 64,
+     "workingSetKb": 150224
+    },
+    "gpu": {
+     "cpu": 3.9641716566866165,
+     "reportedCpu": 0.22016606044924938,
+     "idleWakeups": 131,
+     "workingSetKb": 70688
+    },
+    "browser": {
+     "cpu": 0.25319361277445224,
+     "reportedCpu": 0.01405954864470828,
+     "idleWakeups": 3,
+     "workingSetKb": 117008
+    },
+    "load": [
+     10.45263671875,
+     13.57568359375,
+     16.81591796875
+    ]
+   },
+   {
+    "t": 43,
+    "renderer": {
+     "cpu": 2.190219560878224,
+     "reportedCpu": 0.12171895157309515,
+     "idleWakeups": 58,
+     "workingSetKb": 134928
+    },
+    "gpu": {
+     "cpu": 4.410079840319365,
+     "reportedCpu": 0.24508539691699,
+     "idleWakeups": 185,
+     "workingSetKb": 69968
+    },
+    "browser": {
+     "cpu": 0.14441117764470818,
+     "reportedCpu": 0.00802546229047692,
+     "idleWakeups": 2,
+     "workingSetKb": 117216
+    },
+    "load": [
+     10.45263671875,
+     13.57568359375,
+     16.81591796875
+    ]
+   },
+   {
+    "t": 44,
+    "renderer": {
+     "cpu": 10.595808383233543,
+     "reportedCpu": 0.5884381464880103,
+     "idleWakeups": 92,
+     "workingSetKb": 153840
+    },
+    "gpu": {
+     "cpu": 3.4510978043912233,
+     "reportedCpu": 0.19166032602430194,
+     "idleWakeups": 211,
+     "workingSetKb": 70352
+    },
+    "browser": {
+     "cpu": 0.16367265469061626,
+     "reportedCpu": 0.009090013190495969,
+     "idleWakeups": 2,
+     "workingSetKb": 115904
+    },
+    "load": [
+     10.45263671875,
+     13.57568359375,
+     16.81591796875
+    ]
+   },
+   {
+    "t": 45,
+    "renderer": {
+     "cpu": 6.862075848303381,
+     "reportedCpu": 0.38139124880201614,
+     "idleWakeups": 84,
+     "workingSetKb": 159216
+    },
+    "gpu": {
+     "cpu": 4.582235528942094,
+     "reportedCpu": 0.25467539066053413,
+     "idleWakeups": 257,
+     "workingSetKb": 71040
+    },
+    "browser": {
+     "cpu": 0.26377245508982655,
+     "reportedCpu": 0.014659979985216882,
+     "idleWakeups": 4,
+     "workingSetKb": 116192
+    },
+    "load": [
+     10.255859375,
+     13.48291015625,
+     16.76416015625
+    ]
+   },
+   {
+    "t": 46,
+    "renderer": {
+     "cpu": 3.55970000000001,
+     "reportedCpu": 0.1977282882152674,
+     "idleWakeups": 83,
+     "workingSetKb": 154432
+    },
+    "gpu": {
+     "cpu": 2.5273000000000323,
+     "reportedCpu": 0.1403821117428945,
+     "idleWakeups": 177,
+     "workingSetKb": 70192
+    },
+    "browser": {
+     "cpu": 0.14089999999999936,
+     "reportedCpu": 0.007826768124689694,
+     "idleWakeups": 3,
+     "workingSetKb": 115712
+    },
+    "load": [
+     10.255859375,
+     13.48291015625,
+     16.76416015625
+    ]
+   },
+   {
+    "t": 47,
+    "renderer": {
+     "cpu": 3.168762475049886,
+     "reportedCpu": 0.17606766286217226,
+     "idleWakeups": 61,
+     "workingSetKb": 158176
+    },
+    "gpu": {
+     "cpu": 2.0801397205588543,
+     "reportedCpu": 0.11557796691241748,
+     "idleWakeups": 177,
+     "workingSetKb": 69952
+    },
+    "browser": {
+     "cpu": 0.09630738522954028,
+     "reportedCpu": 0.0053508375031051485,
+     "idleWakeups": 3,
+     "workingSetKb": 116208
+    },
+    "load": [
+     10.255859375,
+     13.48291015625,
+     16.76416015625
+    ]
+   },
+   {
+    "t": 48,
+    "renderer": {
+     "cpu": 3.996803196803224,
+     "reportedCpu": 0.2219350956337898,
+     "idleWakeups": 70,
+     "workingSetKb": 154560
+    },
+    "gpu": {
+     "cpu": 2.7289710289710327,
+     "reportedCpu": 0.15153335647632718,
+     "idleWakeups": 219,
+     "workingSetKb": 69936
+    },
+    "browser": {
+     "cpu": 0.05924075924075471,
+     "reportedCpu": 0.0032892966951165873,
+     "idleWakeups": 2,
+     "workingSetKb": 116000
+    },
+    "load": [
+     10.255859375,
+     13.48291015625,
+     16.76416015625
+    ]
+   },
+   {
+    "t": 49,
+    "renderer": {
+     "cpu": 2.4070929070929052,
+     "reportedCpu": 0.13377669801466385,
+     "idleWakeups": 53,
+     "workingSetKb": 141824
+    },
+    "gpu": {
+     "cpu": 3.0458541458541672,
+     "reportedCpu": 0.16927854991093846,
+     "idleWakeups": 131,
+     "workingSetKb": 70592
+    },
+    "browser": {
+     "cpu": 0.13276723276723523,
+     "reportedCpu": 0.007378662639882288,
+     "idleWakeups": 4,
+     "workingSetKb": 117056
+    },
+    "load": [
+     10.255859375,
+     13.48291015625,
+     16.76416015625
+    ]
+   },
+   {
+    "t": 50,
+    "renderer": {
+     "cpu": 2.7251497005987857,
+     "reportedCpu": 0.15145645801551105,
+     "idleWakeups": 56,
+     "workingSetKb": 128128
+    },
+    "gpu": {
+     "cpu": 6.47564870259481,
+     "reportedCpu": 0.3598983414480464,
+     "idleWakeups": 230,
+     "workingSetKb": 70304
+    },
+    "browser": {
+     "cpu": 0.058383233532939886,
+     "reportedCpu": 0.0032448245049146607,
+     "idleWakeups": 2,
+     "workingSetKb": 115824
+    },
+    "load": [
+     10.2353515625,
+     13.4248046875,
+     16.72412109375
+    ]
+   },
+   {
+    "t": 51,
+    "renderer": {
+     "cpu": 4.989210789210805,
+     "reportedCpu": 0.2771927768031462,
+     "idleWakeups": 98,
+     "workingSetKb": 142096
+    },
+    "gpu": {
+     "cpu": 3.4490509490509416,
+     "reportedCpu": 0.1916246618747458,
+     "idleWakeups": 162,
+     "workingSetKb": 70528
+    },
+    "browser": {
+     "cpu": 0.113486513486505,
+     "reportedCpu": 0.006305196836478494,
+     "idleWakeups": 3,
+     "workingSetKb": 116000
+    },
+    "load": [
+     10.2353515625,
+     13.4248046875,
+     16.72412109375
+    ]
+   },
+   {
+    "t": 52,
+    "renderer": {
+     "cpu": 12.117465069860247,
+     "reportedCpu": 0.6730803238271554,
+     "idleWakeups": 84,
+     "workingSetKb": 165776
+    },
+    "gpu": {
+     "cpu": 5.202295409181641,
+     "reportedCpu": 0.28899766426773155,
+     "idleWakeups": 255,
+     "workingSetKb": 70208
+    },
+    "browser": {
+     "cpu": 0.10938123752495976,
+     "reportedCpu": 0.0060763230528156666,
+     "idleWakeups": 3,
+     "workingSetKb": 115824
+    },
+    "load": [
+     10.2353515625,
+     13.4248046875,
+     16.72412109375
+    ]
+   },
+   {
+    "t": 53,
+    "renderer": {
+     "cpu": 4.924875124875154,
+     "reportedCpu": 0.27338268174114455,
+     "idleWakeups": 82,
+     "workingSetKb": 150016
+    },
+    "gpu": {
+     "cpu": 3.4025974025973786,
+     "reportedCpu": 0.18886338179680828,
+     "idleWakeups": 176,
+     "workingSetKb": 70240
+    },
+    "browser": {
+     "cpu": 0.22917082917081993,
+     "reportedCpu": 0.01272074569521426,
+     "idleWakeups": 3,
+     "workingSetKb": 115968
+    },
+    "load": [
+     10.2353515625,
+     13.4248046875,
+     16.72412109375
+    ]
+   },
+   {
+    "t": 54,
+    "renderer": {
+     "cpu": 4.807884231536934,
+     "reportedCpu": 0.2671700055291852,
+     "idleWakeups": 63,
+     "workingSetKb": 152848
+    },
+    "gpu": {
+     "cpu": 3.3837325349301692,
+     "reportedCpu": 0.1880303656978486,
+     "idleWakeups": 177,
+     "workingSetKb": 70304
+    },
+    "browser": {
+     "cpu": 0.08023952095808652,
+     "reportedCpu": 0.004458703422354342,
+     "idleWakeups": 2,
+     "workingSetKb": 115984
+    },
+    "load": [
+     10.2353515625,
+     13.4248046875,
+     16.72412109375
+    ]
+   },
+   {
+    "t": 55,
+    "renderer": {
+     "cpu": 3.9698602794411264,
+     "reportedCpu": 0.220584997757994,
+     "idleWakeups": 61,
+     "workingSetKb": 150544
+    },
+    "gpu": {
+     "cpu": 3.2494011976047905,
+     "reportedCpu": 0.1805549039630246,
+     "idleWakeups": 202,
+     "workingSetKb": 69904
+    },
+    "browser": {
+     "cpu": 0.0767465069860299,
+     "reportedCpu": 0.004264524755039376,
+     "idleWakeups": 2,
+     "workingSetKb": 115952
+    },
+    "load": [
+     10.85693359375,
+     13.50048828125,
+     16.7314453125
+    ]
+   },
+   {
+    "t": 56,
+    "renderer": {
+     "cpu": 3.600998003991966,
+     "reportedCpu": 0.20005504535475532,
+     "idleWakeups": 55,
+     "workingSetKb": 149616
+    },
+    "gpu": {
+     "cpu": 3.050000000000006,
+     "reportedCpu": 0.16944359891750374,
+     "idleWakeups": 130,
+     "workingSetKb": 70832
+    },
+    "browser": {
+     "cpu": 0.21816367265469275,
+     "reportedCpu": 0.012120155652516802,
+     "idleWakeups": 3,
+     "workingSetKb": 117568
+    },
+    "load": [
+     10.85693359375,
+     13.50048828125,
+     16.7314453125
+    ]
+   },
+   {
+    "t": 57,
+    "renderer": {
+     "cpu": 3.5412175648702746,
+     "reportedCpu": 0.19683724600267782,
+     "idleWakeups": 41,
+     "workingSetKb": 150544
+    },
+    "gpu": {
+     "cpu": 9.822155688622722,
+     "reportedCpu": 0.5459679156061349,
+     "idleWakeups": 251,
+     "workingSetKb": 70432
+    },
+    "browser": {
+     "cpu": 0.15099800399201463,
+     "reportedCpu": 0.00839302476957458,
+     "idleWakeups": 4,
+     "workingSetKb": 116320
+    },
+    "load": [
+     10.85693359375,
+     13.50048828125,
+     16.7314453125
+    ]
+   },
+   {
+    "t": 58,
+    "renderer": {
+     "cpu": 2.685914085914105,
+     "reportedCpu": 0.1491633570110606,
+     "idleWakeups": 119,
+     "workingSetKb": 151184
+    },
+    "gpu": {
+     "cpu": 2.3794205794206134,
+     "reportedCpu": 0.1321374940056024,
+     "idleWakeups": 142,
+     "workingSetKb": 70752
+    },
+    "browser": {
+     "cpu": 0.04805194805194343,
+     "reportedCpu": 0.002668491670866351,
+     "idleWakeups": 2,
+     "workingSetKb": 116384
+    },
+    "load": [
+     10.85693359375,
+     13.50048828125,
+     16.7314453125
+    ]
+   },
+   {
+    "t": 59,
+    "renderer": {
+     "cpu": 9.069930069930086,
+     "reportedCpu": 0.5036988215034293,
+     "idleWakeups": 72,
+     "workingSetKb": 168336
+    },
+    "gpu": {
+     "cpu": 3.860139860139817,
+     "reportedCpu": 0.2143708349144847,
+     "idleWakeups": 253,
+     "workingSetKb": 70640
+    },
+    "browser": {
+     "cpu": 0.04605394605395052,
+     "reportedCpu": 0.002557354357559856,
+     "idleWakeups": 2,
+     "workingSetKb": 116400
+    },
+    "load": [
+     10.85693359375,
+     13.50048828125,
+     16.7314453125
+    ]
+   },
+   {
+    "t": 60,
+    "renderer": {
+     "cpu": 4.634031936127695,
+     "reportedCpu": 0.257595068518746,
+     "idleWakeups": 79,
+     "workingSetKb": 166800
+    },
+    "gpu": {
+     "cpu": 3.4558882235529045,
+     "reportedCpu": 0.19210537235977163,
+     "idleWakeups": 185,
+     "workingSetKb": 70512
+    },
+    "browser": {
+     "cpu": 0.034530938123748245,
+     "reportedCpu": 0.0019196441401420116,
+     "idleWakeups": 2,
+     "workingSetKb": 116416
+    },
+    "load": [
+     10.6279296875,
+     13.40869140625,
+     16.68017578125
+    ]
+   }
+  ],
+  "callbacks": 1437,
+  "frames": 1437
+ },
+ "hold": {
+  "rows": [
+   {
+    "t": 1,
+    "renderer": {
+     "cpu": 3.388423153692635,
+     "reportedCpu": 0.188215864171476,
+     "idleWakeups": 79,
+     "workingSetKb": 157568
+    },
+    "gpu": {
+     "cpu": 3.3375249500997977,
+     "reportedCpu": 0.18538826484855117,
+     "idleWakeups": 251,
+     "workingSetKb": 69984
+    },
+    "browser": {
+     "cpu": 0.10668662674651673,
+     "reportedCpu": 0.005925952534506062,
+     "idleWakeups": 2,
+     "workingSetKb": 119456
+    },
+    "load": [
+     10.6279296875,
+     13.40869140625,
+     16.68017578125
+    ]
+   },
+   {
+    "t": 2,
+    "renderer": {
+     "cpu": 8.795608782435117,
+     "reportedCpu": 0.48887912595077704,
+     "idleWakeups": 81,
+     "workingSetKb": 173232
+    },
+    "gpu": {
+     "cpu": 3.4160678642714415,
+     "reportedCpu": 0.18987307365837136,
+     "idleWakeups": 254,
+     "workingSetKb": 69456
+    },
+    "browser": {
+     "cpu": 0.050399201596804166,
+     "reportedCpu": 0.0028013255539690624,
+     "idleWakeups": 2,
+     "workingSetKb": 117264
+    },
+    "load": [
+     10.6279296875,
+     13.40869140625,
+     16.68017578125
+    ]
+   },
+   {
+    "t": 3,
+    "renderer": {
+     "cpu": 3.442057942057977,
+     "reportedCpu": 0.1911418047514341,
+     "idleWakeups": 98,
+     "workingSetKb": 164816
+    },
+    "gpu": {
+     "cpu": 3.4136863136863314,
+     "reportedCpu": 0.1895640210583543,
+     "idleWakeups": 251,
+     "workingSetKb": 69392
+    },
+    "browser": {
+     "cpu": 0.11258741258741152,
+     "reportedCpu": 0.006251908302090434,
+     "idleWakeups": 3,
+     "workingSetKb": 118432
+    },
+    "load": [
+     12.01904296875,
+     13.65087890625,
+     16.74609375
+    ]
+   },
+   {
+    "t": 4,
+    "renderer": {
+     "cpu": 3.5244755244754558,
+     "reportedCpu": 0.1958464563781995,
+     "idleWakeups": 88,
+     "workingSetKb": 159296
+    },
+    "gpu": {
+     "cpu": 3.3729270729270717,
+     "reportedCpu": 0.18742902644601747,
+     "idleWakeups": 255,
+     "workingSetKb": 68640
+    },
+    "browser": {
+     "cpu": 0.059340659340657693,
+     "reportedCpu": 0.0032976026428786272,
+     "idleWakeups": 3,
+     "workingSetKb": 117392
+    },
+    "load": [
+     12.01904296875,
+     13.65087890625,
+     16.74609375
+    ]
+   },
+   {
+    "t": 5,
+    "renderer": {
+     "cpu": 8.615084915084973,
+     "reportedCpu": 0.47886793990886756,
+     "idleWakeups": 81,
+     "workingSetKb": 171232
+    },
+    "gpu": {
+     "cpu": 3.511788211788189,
+     "reportedCpu": 0.1951993823452423,
+     "idleWakeups": 256,
+     "workingSetKb": 68256
+    },
+    "browser": {
+     "cpu": 0.05264735264734708,
+     "reportedCpu": 0.002926297071459619,
+     "idleWakeups": 3,
+     "workingSetKb": 117328
+    },
+    "load": [
+     12.01904296875,
+     13.65087890625,
+     16.74609375
+    ]
+   },
+   {
+    "t": 6,
+    "renderer": {
+     "cpu": 3.511688311688319,
+     "reportedCpu": 0.19501995636905595,
+     "idleWakeups": 86,
+     "workingSetKb": 158928
+    },
+    "gpu": {
+     "cpu": 3.3035964035964276,
+     "reportedCpu": 0.18346275421483335,
+     "idleWakeups": 255,
+     "workingSetKb": 68352
+    },
+    "browser": {
+     "cpu": 0.04405594405594653,
+     "reportedCpu": 0.0024466016702799813,
+     "idleWakeups": 2,
+     "workingSetKb": 117296
+    },
+    "load": [
+     12.01904296875,
+     13.65087890625,
+     16.74609375
+    ]
+   },
+   {
+    "t": 7,
+    "renderer": {
+     "cpu": 3.61197604790417,
+     "reportedCpu": 0.2007003884577313,
+     "idleWakeups": 91,
+     "workingSetKb": 158272
+    },
+    "gpu": {
+     "cpu": 3.3281437125748212,
+     "reportedCpu": 0.18493064767983242,
+     "idleWakeups": 248,
+     "workingSetKb": 68576
+    },
+    "browser": {
+     "cpu": 0.11037924151697119,
+     "reportedCpu": 0.006133355337993352,
+     "idleWakeups": 3,
+     "workingSetKb": 118112
+    },
+    "load": [
+     12.01904296875,
+     13.65087890625,
+     16.74609375
+    ]
+   },
+   {
+    "t": 8,
+    "renderer": {
+     "cpu": 3.4214785214785195,
+     "reportedCpu": 0.1901239255602852,
+     "idleWakeups": 90,
+     "workingSetKb": 158032
+    },
+    "gpu": {
+     "cpu": 3.301098901098931,
+     "reportedCpu": 0.18343433213005209,
+     "idleWakeups": 254,
+     "workingSetKb": 68272
+    },
+    "browser": {
+     "cpu": 0.05024975024975337,
+     "reportedCpu": 0.0027922162558722584,
+     "idleWakeups": 2,
+     "workingSetKb": 117216
+    },
+    "load": [
+     11.85693359375,
+     13.58984375,
+     16.70654296875
+    ]
+   },
+   {
+    "t": 9,
+    "renderer": {
+     "cpu": 9.092500000000037,
+     "reportedCpu": 0.5048657565146145,
+     "idleWakeups": 92,
+     "workingSetKb": 161904
+    },
+    "gpu": {
+     "cpu": 3.7582000000000004,
+     "reportedCpu": 0.20867849796346621,
+     "idleWakeups": 256,
+     "workingSetKb": 68320
+    },
+    "browser": {
+     "cpu": 0.16879999999999118,
+     "reportedCpu": 0.009372960076298559,
+     "idleWakeups": 4,
+     "workingSetKb": 118608
+    },
+    "load": [
+     11.85693359375,
+     13.58984375,
+     16.70654296875
+    ]
+   },
+   {
+    "t": 10,
+    "renderer": {
+     "cpu": 4.388511488511433,
+     "reportedCpu": 0.24382373157709644,
+     "idleWakeups": 94,
+     "workingSetKb": 154416
+    },
+    "gpu": {
+     "cpu": 4.020379620379615,
+     "reportedCpu": 0.22337562283910836,
+     "idleWakeups": 259,
+     "workingSetKb": 66736
+    },
+    "browser": {
+     "cpu": 0.12787212787213376,
+     "reportedCpu": 0.007105256379854111,
+     "idleWakeups": 3,
+     "workingSetKb": 111600
+    },
+    "load": [
+     11.85693359375,
+     13.58984375,
+     16.70654296875
+    ]
+   },
+   {
+    "t": 11,
+    "renderer": {
+     "cpu": 3.950598802395274,
+     "reportedCpu": 0.21952569141026498,
+     "idleWakeups": 86,
+     "workingSetKb": 152880
+    },
+    "gpu": {
+     "cpu": 3.910878243512982,
+     "reportedCpu": 0.21731287119730203,
+     "idleWakeups": 253,
+     "workingSetKb": 66960
+    },
+    "browser": {
+     "cpu": 0.11946107784431173,
+     "reportedCpu": 0.006637574460609739,
+     "idleWakeups": 3,
+     "workingSetKb": 113536
+    },
+    "load": [
+     11.85693359375,
+     13.58984375,
+     16.70654296875
+    ]
+   },
+   {
+    "t": 12,
+    "renderer": {
+     "cpu": 9.494805194805151,
+     "reportedCpu": 0.5271858218114918,
+     "idleWakeups": 76,
+     "workingSetKb": 170896
+    },
+    "gpu": {
+     "cpu": 3.6371628371628146,
+     "reportedCpu": 0.20194799273413222,
+     "idleWakeups": 248,
+     "workingSetKb": 67056
+    },
+    "browser": {
+     "cpu": 0.06023976023976226,
+     "reportedCpu": 0.003344678616321433,
+     "idleWakeups": 2,
+     "workingSetKb": 112432
+    },
+    "load": [
+     11.85693359375,
+     13.58984375,
+     16.70654296875
+    ]
+   },
+   {
+    "t": 13,
+    "renderer": {
+     "cpu": 3.622754491017942,
+     "reportedCpu": 0.2013738690610519,
+     "idleWakeups": 89,
+     "workingSetKb": 171152
+    },
+    "gpu": {
+     "cpu": 3.550199600798433,
+     "reportedCpu": 0.19733769137146173,
+     "idleWakeups": 253,
+     "workingSetKb": 66816
+    },
+    "browser": {
+     "cpu": 0.05209580838322469,
+     "reportedCpu": 0.002895627602320496,
+     "idleWakeups": 2,
+     "workingSetKb": 112432
+    },
+    "load": [
+     11.7080078125,
+     13.52978515625,
+     16.6669921875
+    ]
+   },
+   {
+    "t": 14,
+    "renderer": {
+     "cpu": 3.546653346653361,
+     "reportedCpu": 0.19701759906236005,
+     "idleWakeups": 100,
+     "workingSetKb": 173776
+    },
+    "gpu": {
+     "cpu": 3.39900099900096,
+     "reportedCpu": 0.18881565789248786,
+     "idleWakeups": 256,
+     "workingSetKb": 66832
+    },
+    "browser": {
+     "cpu": 0.05584415584416456,
+     "reportedCpu": 0.003102223767229551,
+     "idleWakeups": 3,
+     "workingSetKb": 112640
+    },
+    "load": [
+     11.7080078125,
+     13.52978515625,
+     16.6669921875
+    ]
+   },
+   {
+    "t": 15,
+    "renderer": {
+     "cpu": 3.362737262737302,
+     "reportedCpu": 0.18681332464449638,
+     "idleWakeups": 81,
+     "workingSetKb": 166064
+    },
+    "gpu": {
+     "cpu": 3.3580419580419614,
+     "reportedCpu": 0.186555091027052,
+     "idleWakeups": 264,
+     "workingSetKb": 67008
+    },
+    "browser": {
+     "cpu": 0.1911088911088854,
+     "reportedCpu": 0.010617224256866453,
+     "idleWakeups": 5,
+     "workingSetKb": 114544
+    },
+    "load": [
+     11.7080078125,
+     13.52978515625,
+     16.6669921875
+    ]
+   },
+   {
+    "t": 16,
+    "renderer": {
+     "cpu": 8.815169660678617,
+     "reportedCpu": 0.48982403977507843,
+     "idleWakeups": 76,
+     "workingSetKb": 169488
+    },
+    "gpu": {
+     "cpu": 3.431237524950122,
+     "reportedCpu": 0.19066160202550153,
+     "idleWakeups": 254,
+     "workingSetKb": 66608
+    },
+    "browser": {
+     "cpu": 0.13333333333333372,
+     "reportedCpu": 0.007408864040357458,
+     "idleWakeups": 2,
+     "workingSetKb": 113344
+    },
+    "load": [
+     11.7080078125,
+     13.52978515625,
+     16.6669921875
+    ]
+   },
+   {
+    "t": 17,
+    "renderer": {
+     "cpu": 3.384815184815204,
+     "reportedCpu": 0.18809376775765715,
+     "idleWakeups": 99,
+     "workingSetKb": 171040
+    },
+    "gpu": {
+     "cpu": 3.1804195804195565,
+     "reportedCpu": 0.17673199688504027,
+     "idleWakeups": 252,
+     "workingSetKb": 66592
+    },
+    "browser": {
+     "cpu": 0.05634365634365724,
+     "reportedCpu": 0.003130894366621735,
+     "idleWakeups": 2,
+     "workingSetKb": 113232
+    },
+    "load": [
+     11.7080078125,
+     13.52978515625,
+     16.6669921875
+    ]
+   },
+   {
+    "t": 18,
+    "renderer": {
+     "cpu": 3.5300999999999583,
+     "reportedCpu": 0.19599064468213606,
+     "idleWakeups": 76,
+     "workingSetKb": 161120
+    },
+    "gpu": {
+     "cpu": 3.3061000000000007,
+     "reportedCpu": 0.18355419687363247,
+     "idleWakeups": 253,
+     "workingSetKb": 66496
+    },
+    "browser": {
+     "cpu": 0.05079999999999529,
+     "reportedCpu": 0.002820434067023729,
+     "idleWakeups": 2,
+     "workingSetKb": 112784
+    },
+    "load": [
+     11.41064453125,
+     13.4375,
+     16.61572265625
+    ]
+   },
+   {
+    "t": 19,
+    "renderer": {
+     "cpu": 4.336526946107811,
+     "reportedCpu": 0.24090445952675343,
+     "idleWakeups": 81,
+     "workingSetKb": 151040
+    },
+    "gpu": {
+     "cpu": 3.946007984031935,
+     "reportedCpu": 0.21923973234554298,
+     "idleWakeups": 257,
+     "workingSetKb": 66768
+    },
+    "browser": {
+     "cpu": 0.18862275449102378,
+     "reportedCpu": 0.010482138436104878,
+     "idleWakeups": 4,
+     "workingSetKb": 115280
+    },
+    "load": [
+     11.41064453125,
+     13.4375,
+     16.61572265625
+    ]
+   },
+   {
+    "t": 20,
+    "renderer": {
+     "cpu": 13.714755732801551,
+     "reportedCpu": 0.7621633984711853,
+     "idleWakeups": 69,
+     "workingSetKb": 170896
+    },
+    "gpu": {
+     "cpu": 4.6757726819541485,
+     "reportedCpu": 0.2598322442629198,
+     "idleWakeups": 253,
+     "workingSetKb": 66560
+    },
+    "browser": {
+     "cpu": 0.13778664007976016,
+     "reportedCpu": 0.0076576305517960025,
+     "idleWakeups": 3,
+     "workingSetKb": 113376
+    },
+    "load": [
+     11.41064453125,
+     13.4375,
+     16.61572265625
+    ]
+   }
+  ],
+  "callbacks": 571,
+  "frames": 571
+ },
+ "retint": {
+  "moving": {
+   "from": "coral",
+   "to": "jade",
+   "before": {
+    "layered": 5.885056583368737
+   },
+   "after": {
+    "layered": 172.44565631912133
+   },
+   "expected": {
+    "layered": 172.45508982035926
+   },
+   "framesToFollow": {
+    "layered": 1
+   }
+  },
+  "still": {
+   "from": "coral",
+   "to": "jade",
+   "before": {
+    "layered": 5.872897343185059
+   },
+   "after": {
+    "layered": 172.4500164197268
+   },
+   "expected": {
+    "layered": 172.45508982035926
+   },
+   "framesToFollow": {
+    "layered": 1
+   }
+  }
+ },
+ "dials": [
+  {
+   "bounciness": 0,
+   "expressiveness": 0,
+   "from": "idle",
+   "to": "approval",
+   "key": "spread",
+   "start": 1,
+   "target": 0.909,
+   "frames": 182,
+   "amplitude": 0.09099999999999997,
+   "overshoot": 0
+  },
+  {
+   "bounciness": 0,
+   "expressiveness": 0,
+   "from": "idle",
+   "to": "input",
+   "key": "lift",
+   "start": 0,
+   "target": -0.041999999999999996,
+   "frames": 182,
+   "amplitude": 0.041999999999999996,
+   "overshoot": 0
+  },
+  {
+   "bounciness": 0,
+   "expressiveness": 0,
+   "from": "idle",
+   "to": "error",
+   "key": "sink",
+   "start": 0,
+   "target": 0.24499999999999997,
+   "frames": 180,
+   "amplitude": 0.24499999999999997,
+   "overshoot": 0
+  },
+  {
+   "bounciness": 0,
+   "expressiveness": 0,
+   "from": "idle",
+   "to": "done",
+   "key": "swirl",
+   "start": 6.96,
+   "target": 7.31,
+   "frames": 181,
+   "amplitude": 0.34999999999999964,
+   "overshoot": 0.0073643134108739485
+  },
+  {
+   "bounciness": 0,
+   "expressiveness": 1,
+   "from": "idle",
+   "to": "approval",
+   "key": "spread",
+   "start": 1,
+   "target": 0.74,
+   "frames": 181,
+   "amplitude": 0.26,
+   "overshoot": 0.002029075071532724
+  },
+  {
+   "bounciness": 0,
+   "expressiveness": 1,
+   "from": "idle",
+   "to": "input",
+   "key": "lift",
+   "start": 0,
+   "target": -0.12,
+   "frames": 181,
+   "amplitude": 0.12,
+   "overshoot": 0
+  },
+  {
+   "bounciness": 0,
+   "expressiveness": 1,
+   "from": "idle",
+   "to": "error",
+   "key": "sink",
+   "start": 0,
+   "target": 0.7,
+   "frames": 181,
+   "amplitude": 0.7,
+   "overshoot": 0
+  },
+  {
+   "bounciness": 0,
+   "expressiveness": 1,
+   "from": "idle",
+   "to": "done",
+   "key": "swirl",
+   "start": 8.309999999999999,
+   "target": 9.309999999999999,
+   "frames": 181,
+   "amplitude": 1,
+   "overshoot": 0.008632707190210809
+  },
+  {
+   "bounciness": 1,
+   "expressiveness": 0,
+   "from": "idle",
+   "to": "approval",
+   "key": "spread",
+   "start": 1,
+   "target": 0.909,
+   "frames": 181,
+   "amplitude": 0.09099999999999997,
+   "overshoot": 0.06406608049707971
+  },
+  {
+   "bounciness": 1,
+   "expressiveness": 0,
+   "from": "idle",
+   "to": "input",
+   "key": "lift",
+   "start": 0,
+   "target": -0.041999999999999996,
+   "frames": 182,
+   "amplitude": 0.041999999999999996,
+   "overshoot": 0.058355502901050516
+  },
+  {
+   "bounciness": 1,
+   "expressiveness": 0,
+   "from": "idle",
+   "to": "error",
+   "key": "sink",
+   "start": 0,
+   "target": 0.24499999999999997,
+   "frames": 181,
+   "amplitude": 0.24499999999999997,
+   "overshoot": 0
+  },
+  {
+   "bounciness": 1,
+   "expressiveness": 0,
+   "from": "idle",
+   "to": "done",
+   "key": "swirl",
+   "start": 9.659999999999998,
+   "target": 10.009999999999998,
+   "frames": 182,
+   "amplitude": 0.34999999999999964,
+   "overshoot": 0.3029693615919934
+  },
+  {
+   "bounciness": 1,
+   "expressiveness": 1,
+   "from": "idle",
+   "to": "approval",
+   "key": "spread",
+   "start": 1,
+   "target": 0.74,
+   "frames": 182,
+   "amplitude": 0.26,
+   "overshoot": 0.06211877177053882
+  },
+  {
+   "bounciness": 1,
+   "expressiveness": 1,
+   "from": "idle",
+   "to": "input",
+   "key": "lift",
+   "start": 0,
+   "target": -0.12,
+   "frames": 182,
+   "amplitude": 0.12,
+   "overshoot": 0.05979264515526342
+  },
+  {
+   "bounciness": 1,
+   "expressiveness": 1,
+   "from": "idle",
+   "to": "error",
+   "key": "sink",
+   "start": 0,
+   "target": 0.7,
+   "frames": 181,
+   "amplitude": 0.7,
+   "overshoot": 0
+  },
+  {
+   "bounciness": 1,
+   "expressiveness": 1,
+   "from": "idle",
+   "to": "done",
+   "key": "swirl",
+   "start": 11.009999999999998,
+   "target": 12.009999999999998,
+   "frames": 181,
+   "amplitude": 1,
+   "overshoot": 0.30296936159199284
+  }
+ ],
+ "reduced": {
+  "setting": true,
+  "rows": [
+   {
+    "t": 1,
+    "renderer": {
+     "cpu": 2.332047477744847,
+     "reportedCpu": 0.12961986200490375,
+     "idleWakeups": 7,
+     "workingSetKb": 135120
+    },
+    "gpu": {
+     "cpu": 0.7696340257170716,
+     "reportedCpu": 0.04277458109111739,
+     "idleWakeups": 69,
+     "workingSetKb": 66304
+    },
+    "browser": {
+     "cpu": 0.21533135509397583,
+     "reportedCpu": 0.01196675912458512,
+     "idleWakeups": 2,
+     "workingSetKb": 113408
+    },
+    "load": [
+     8.767578125,
+     12.576171875,
+     16.17431640625
+    ]
+   },
+   {
+    "t": 2,
+    "renderer": {
+     "cpu": 1.2188811188811317,
+     "reportedCpu": 0.06768248642855479,
+     "idleWakeups": 10,
+     "workingSetKb": 134368
+    },
+    "gpu": {
+     "cpu": 0.5516483516483545,
+     "reportedCpu": 0.03063118774122338,
+     "idleWakeups": 37,
+     "workingSetKb": 66224
+    },
+    "browser": {
+     "cpu": 0.09050949050948676,
+     "reportedCpu": 0.0050253580900444334,
+     "idleWakeups": 3,
+     "workingSetKb": 111632
+    },
+    "load": [
+     8.767578125,
+     12.576171875,
+     16.17431640625
+    ]
+   },
+   {
+    "t": 3,
+    "renderer": {
+     "cpu": 0.7946107784431161,
+     "reportedCpu": 0.0441710080409875,
+     "idleWakeups": 8,
+     "workingSetKb": 133904
+    },
+    "gpu": {
+     "cpu": 0.41846307385228454,
+     "reportedCpu": 0.023261599066562458,
+     "idleWakeups": 37,
+     "workingSetKb": 66480
+    },
+    "browser": {
+     "cpu": 0.09720558882235832,
+     "reportedCpu": 0.005403465207842014,
+     "idleWakeups": 4,
+     "workingSetKb": 113024
+    },
+    "load": [
+     8.767578125,
+     12.576171875,
+     16.17431640625
+    ]
+   },
+   {
+    "t": 4,
+    "renderer": {
+     "cpu": 0.9648351648351594,
+     "reportedCpu": 0.05361320112666549,
+     "idleWakeups": 9,
+     "workingSetKb": 134976
+    },
+    "gpu": {
+     "cpu": 0.448951048951071,
+     "reportedCpu": 0.024946883787822925,
+     "idleWakeups": 37,
+     "workingSetKb": 66080
+    },
+    "browser": {
+     "cpu": 0.046053946053939435,
+     "reportedCpu": 0.0025590766451781943,
+     "idleWakeups": 2,
+     "workingSetKb": 111440
+    },
+    "load": [
+     8.767578125,
+     12.576171875,
+     16.17431640625
+    ]
+   },
+   {
+    "t": 5,
+    "renderer": {
+     "cpu": 1.223676323676297,
+     "reportedCpu": 0.06794468573710749,
+     "idleWakeups": 12,
+     "workingSetKb": 138560
+    },
+    "gpu": {
+     "cpu": 0.7984015984015762,
+     "reportedCpu": 0.044334960612781055,
+     "idleWakeups": 70,
+     "workingSetKb": 66032
+    },
+    "browser": {
+     "cpu": 0.04505494505494298,
+     "reportedCpu": 0.0025020177025241864,
+     "idleWakeups": 2,
+     "workingSetKb": 110464
+    },
+    "load": [
+     8.767578125,
+     12.576171875,
+     16.17431640625
+    ]
+   },
+   {
+    "t": 6,
+    "renderer": {
+     "cpu": 1.305394605394644,
+     "reportedCpu": 0.07251619946522148,
+     "idleWakeups": 13,
+     "workingSetKb": 137856
+    },
+    "gpu": {
+     "cpu": 1.364635364635343,
+     "reportedCpu": 0.07580482134202059,
+     "idleWakeups": 39,
+     "workingSetKb": 66672
+    },
+    "browser": {
+     "cpu": 0.12967032967033182,
+     "reportedCpu": 0.00720308687233533,
+     "idleWakeups": 2,
+     "workingSetKb": 110864
+    },
+    "load": [
+     8.5458984375,
+     12.466796875,
+     16.1142578125
+    ]
+   },
+   {
+    "t": 7,
+    "renderer": {
+     "cpu": 1.1405594405594195,
+     "reportedCpu": 0.06336574271565915,
+     "idleWakeups": 11,
+     "workingSetKb": 136128
+    },
+    "gpu": {
+     "cpu": 0.4972027972028204,
+     "reportedCpu": 0.027622874337400672,
+     "idleWakeups": 36,
+     "workingSetKb": 66192
+    },
+    "browser": {
+     "cpu": 0.38881118881118953,
+     "reportedCpu": 0.021600794234341757,
+     "idleWakeups": 4,
+     "workingSetKb": 112528
+    },
+    "load": [
+     8.5458984375,
+     12.466796875,
+     16.1142578125
+    ]
+   },
+   {
+    "t": 8,
+    "renderer": {
+     "cpu": 1.8437125748503318,
+     "reportedCpu": 0.10246191455029069,
+     "idleWakeups": 11,
+     "workingSetKb": 136208
+    },
+    "gpu": {
+     "cpu": 0.5671656686627072,
+     "reportedCpu": 0.03151832588495894,
+     "idleWakeups": 36,
+     "workingSetKb": 65936
+    },
+    "browser": {
+     "cpu": 0.0749500998004049,
+     "reportedCpu": 0.004165029216764869,
+     "idleWakeups": 3,
+     "workingSetKb": 110000
+    },
+    "load": [
+     8.5458984375,
+     12.466796875,
+     16.1142578125
+    ]
+   },
+   {
+    "t": 9,
+    "renderer": {
+     "cpu": 1.6310689310688848,
+     "reportedCpu": 0.09063431698240738,
+     "idleWakeups": 9,
+     "workingSetKb": 137264
+    },
+    "gpu": {
+     "cpu": 0.8207792207792209,
+     "reportedCpu": 0.04560859608791934,
+     "idleWakeups": 68,
+     "workingSetKb": 65744
+    },
+    "browser": {
+     "cpu": 0.170429570429569,
+     "reportedCpu": 0.00947030570657529,
+     "idleWakeups": 2,
+     "workingSetKb": 110656
+    },
+    "load": [
+     8.5458984375,
+     12.466796875,
+     16.1142578125
+    ]
+   },
+   {
+    "t": 10,
+    "renderer": {
+     "cpu": 9.804595404595451,
+     "reportedCpu": 0.5444104076998483,
+     "idleWakeups": 11,
+     "workingSetKb": 163488
+    },
+    "gpu": {
+     "cpu": 0.5194805194804624,
+     "reportedCpu": 0.02884510202401643,
+     "idleWakeups": 39,
+     "workingSetKb": 65600
+    },
+    "browser": {
+     "cpu": 0.04945054945055177,
+     "reportedCpu": 0.002745856502537671,
+     "idleWakeups": 2,
+     "workingSetKb": 109808
+    },
+    "load": [
+     8.5458984375,
+     12.466796875,
+     16.1142578125
+    ]
+   },
+   {
+    "t": 11,
+    "renderer": {
+     "cpu": 1.4811377245508643,
+     "reportedCpu": 0.08232453740499479,
+     "idleWakeups": 9,
+     "workingSetKb": 155072
+    },
+    "gpu": {
+     "cpu": 0.7562874251497533,
+     "reportedCpu": 0.04203644090135714,
+     "idleWakeups": 39,
+     "workingSetKb": 65968
+    },
+    "browser": {
+     "cpu": 0.15169660678642372,
+     "reportedCpu": 0.008431720977489413,
+     "idleWakeups": 3,
+     "workingSetKb": 112352
+    },
+    "load": [
+     8.181640625,
+     12.326171875,
+     16.04296875
+    ]
+   },
+   {
+    "t": 12,
+    "renderer": {
+     "cpu": 1.0321999999999498,
+     "reportedCpu": 0.05727359700494932,
+     "idleWakeups": 23,
+     "workingSetKb": 149232
+    },
+    "gpu": {
+     "cpu": 0.5110999999999422,
+     "reportedCpu": 0.02836562496947546,
+     "idleWakeups": 36,
+     "workingSetKb": 65920
+    },
+    "browser": {
+     "cpu": 0.09580000000000144,
+     "reportedCpu": 0.005317553410327954,
+     "idleWakeups": 3,
+     "workingSetKb": 112528
+    },
+    "load": [
+     8.181640625,
+     12.326171875,
+     16.04296875
+    ]
+   },
+   {
+    "t": 13,
+    "renderer": {
+     "cpu": 1.383349950149604,
+     "reportedCpu": 0.07695696998861204,
+     "idleWakeups": 9,
+     "workingSetKb": 150448
+    },
+    "gpu": {
+     "cpu": 1.0232303090727952,
+     "reportedCpu": 0.05690837003848343,
+     "idleWakeups": 68,
+     "workingSetKb": 66992
+    },
+    "browser": {
+     "cpu": 0.1268195413758664,
+     "reportedCpu": 0.007051984435072846,
+     "idleWakeups": 3,
+     "workingSetKb": 111040
+    },
+    "load": [
+     8.181640625,
+     12.326171875,
+     16.04296875
+    ]
+   },
+   {
+    "t": 14,
+    "renderer": {
+     "cpu": 0.8080919080919094,
+     "reportedCpu": 0.04486127887643266,
+     "idleWakeups": 11,
+     "workingSetKb": 141360
+    },
+    "gpu": {
+     "cpu": 0.5087912087912546,
+     "reportedCpu": 0.028247835515843304,
+     "idleWakeups": 35,
+     "workingSetKb": 66624
+    },
+    "browser": {
+     "cpu": 0.05294705294705599,
+     "reportedCpu": 0.00293983771873918,
+     "idleWakeups": 2,
+     "workingSetKb": 109440
+    },
+    "load": [
+     8.181640625,
+     12.326171875,
+     16.04296875
+    ]
+   },
+   {
+    "t": 15,
+    "renderer": {
+     "cpu": 0.813772455089842,
+     "reportedCpu": 0.045205475351040976,
+     "idleWakeups": 11,
+     "workingSetKb": 137040
+    },
+    "gpu": {
+     "cpu": 0.3852295409181168,
+     "reportedCpu": 0.02139884350892692,
+     "idleWakeups": 38,
+     "workingSetKb": 65776
+    },
+    "browser": {
+     "cpu": 0.15039920159681,
+     "reportedCpu": 0.008354577354848782,
+     "idleWakeups": 3,
+     "workingSetKb": 108432
+    },
+    "load": [
+     8.181640625,
+     12.326171875,
+     16.04296875
+    ]
+   },
+   {
+    "t": 16,
+    "renderer": {
+     "cpu": 0.8492507492507363,
+     "reportedCpu": 0.04720309056141416,
+     "idleWakeups": 7,
+     "workingSetKb": 130208
+    },
+    "gpu": {
+     "cpu": 0.4249750249750674,
+     "reportedCpu": 0.02362128647722995,
+     "idleWakeups": 38,
+     "workingSetKb": 65664
+    },
+    "browser": {
+     "cpu": 0.12787212787212265,
+     "reportedCpu": 0.007107564436457319,
+     "idleWakeups": 2,
+     "workingSetKb": 108416
+    },
+    "load": [
+     7.8466796875,
+     12.1875,
+     15.97216796875
+    ]
+   },
+   {
+    "t": 17,
+    "renderer": {
+     "cpu": 1.1855144855144484,
+     "reportedCpu": 0.06580321229689974,
+     "idleWakeups": 8,
+     "workingSetKb": 131584
+    },
+    "gpu": {
+     "cpu": 0.8090909090908727,
+     "reportedCpu": 0.04491247916995927,
+     "idleWakeups": 69,
+     "workingSetKb": 65744
+    },
+    "browser": {
+     "cpu": 0.17922077922078655,
+     "reportedCpu": 0.009948371611273535,
+     "idleWakeups": 4,
+     "workingSetKb": 109040
+    },
+    "load": [
+     7.8466796875,
+     12.1875,
+     15.97216796875
+    ]
+   },
+   {
+    "t": 18,
+    "renderer": {
+     "cpu": 0.7746759720837322,
+     "reportedCpu": 0.04307521797889747,
+     "idleWakeups": 13,
+     "workingSetKb": 125248
+    },
+    "gpu": {
+     "cpu": 0.3684945164507067,
+     "reportedCpu": 0.02048801384670442,
+     "idleWakeups": 37,
+     "workingSetKb": 64432
+    },
+    "browser": {
+     "cpu": 0.26949152542371885,
+     "reportedCpu": 0.01498319421079974,
+     "idleWakeups": 3,
+     "workingSetKb": 109728
+    },
+    "load": [
+     7.8466796875,
+     12.1875,
+     15.97216796875
+    ]
+   },
+   {
+    "t": 19,
+    "renderer": {
+     "cpu": 0.6562874251496921,
+     "reportedCpu": 0.03645699239126602,
+     "idleWakeups": 9,
+     "workingSetKb": 125840
+    },
+    "gpu": {
+     "cpu": 0.42754491017956964,
+     "reportedCpu": 0.02375059875459045,
+     "idleWakeups": 38,
+     "workingSetKb": 63936
+    },
+    "browser": {
+     "cpu": 0.14191616766467408,
+     "reportedCpu": 0.007884082038364541,
+     "idleWakeups": 3,
+     "workingSetKb": 109712
+    },
+    "load": [
+     7.8466796875,
+     12.1875,
+     15.97216796875
+    ]
+   },
+   {
+    "t": 20,
+    "renderer": {
+     "cpu": 0.9927145708583206,
+     "reportedCpu": 0.055130286940202014,
+     "idleWakeups": 9,
+     "workingSetKb": 129760
+    },
+    "gpu": {
+     "cpu": 0.5669660678642762,
+     "reportedCpu": 0.031486111194246415,
+     "idleWakeups": 35,
+     "workingSetKb": 65328
+    },
+    "browser": {
+     "cpu": 0.17295409181636573,
+     "reportedCpu": 0.009605761372711524,
+     "idleWakeups": 2,
+     "workingSetKb": 110544
+    },
+    "load": [
+     7.8466796875,
+     12.1875,
+     15.97216796875
+    ]
+   }
+  ],
+  "callbacks": 38,
+  "frames": 38,
+  "valueChanges": {
+   "layered.density": 6,
+   "layered.spread": 6,
+   "layered.sink": 6,
+   "layered.lift": 6,
+   "layered.swirl": 3,
+   "layered.wash": 6
+  },
+  "steps": 25
+ },
+ "size": 48,
+ "env": {
+  "os": "macos",
+  "osVersion": "macOS 27.0.1 (26A434)",
+  "arch": "arm64",
+  "machine": "Mac17,8",
+  "cpu": "Apple M5 Pro",
+  "cores": 18,
+  "memoryGb": 48,
+  "commit": "f8aa737cb08d",
+  "webChanged": true
+ },
+ "gate": {
+  "maxLoad": 45,
+  "waited": false,
+  "load": 15.37646484375,
+  "loadAtStart": [
+   11.91650390625,
+   15.37646484375,
+   17.86962890625
+  ],
+  "loadAtEnd": [
+   7.69873046875,
+   12.08447265625,
+   15.91357421875
+  ]
+ },
+ "bundle": {
+  "candidate": [
+   {
+    "name": "assets/CandidateLayered-BOGScZsg.js",
+    "bytes": 2962,
+    "gzip": 1530
+   },
+   {
+    "name": "assets/usePose-DQ7obWyu.js",
+    "bytes": 1679,
+    "gzip": 911
+   }
+  ],
+  "route": [
+   {
+    "name": "assets/BuddyRigHarness-C6M1cm9T.js",
+    "bytes": 19927,
+    "gzip": 7973
+   },
+   {
+    "name": "assets/CandidateLayered-BOGScZsg.js",
+    "bytes": 2962,
+    "gzip": 1530
+   },
+   {
+    "name": "assets/lib-Du2jb7_Y.js",
+    "bytes": 283262,
+    "gzip": 70355
+   },
+   {
+    "name": "assets/tailwindcss-CEFBKf7v.js",
+    "bytes": 29848,
+    "gzip": 7898
+   },
+   {
+    "name": "assets/usePose-DQ7obWyu.js",
+    "bytes": 1679,
+    "gzip": 911
+   }
+  ]
+ }
+}

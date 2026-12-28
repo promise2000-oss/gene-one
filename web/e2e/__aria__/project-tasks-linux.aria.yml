@@ -1,0 +1,54 @@
+- navigation:
+  - button "PersonalClaw, Home":
+    - img "PersonalClaw"
+    - text: PersonalClaw
+  - button "Chat"
+  - button "Projects"
+  - button "Library"
+  - group "Chat history":
+    - button "New chat"
+    - button "Open Chat history"
+    - searchbox "Search chats"
+    - 'button "Sort and filter: Recent activity · Active"'
+    - status
+    - text: No chats yet
+  - text: Platform
+  - button "Inbox"
+  - button "Automations"
+  - button "Capabilities"
+  - button "Settings"
+- separator "Resize navigation — arrow keys to resize"
+- main:
+  - button "Collapse sidebar"
+  - button "Open terminal"
+  - button "Notifications"
+  - 'button "Theme: <theme> — switch to <theme>"'
+  - button "Choose a model"
+  - heading "Garden Tasks" [level=#]:
+    - button "Garden"
+    - text: Tasks
+  - button "Search tasks"
+  - 'button "Show: Any status"'
+  - radiogroup "View":
+    - radio "List view" [checked]
+    - radio "Cards view"
+    - radio "Kanban board"
+    - radio "Dependency graph"
+  - button "Rename"
+  - button "All projects"
+  - button "New task"
+  - status
+  - button "Order the soil — Not started"
+  - 'button "Select: Order the soil"'
+  - text: Order the soil High
+  - button "Garden"
+  - button "Plant the beans — In progress"
+  - 'button "Select: Plant the beans"'
+  - text: Plant the beans
+  - button "Garden"
+  - button "Fix the gate latch — Completed"
+  - 'button "Select: Fix the gate latch"'
+  - text: Fix the gate latch Low
+  - button "Garden"
+- contentinfo "Status":
+  - button "<theme> status — Gateway connected"

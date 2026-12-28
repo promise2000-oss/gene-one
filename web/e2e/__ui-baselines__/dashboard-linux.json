@@ -1,0 +1,62 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"New trigger\"",
+        "button \"Open Chat\"",
+        "button \"See all # in Discover\""
+      ],
+      "390": [
+        "button \"New trigger\"",
+        "button \"Open Chat\"",
+        "button \"See all # in Discover\""
+      ],
+      "412": [
+        "button \"New trigger\"",
+        "button \"Open Chat\"",
+        "button \"See all # in Discover\""
+      ],
+      "768": [
+        "button \"New trigger\"",
+        "button \"Open Chat\"",
+        "button \"See all # in Discover\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<h#> \"Good <time of day>, Alex\" clips at #%: #x# in #x#",
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"New trigger\"",
+        "button \"Open Chat\"",
+        "button \"See all # in Discover\""
+      ],
+      "390": [
+        "button \"New trigger\"",
+        "button \"Open Chat\"",
+        "button \"See all # in Discover\""
+      ],
+      "412": [
+        "button \"New trigger\"",
+        "button \"Open Chat\"",
+        "button \"See all # in Discover\""
+      ],
+      "768": [
+        "button \"New trigger\"",
+        "button \"Open Chat\"",
+        "button \"See all # in Discover\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<h#> \"Good <time of day>, Alex\" clips at #%: #x# in #x#",
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

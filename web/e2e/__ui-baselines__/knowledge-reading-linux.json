@@ -1,0 +1,46 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"Library\""
+      ],
+      "390": [
+        "button \"Library\""
+      ],
+      "412": [
+        "button \"Library\""
+      ],
+      "768": [
+        "button \"Library\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<h#> \"Not found\" clips at #%: #x# in #x#",
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"Library\""
+      ],
+      "390": [
+        "button \"Library\""
+      ],
+      "412": [
+        "button \"Library\""
+      ],
+      "768": [
+        "button \"Library\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<h#> \"Not found\" clips at #%: #x# in #x#",
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "a \"AI feedback\"",
+        "a \"Evaluations\"",
+        "a \"Learning\"",
+        "button \"Save\"",
+        "input",
+        "input \"Ablation cadence (days)\"",
+        "input \"Attribution window (days)\"",
+        "input \"Default eval budget (USD)\"",
+        "input \"Judge agreement floor\"",
+        "input \"Minimum verdicts\"",
+        "input \"Retire threshold\"",
+        "input \"Study runs per arm (k)\""
+      ],
+      "390": [
+        "a \"AI feedback\"",
+        "a \"Evaluations\"",
+        "a \"Learning\"",
+        "button \"Save\"",
+        "input",
+        "input \"Ablation cadence (days)\"",
+        "input \"Attribution window (days)\"",
+        "input \"Default eval budget (USD)\"",
+        "input \"Judge agreement floor\"",
+        "input \"Minimum verdicts\"",
+        "input \"Retire threshold\"",
+        "input \"Study runs per arm (k)\""
+      ],
+      "412": [
+        "a \"AI feedback\"",
+        "a \"Evaluations\"",
+        "a \"Learning\"",
+        "button \"Save\"",
+        "input",
+        "input \"Ablation cadence (days)\"",
+        "input \"Attribution window (days)\"",
+        "input \"Default eval budget (USD)\"",
+        "input \"Judge agreement floor\"",
+        "input \"Minimum verdicts\"",
+        "input \"Retire threshold\"",
+        "input \"Study runs per arm (k)\""
+      ],
+      "768": [
+        "a \"AI feedback\"",
+        "a \"Evaluations\"",
+        "a \"Learning\"",
+        "button \"Save\"",
+        "button \"Settings\"",
+        "input",
+        "input \"Ablation cadence (days)\"",
+        "input \"Attribution window (days)\"",
+        "input \"Default eval budget (USD)\"",
+        "input \"Judge agreement floor\"",
+        "input \"Minimum verdicts\"",
+        "input \"Retire threshold\"",
+        "input \"Study runs per arm (k)\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "a \"AI feedback\"",
+        "a \"Evaluations\"",
+        "a \"Learning\"",
+        "button \"Save\"",
+        "input",
+        "input \"Ablation cadence (days)\"",
+        "input \"Attribution window (days)\"",
+        "input \"Default eval budget (USD)\"",
+        "input \"Judge agreement floor\"",
+        "input \"Minimum verdicts\"",
+        "input \"Retire threshold\"",
+        "input \"Study runs per arm (k)\""
+      ],
+      "390": [
+        "a \"AI feedback\"",
+        "a \"Evaluations\"",
+        "a \"Learning\"",
+        "button \"Save\"",
+        "input",
+        "input \"Ablation cadence (days)\"",
+        "input \"Attribution window (days)\"",
+        "input \"Default eval budget (USD)\"",
+        "input \"Judge agreement floor\"",
+        "input \"Minimum verdicts\"",
+        "input \"Retire threshold\"",
+        "input \"Study runs per arm (k)\""
+      ],
+      "412": [
+        "a \"AI feedback\"",
+        "a \"Evaluations\"",
+        "a \"Learning\"",
+        "button \"Save\"",
+        "input",
+        "input \"Ablation cadence (days)\"",
+        "input \"Attribution window (days)\"",
+        "input \"Default eval budget (USD)\"",
+        "input \"Judge agreement floor\"",
+        "input \"Minimum verdicts\"",
+        "input \"Retire threshold\"",
+        "input \"Study runs per arm (k)\""
+      ],
+      "768": [
+        "a \"AI feedback\"",
+        "a \"Evaluations\"",
+        "a \"Learning\"",
+        "button \"Save\"",
+        "button \"Settings\"",
+        "input",
+        "input \"Ablation cadence (days)\"",
+        "input \"Attribution window (days)\"",
+        "input \"Default eval budget (USD)\"",
+        "input \"Judge agreement floor\"",
+        "input \"Minimum verdicts\"",
+        "input \"Retire threshold\"",
+        "input \"Study runs per arm (k)\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

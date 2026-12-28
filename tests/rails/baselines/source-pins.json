@@ -1,0 +1,21 @@
+{
+  "counter": "tests/source_pin_census.py",
+  "rule": 1,
+  "baseline": {
+    "sha": "c705b30264b9f87db6b91429e25a2bc5ee939464",
+    "sites": 906,
+    "getsource": 270,
+    "in": 447,
+    "not_in": 171,
+    "count": 18
+  },
+  "target": 453,
+  "measured": {
+    "sha": "eaa387996267d95478ada48f04e6a3059f3672e2",
+    "sites": 448,
+    "getsource": 128,
+    "in": 225,
+    "not_in": 95,
+    "count": 0
+  }
+}

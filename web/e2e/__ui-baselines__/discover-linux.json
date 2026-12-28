@@ -1,0 +1,116 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"Browse Skills\"",
+        "button \"Open Chat\"",
+        "button \"Open Inbox\"",
+        "button \"Open Library\"",
+        "button \"Open Loops\"",
+        "button \"Open Projects\"",
+        "button \"Open Tasks\"",
+        "button \"Review Memory\"",
+        "button \"Set up a trigger\"",
+        "button \"Start the tour\""
+      ],
+      "390": [
+        "button \"Browse Skills\"",
+        "button \"Open Chat\"",
+        "button \"Open Inbox\"",
+        "button \"Open Library\"",
+        "button \"Open Loops\"",
+        "button \"Open Projects\"",
+        "button \"Open Tasks\"",
+        "button \"Review Memory\"",
+        "button \"Set up a trigger\"",
+        "button \"Start the tour\""
+      ],
+      "412": [
+        "button \"Browse Skills\"",
+        "button \"Open Chat\"",
+        "button \"Open Inbox\"",
+        "button \"Open Library\"",
+        "button \"Open Loops\"",
+        "button \"Open Projects\"",
+        "button \"Open Tasks\"",
+        "button \"Review Memory\"",
+        "button \"Set up a trigger\"",
+        "button \"Start the tour\""
+      ],
+      "768": [
+        "button \"Browse Skills\"",
+        "button \"Open Chat\"",
+        "button \"Open Inbox\"",
+        "button \"Open Library\"",
+        "button \"Open Loops\"",
+        "button \"Open Projects\"",
+        "button \"Open Tasks\"",
+        "button \"Review Memory\"",
+        "button \"Set up a trigger\"",
+        "button \"Start the tour\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"Browse Skills\"",
+        "button \"Open Chat\"",
+        "button \"Open Inbox\"",
+        "button \"Open Library\"",
+        "button \"Open Loops\"",
+        "button \"Open Projects\"",
+        "button \"Open Tasks\"",
+        "button \"Review Memory\"",
+        "button \"Set up a trigger\"",
+        "button \"Start the tour\""
+      ],
+      "390": [
+        "button \"Browse Skills\"",
+        "button \"Open Chat\"",
+        "button \"Open Inbox\"",
+        "button \"Open Library\"",
+        "button \"Open Loops\"",
+        "button \"Open Projects\"",
+        "button \"Open Tasks\"",
+        "button \"Review Memory\"",
+        "button \"Set up a trigger\"",
+        "button \"Start the tour\""
+      ],
+      "412": [
+        "button \"Browse Skills\"",
+        "button \"Open Chat\"",
+        "button \"Open Inbox\"",
+        "button \"Open Library\"",
+        "button \"Open Loops\"",
+        "button \"Open Projects\"",
+        "button \"Open Tasks\"",
+        "button \"Review Memory\"",
+        "button \"Set up a trigger\"",
+        "button \"Start the tour\""
+      ],
+      "768": [
+        "button \"Browse Skills\"",
+        "button \"Open Chat\"",
+        "button \"Open Inbox\"",
+        "button \"Open Library\"",
+        "button \"Open Loops\"",
+        "button \"Open Projects\"",
+        "button \"Open Tasks\"",
+        "button \"Review Memory\"",
+        "button \"Set up a trigger\"",
+        "button \"Start the tour\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

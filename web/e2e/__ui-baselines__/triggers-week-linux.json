@@ -1,0 +1,86 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"Next week\"",
+        "button \"Previous week\"",
+        "td[role=button] \"Fri, Nov 6 08:00\"",
+        "td[role=button] \"Fri, Nov 6 17:00\"",
+        "td[role=button] \"Mon, Nov 2 08:00\"",
+        "td[role=button] \"Sat, Nov 7 22:00\"",
+        "td[role=button] \"Thu, Nov 5 08:00\"",
+        "td[role=button] \"Tue, Nov 3 08:00\"",
+        "td[role=button] \"Tue, Nov 3 22:00\"",
+        "td[role=button] \"Wed, Nov 4 08:00\""
+      ],
+      "390": [
+        "button \"Next week\"",
+        "button \"Previous week\"",
+        "td[role=button] \"Fri, Nov 6 08:00\"",
+        "td[role=button] \"Fri, Nov 6 17:00\"",
+        "td[role=button] \"Sat, Nov 7 22:00\"",
+        "td[role=button] \"Thu, Nov 5 08:00\"",
+        "td[role=button] \"Tue, Nov 3 08:00\"",
+        "td[role=button] \"Tue, Nov 3 22:00\""
+      ],
+      "412": [
+        "button \"Next week\"",
+        "button \"Previous week\"",
+        "td[role=button] \"Fri, Nov 6 08:00\"",
+        "td[role=button] \"Fri, Nov 6 17:00\"",
+        "td[role=button] \"Sat, Nov 7 22:00\""
+      ],
+      "768": [
+        "button \"Next week\"",
+        "button \"Previous week\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"Next week\"",
+        "button \"Previous week\"",
+        "td[role=button] \"Fri, Nov 6 08:00\"",
+        "td[role=button] \"Fri, Nov 6 17:00\"",
+        "td[role=button] \"Mon, Nov 2 08:00\"",
+        "td[role=button] \"Sat, Nov 7 22:00\"",
+        "td[role=button] \"Thu, Nov 5 08:00\"",
+        "td[role=button] \"Tue, Nov 3 08:00\"",
+        "td[role=button] \"Tue, Nov 3 22:00\"",
+        "td[role=button] \"Wed, Nov 4 08:00\""
+      ],
+      "390": [
+        "button \"Next week\"",
+        "button \"Previous week\"",
+        "td[role=button] \"Fri, Nov 6 08:00\"",
+        "td[role=button] \"Fri, Nov 6 17:00\"",
+        "td[role=button] \"Sat, Nov 7 22:00\"",
+        "td[role=button] \"Thu, Nov 5 08:00\"",
+        "td[role=button] \"Tue, Nov 3 08:00\"",
+        "td[role=button] \"Tue, Nov 3 22:00\""
+      ],
+      "412": [
+        "button \"Next week\"",
+        "button \"Previous week\"",
+        "td[role=button] \"Fri, Nov 6 08:00\"",
+        "td[role=button] \"Fri, Nov 6 17:00\"",
+        "td[role=button] \"Sat, Nov 7 22:00\""
+      ],
+      "768": [
+        "button \"Next week\"",
+        "button \"Previous week\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

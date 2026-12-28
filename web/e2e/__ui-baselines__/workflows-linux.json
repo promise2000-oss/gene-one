@@ -1,0 +1,44 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"Browse all definitions\""
+      ],
+      "390": [
+        "button \"Browse all definitions\""
+      ],
+      "412": [
+        "button \"Browse all definitions\""
+      ],
+      "768": [
+        "button \"Browse all definitions\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"Browse all definitions\""
+      ],
+      "390": [
+        "button \"Browse all definitions\""
+      ],
+      "412": [
+        "button \"Browse all definitions\""
+      ],
+      "768": [
+        "button \"Browse all definitions\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

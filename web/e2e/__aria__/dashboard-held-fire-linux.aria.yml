@@ -1,0 +1,45 @@
+- navigation:
+  - button "PersonalClaw, Home":
+    - img "PersonalClaw"
+    - text: PersonalClaw
+  - button "Chat"
+  - button "Projects"
+  - button "Library"
+  - group "Chat history":
+    - button "New chat"
+    - button "Open Chat history"
+    - searchbox "Search chats"
+    - 'button "Sort and filter: Recent activity · Active"'
+    - status
+    - text: No chats yet
+  - text: Platform
+  - button "Inbox"
+  - button "Automations"
+  - button "Capabilities"
+  - button "Settings"
+- separator "Resize navigation — arrow keys to resize"
+- main:
+  - button "Collapse sidebar"
+  - button "Open terminal"
+  - button "Notifications"
+  - 'button "Theme: <theme> — switch to <theme>"'
+  - button "Choose a model"
+  - heading "Good <time of day>, Alex" [level=#]
+  - button "New chat"
+  - heading "Your agents today" [level=#]
+  - button "Filter & sort": Show
+  - link "Manage agents":
+    - /url: "#/agents"
+  - paragraph: Nothing ran today.
+  - heading "Pinned" [level=#]
+  - paragraph: Nothing here yet. Pin a library page with Show on Home.
+  - heading "Discover" [level=#]
+  - paragraph: Start a conversation
+  - paragraph: Chat is the front door — ask a question, hand over a task, or think out loud, and PersonalClaw picks the tools and agents it needs on its own.
+  - button "Dismiss — don't suggest this again"
+  - button "Open Chat"
+  - button "See all # in Discover"
+  - heading "Recent trigger runs" [level=#]
+  - paragraph: Nothing ran recently.
+- contentinfo "Status":
+  - button "<theme> status — Gateway connected"

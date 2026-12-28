@@ -1,0 +1,28 @@
+{
+  "dark": {
+    "targets": {
+      "320": [],
+      "390": [],
+      "412": [],
+      "768": []
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [],
+      "390": [],
+      "412": [],
+      "768": []
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

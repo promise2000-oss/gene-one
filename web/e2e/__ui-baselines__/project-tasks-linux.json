@@ -1,0 +1,74 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "button \"Filter by project “Garden”\"",
+        "button \"Select: Fix the gate latch\"",
+        "button \"Select: Order the soil\"",
+        "button \"Select: Plant the beans\""
+      ],
+      "390": [
+        "button \"Filter by project “Garden”\"",
+        "button \"Garden: its page\"",
+        "button \"Select: Fix the gate latch\"",
+        "button \"Select: Order the soil\"",
+        "button \"Select: Plant the beans\""
+      ],
+      "412": [
+        "button \"Filter by project “Garden”\"",
+        "button \"Garden: its page\"",
+        "button \"Select: Fix the gate latch\"",
+        "button \"Select: Order the soil\"",
+        "button \"Select: Plant the beans\""
+      ],
+      "768": [
+        "button \"Filter by project “Garden”\"",
+        "button \"Garden: its page\"",
+        "button \"Select: Fix the gate latch\"",
+        "button \"Select: Order the soil\"",
+        "button \"Select: Plant the beans\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "button \"Filter by project “Garden”\"",
+        "button \"Select: Fix the gate latch\"",
+        "button \"Select: Order the soil\"",
+        "button \"Select: Plant the beans\""
+      ],
+      "390": [
+        "button \"Filter by project “Garden”\"",
+        "button \"Garden: its page\"",
+        "button \"Select: Fix the gate latch\"",
+        "button \"Select: Order the soil\"",
+        "button \"Select: Plant the beans\""
+      ],
+      "412": [
+        "button \"Filter by project “Garden”\"",
+        "button \"Garden: its page\"",
+        "button \"Select: Fix the gate latch\"",
+        "button \"Select: Order the soil\"",
+        "button \"Select: Plant the beans\""
+      ],
+      "768": [
+        "button \"Filter by project “Garden”\"",
+        "button \"Garden: its page\"",
+        "button \"Select: Fix the gate latch\"",
+        "button \"Select: Order the soil\"",
+        "button \"Select: Plant the beans\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatN\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}

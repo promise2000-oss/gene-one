@@ -1,0 +1,78 @@
+{
+  "dark": {
+    "targets": {
+      "320": [
+        "a \"Secrets for Garden\"",
+        "button \"Agent\"",
+        "button \"Attach files\"",
+        "button \"Chat: When to sow the beans\"",
+        "button \"Model: Auto\""
+      ],
+      "390": [
+        "a \"Secrets for Garden\"",
+        "button \"Agent\"",
+        "button \"Attach files\"",
+        "button \"Chat: When to sow the beans\"",
+        "button \"Model: Auto\""
+      ],
+      "412": [
+        "a \"Secrets for Garden\"",
+        "button \"Agent\"",
+        "button \"Attach files\"",
+        "button \"Chat: When to sow the beans\"",
+        "button \"Model: Auto\""
+      ],
+      "768": [
+        "a \"Secrets for Garden\"",
+        "button \"Agent\"",
+        "button \"Attach files\"",
+        "button \"Chat: When to sow the beans\"",
+        "button \"Model: Auto\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<h#> \"Garden\" clips at #%: #x# in #x#",
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatW\" clips at #%: #x# in #x#"
+      ]
+    }
+  },
+  "light": {
+    "targets": {
+      "320": [
+        "a \"Secrets for Garden\"",
+        "button \"Agent\"",
+        "button \"Attach files\"",
+        "button \"Chat: When to sow the beans\"",
+        "button \"Model: Auto\""
+      ],
+      "390": [
+        "a \"Secrets for Garden\"",
+        "button \"Agent\"",
+        "button \"Attach files\"",
+        "button \"Chat: When to sow the beans\"",
+        "button \"Model: Auto\""
+      ],
+      "412": [
+        "a \"Secrets for Garden\"",
+        "button \"Agent\"",
+        "button \"Attach files\"",
+        "button \"Chat: When to sow the beans\"",
+        "button \"Model: Auto\""
+      ],
+      "768": [
+        "a \"Secrets for Garden\"",
+        "button \"Agent\"",
+        "button \"Attach files\"",
+        "button \"Chat: When to sow the beans\"",
+        "button \"Model: Auto\""
+      ]
+    },
+    "known": {
+      "200% text zoom": [
+        "<h#> \"Garden\" clips at #%: #x# in #x#",
+        "<nav> \"PersonalClawChatProjectsLibraryNew chatW\" clips at #%: #x# in #x#"
+      ]
+    }
+  }
+}
